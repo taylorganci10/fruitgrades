@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1110" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fruit Grades">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Fruit Grades</title>
+<meta name="claude:search" content="A fruit shopping guide that grades fruits on health, flavor and price per calorie. Switch between Buy Score, Health and Flavor lists, tap any fruit for a full stat sheet with nutrients, sugars, glycemic index and fullness, and enter shelf prices in Price check. Clean green and white app design that follows light and dark mode. Also a produce scorecard or nutrition ranking tool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: clean app shell — large title, one green action card, segmented tabs, list in a single rounded card */
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --ink:#111613; --muted:#5f6862; --line:#eaece8; --track:#e6e8e5;
+  --accent:#16794a; --accent-soft:#e3f4ea; --on-accent:#ffffff; --leaf:#16794a; --hero:#16794a; --hero-ink:#ffffff; --hero-sub:#dff3e7;
+  --shadow:0 1px 2px rgba(17,22,19,.08); --sugG:#3b7dd8; --sugF:#e0882b; --sugS:#9a6bd1;
+  --gA:#0f6b3e; --gB:#4a6b12; --gC:#7a5200; --gD:#9a3b0c; --gF:#a3262a;
+  --gA-bg:#e3f4ea; --gB-bg:#eef4dd; --gC-bg:#fbf0d6; --gD-bg:#fde6da; --gF-bg:#fbe1e1;
+  --display:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1110; --surface:#181c1a; --ink:#eef1ee; --muted:#9aa39d; --line:#262b28; --track:#212623;
+  --accent:#43c27f; --accent-soft:#163a29; --on-accent:#06140c; --leaf:#43c27f; --hero:#1b6e45; --hero-ink:#ffffff; --hero-sub:#cdebd9;
+  --shadow:0 1px 2px rgba(0,0,0,.5); --sugG:#6aa6f2; --sugF:#f2a65a; --sugS:#b994ec;
+  --gA:#6fdc9e; --gB:#b5d66a; --gC:#f0c35a; --gD:#f59a68; --gF:#f48a86;
+  --gA-bg:#15382a; --gB-bg:#2a3417; --gC-bg:#3a2f12; --gD-bg:#3f2416; --gF-bg:#3f1b1c;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1110; --surface:#181c1a; --ink:#eef1ee; --muted:#9aa39d; --line:#262b28; --track:#212623;
+  --accent:#43c27f; --accent-soft:#163a29; --on-accent:#06140c; --leaf:#43c27f; --hero:#1b6e45; --hero-ink:#ffffff; --hero-sub:#cdebd9;
+  --shadow:0 1px 2px rgba(0,0,0,.5); --sugG:#6aa6f2; --sugF:#f2a65a; --sugS:#b994ec;
+  --gA:#6fdc9e; --gB:#b5d66a; --gC:#f0c35a; --gD:#f59a68; --gF:#f48a86;
+  --gA-bg:#15382a; --gB-bg:#2a3417; --gC-bg:#3a2f12; --gD-bg:#3f2416; --gF-bg:#3f1b1c;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.today{font-size:13px;font-weight:600;color:var(--muted)}
+header h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+header h1 span{color:inherit}
+header p{margin:4px 0 0;color:var(--muted);max-width:60ch;font-size:14px}
+.controls{display:flex;flex-direction:column;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--track);border-radius:14px;padding:4px;gap:4px}
+.seg button{font:600 14px var(--body);color:var(--muted);background:none;border:0;border-radius:10px;min-height:40px;padding:0 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:var(--shadow)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{font-size:13px;color:var(--muted);padding:0 4px}
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;text-align:left;cursor:pointer;background:var(--hero);color:var(--hero-ink);border:0;border-radius:24px;padding:18px 18px 16px;font-family:var(--body)}
+.hero-top{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub)}
+.hero b{display:block;font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.hero small{display:block;font-size:14px;color:var(--hero-sub)}
+.hero-arrow{width:36px;height:36px;border-radius:50%;background:#ffffff;display:flex;align-items:center;justify-content:center;flex:none}
+.hero:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--hero-sub)}
+.hero[aria-pressed="true"] .hero-arrow{transform:rotate(90deg)}
+.rowbtn{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.rowbtn:hover{background:var(--bg)}
+.rowbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.caret{display:inline-block;margin-left:6px;color:var(--muted);font-size:12px;transition:transform .2s ease}
+.rowbtn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.nutri{padding:4px 16px 16px 50px;border-top:1px solid var(--line);background:var(--bg)}
+.nutri h3{margin:10px 0 8px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nrow{display:grid;grid-template-columns:minmax(92px,120px) minmax(0,1fr) 84px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.nrow .nl{min-width:0}
+.nrow .nl small{color:var(--muted);font-family:var(--mono);font-size:11px;margin-left:4px}
+.nbar{position:relative;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.nbar i{display:block;height:100%;border-radius:5px}
+.nbar .tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.45}
+.lv0{background:var(--gF)}.lv1{background:var(--gD)}.lv2{background:var(--gC)}.lv3{background:var(--gB)}.lv4{background:var(--gA)}
+.nkey{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--muted);margin:2px 0 8px}
+.nkey span{display:inline-flex;align-items:center;gap:5px}
+.nkey i{display:inline-block;width:14px;height:8px;border-radius:4px}
+.nkey .tk{width:2px;height:12px;border-radius:0;background:var(--ink);opacity:.45}
+.nv{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.nnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media (max-width:520px){.nutri{padding-left:16px}.nrow{grid-template-columns:96px minmax(0,1fr) 78px}}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.whead h2{margin:0}
+.wbox .hint{margin:8px 0 14px}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;padding:4px 0}
+.wrow label{font-size:13px;font-weight:600;min-width:0}
+.wrow input{grid-column:1/-1;width:100%;accent-color:var(--leaf)}
+.wrow .ws{font:700 13px var(--mono);text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:1;grid-column:2}
+.wrow.on .ws{color:var(--leaf)}
+.wgroup{grid-column:1/-1;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+.fslider{margin:4px 0 14px}
+.fslider input{accent-color:var(--accent)}
+.fibpill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--track);color:var(--muted)}
+.fibpill.pos{background:var(--gA-bg);color:var(--gA)}
+.fibpill.neg{background:var(--gD-bg);color:var(--gD)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.presets button{font:600 13px var(--body);color:var(--ink);background:var(--track);border:0;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+.presets button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pdesc{margin:0 0 12px;min-height:1.4em}
+.wgroup:first-child{margin-top:0;border-top:0;padding-top:0}
+@media (max-width:520px){.wgrid{grid-template-columns:1fr}}
+.fbox{display:flex;flex-direction:column;gap:10px}
+.fbox .hint{margin:0}
+#rater{display:flex;flex-direction:column;gap:12px}
+#fremove{align-self:flex-start;padding:6px 12px;font-size:13px}
+.rname{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);max-width:320px}
+.fbox input[type=text],.fbox textarea{font:500 16px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:10px;padding:10px;width:100%;text-transform:none;letter-spacing:0}
+.fbox textarea{font:500 14px var(--mono);resize:vertical}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin-top:6px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:0 8px;align-items:center;padding:3px 0}
+.rrow label{font-size:14px;font-weight:600}
+.rrow input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.rrow b{grid-row:1;grid-column:2;text-align:right;font:700 15px var(--mono);color:var(--accent)}
+@media (max-width:520px){.rgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.hero-arrow{transition:transform .25s ease}.hero:hover .hero-arrow{transform:translate(2px,-2px)}}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rank{font:700 13px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.name{min-width:0}
+.name b{font-family:var(--display);font-weight:700;font-size:16px}
+.tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;vertical-align:1px}
+.tag.ok{color:var(--muted);background:var(--track)}
+.bar{height:4px;border-radius:2px;background:var(--track);margin-top:7px;overflow:hidden;max-width:280px}
+.bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.scores{display:flex;gap:6px}
+.chip{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:5px 8px;border-radius:12px;font-variant-numeric:tabular-nums}
+.chip small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.chip strong{font:800 15px var(--body);line-height:1.25}
+.g-A{background:var(--gA-bg);color:var(--gA)}.g-B{background:var(--gB-bg);color:var(--gB)}.g-C{background:var(--gC-bg);color:var(--gC)}.g-D{background:var(--gD-bg);color:var(--gD)}.g-F{background:var(--gF-bg);color:var(--gF)}
+.dots{display:flex;gap:4px}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--accent)}
+.flavnum{font:800 17px var(--body);min-width:24px;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h2{font-family:var(--display);font-size:20px;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+.card ol,.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+details summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:18px}
+details[open] summary{margin-bottom:10px}
+.fine{font-size:13px;color:var(--muted)}
+.fine a{color:var(--accent)}
+@media (max-width:520px){
+  .row{grid-template-columns:18px minmax(0,1fr) auto;padding:11px 12px;gap:8px}
+  .chip{min-width:50px;padding:5px 6px}
+  .bar{display:none}
+  .tag{margin-left:0;margin-top:2px}
+  .name b{display:block}
+}
+.pricebox{display:flex;flex-direction:column;gap:16px}
+.slider{display:flex;flex-direction:column;gap:6px}
+.slider .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.slider input{width:100%;accent-color:var(--accent)}
+.slider .now{font-size:14px}
+.slider .now b{font-family:var(--mono)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);min-width:0}
+.form select,.form input{font:500 16px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+.form select:focus-visible,.form input:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:700 15px var(--body);background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer}
+.btn.ghost{background:var(--track);color:var(--ink);border:0;font-weight:600}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.preview{font-size:14px;color:var(--muted);min-height:1.5em}
+.preview b{color:var(--ink);font-family:var(--mono)}
+.prow .name small{display:block;color:var(--muted);font-size:13px}
+.ex{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:1px 7px;margin-left:6px}
+.x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.sizewrap{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sizelab{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form .sizes label{flex-direction:row;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:14px}
+@media (max-width:520px){.form{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.recbox{padding:4px 18px}
+.recbox summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.recbox summary::-webkit-details-marker{display:none}
+.recbox summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.rs-t{display:flex;flex-direction:column;gap:1px}
+.rs-t b{font:800 16px var(--display)}
+.rs-t .hint{font-weight:500;font-size:13px}
+.rs-c{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;flex:none}
+.recbox details[open] .rs-c{transform:rotate(-135deg);margin:4px 4px 0 0}
+.recin{display:flex;flex-direction:column;gap:12px;padding:4px 0 16px}
+.recchips{display:flex;flex-wrap:wrap;gap:8px}
+.recchips button{font:600 13px var(--body);color:var(--ink);background:var(--track);border:0;border-radius:999px;min-height:36px;padding:0 13px;cursor:pointer}
+.recchips button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.recchips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.recchips .more{background:none;color:var(--accent);text-decoration:underline;padding:0 6px}
+.btn:disabled{opacity:.45;cursor:default}
+.recout{display:flex;flex-direction:column;gap:8px}
+.reccard{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:0;border-radius:16px;padding:12px 14px;cursor:pointer}
+.reccard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rectop{display:flex;align-items:center;gap:10px}
+.rectop b{font-size:16px;flex:1}
+.recrank{width:24px;height:24px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:800 12px var(--body);display:flex;align-items:center;justify-content:center}
+.recwhy{margin:0;font-size:14px}
+.recvals{display:flex;flex-wrap:wrap;gap:6px}
+.recvals span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
+.recalso{margin:0;font-size:13px;color:var(--muted)}
+.rowbtn .name b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);vertical-align:2px;opacity:.6}
+.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -8px 40px rgba(0,0,0,.25)}
+.sheet::backdrop{background:rgba(8,12,10,.5)}
+@media (min-width:700px){.sheet{margin:auto;border-radius:24px;max-height:88vh}}
+.sheet-body{max-height:inherit;overflow-y:auto;padding:20px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh-head h2{margin:0;font:800 26px var(--display);letter-spacing:-.01em}
+.sh-head .hint{margin:2px 0 0}
+.sh-x{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--track);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sh-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sh-grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sh-g{background:var(--bg);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sh-g>small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sh-g .chip{min-width:0;flex:1}
+.sh-big{font:800 22px var(--body)}
+.sh-sec{display:flex;flex-direction:column;gap:8px}
+.sh-sec h3{margin:0;font:800 16px var(--display);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sh-sec h3 .hint{font-weight:500;font-size:12px}
+.sh-tbl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;font-size:14px;font-variant-numeric:tabular-nums}
+.sh-tbl>b{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:right}
+.sh-tbl>span:nth-child(3n+2),.sh-tbl>span:nth-child(3n){text-align:right}
+.sh-kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:14px;font-variant-numeric:tabular-nums}
+.sh-kv>span:nth-child(2n){text-align:right}
+.sh-kv em,.sh-g em{font-style:normal;font-size:12px;color:var(--muted)}
+.sh-line{margin:0;font-size:14px}
+.chip-sm{display:inline-block;font-weight:700;font-size:13px;padding:2px 9px;border-radius:999px}
+.sugbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--track)}
+.sugbar i{display:block;height:100%}
+.sg{background:var(--sugG)}.sf{background:var(--sugF)}.ss{background:var(--sugS)}
+.sugkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.sugkey span{display:inline-flex;align-items:center;gap:6px}
+.sugkey i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.nrow.off .nl{color:var(--muted)}
+.ratecta{display:flex;flex-direction:column;gap:12px}
+.ratecta h2{margin:0 0 4px}
+.ratecta .btn{align-self:flex-start}
+.lockbox{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.lockbox h2{margin:0}
+.lockicon{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.seg button.locked::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.bbox details summary,.pfw summary{font-size:16px;cursor:pointer;font-family:var(--display);font-weight:800}
+.pfw{border-top:1px solid var(--line);padding-top:14px}
+.pfw[open] summary{margin-bottom:14px}
+.bbox details[open] summary{margin-bottom:14px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="today" id="today">Shopping guide</span>
+    <h1>Fruit Grades</h1>
+  </header>
+
+  <button class="vbtn hero" id="v-price" aria-pressed="false" data-v="price">
+    <span class="hero-top"><span class="eyebrow">At the store</span><span class="hero-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16794a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+    <b>Price check</b>
+    <small>Type the shelf price to see today's best buy.</small>
+  </button>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Grade lists">
+      <button class="vbtn" id="v-buy" aria-pressed="true" data-v="buy">Buy Score</button>
+      <button class="vbtn" id="v-health" aria-pressed="false" data-v="health">Health</button>
+      <button class="vbtn" id="v-flavor" aria-pressed="false" data-v="flavor">Flavor</button>
+    </div>
+    <span class="legend" id="legend">75% health, 25% flavor</span>
+  </div>
+
+  <section class="card ratecta" id="ratecta" hidden>
+    <div><h2>Rate the fruits</h2><p class="hint">Give each fruit a 1 to 10 so the Flavor list and Buy Score match your taste. It takes about a minute.</p></div>
+    <button class="btn" id="ctaRate">Rate fruits</button>
+  </section>
+
+  <section class="card lockbox" id="lockbox" hidden>
+    <span class="lockicon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+    <h2>Buy Score is locked</h2>
+    <p class="hint">Buy Score blends health with your taste, so rate the fruits first. You only do this once; after that it stays unlocked on this device.</p>
+    <div class="actions"><button class="btn" id="lockRate">Rate fruits</button></div>
+  </section>
+
+  <section class="card recbox" id="recbox" hidden>
+    <details id="recdet">
+    <summary><span class="rs-t"><b>Find fruits for a nutrient</b><span class="hint">Vitamin C, potassium, fiber and more</span></span><span class="rs-c" aria-hidden="true"></span></summary>
+    <div class="recin">
+    <p class="hint">Pick one or more nutrients, then tap Show fruits to see the best fruits for them, measured per 100 calories.</p>
+    <div class="recchips" id="recchips" role="group" aria-label="Nutrients to find"></div>
+    <div class="actions"><button class="btn" id="recgo">Show fruits</button></div>
+    <div class="recout" id="recout" aria-live="polite"></div>
+    </div>
+    </details>
+  </section>
+
+  <div class="list" id="list"></div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-body" id="sheetBody"></div></dialog>
+
+
+  <section class="card bbox" id="bbox" hidden>
+    <details id="fwdet">
+      <summary>Change flavor weighting</summary>
+      <div class="slider">
+        <div class="ends"><span>0%</span><span>100%</span></div>
+        <input type="range" id="fw" min="0" max="100" step="5" value="25" aria-label="Flavor weighting">
+        <span class="now">Flavor counts <b id="fwlabel">25%</b>, health <b id="hwlabel">75%</b></span>
+      </div>
+    </details>
+  </section>
+
+  <section class="card wbox" id="wbox" hidden>
+    <div class="whead"><h2>Nutrient weights</h2><button class="btn ghost" id="wreset">Reset to defaults</button></div>
+    <p class="hint">Slide to change how much each nutrient counts. Health, Buy Score and Price check all update. The percent is each nutrient's share of the nutrient score.</p>
+    <div class="presets" id="presets" role="group" aria-label="Diet profiles"></div>
+    <p class="hint" id="pdesc"></p>
+    <div class="slider fslider">
+      <div class="wgroup">Fiber</div>
+      <div class="ends"><span>Penalize</span><span>Neutral</span><span>Favor</span></div>
+      <input type="range" id="fib" min="-100" max="100" step="10" value="-100" list="fticks" aria-label="Fiber preference">
+      <datalist id="fticks"><option value="-100"></option><option value="-50"></option><option value="0"></option><option value="50"></option><option value="100"></option></datalist>
+      <span class="now" id="fibnow"></span>
+    </div>
+    <div class="wgrid" id="wgrid"></div>
+  </section>
+
+  <section class="card fbox" id="fbox" hidden>
+    <div class="whead"><h2>Whose taste?</h2><button class="btn ghost" id="rateBtn">Rate fruits</button></div>
+    <p class="hint">Pick whose ratings drive the Flavor list, Buy Score and Price check on this device.</p>
+    <div class="presets" id="fprof" role="group" aria-label="Flavor profiles"></div>
+    <button class="btn ghost" id="fremove" hidden>Remove this profile</button>
+    <div id="rater" hidden>
+      <div class="wgroup">Rate each fruit: 1 = dislike, 10 = love</div>
+      <label class="rname" for="rname">Your name<input id="rname" type="text" maxlength="30" autocomplete="off" placeholder="Your first name"></label>
+      <div class="rgrid" id="rgrid"></div>
+      <div class="actions"><button class="btn" id="rsave">Save my ratings</button><button class="btn ghost" id="rcancel">Cancel</button></div>
+      <p class="preview" id="rmsg"></p>
+      <div id="rshare" hidden>
+        <p class="hint">Text this to the person who sent you this page so they can add your ratings for everyone:</p>
+        <textarea id="rcode" readonly rows="4"></textarea>
+        <div class="actions"><button class="btn ghost" id="rcopy">Copy text</button></div>
+      </div>
+    </div>
+    <div id="importBox" hidden>
+      <div class="wgroup">Add ratings someone sent you</div>
+      <textarea id="icode" rows="3" placeholder="Name: Apple 8, Banana 6, Kiwi 7, ..."></textarea>
+      <div class="actions"><button class="btn" id="iadd">Add profile</button></div>
+      <p class="preview" id="imsg"></p>
+    </div>
+  </section>
+
+  <section class="card pricebox" id="price" hidden>
+    <div class="slider">
+      <div class="ends"><span>0%</span><span>70%</span></div>
+      <input type="range" id="budget" min="0" max="70" step="5" value="30" list="ticks" aria-label="How much price counts">
+      <datalist id="ticks"><option value="0"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="40"></option><option value="50"></option><option value="60"></option><option value="70"></option></datalist>
+      <span class="now">Price weight <b id="wlabel">30%</b></span>
+    </div>
+    <div class="form">
+      <label for="pf">Fruit<select id="pf"></select></label>
+      <label for="po">Type<select id="po"><option value="o">Organic</option><option value="c">Conventional</option></select></label>
+      <label for="pu">Priced<select id="pu"><option value="lb">Per lb</option><option value="ct">Per container</option><option value="ea">Each</option></select></label>
+      <label for="pp">Price ($)<input id="pp" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00"></label>
+      <div class="sizewrap" id="pzwrap"><span class="sizelab">Container size</span><div class="sizes"><label for="pzl"><input id="pzl" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>lb</span></label><label for="pz"><input id="pz" type="number" inputmode="decimal" min="0" max="15.9" step="0.1" placeholder="0"><span>oz</span></label></div></div>
+    </div>
+    <p class="preview" id="pv">Enter a price to see the cost per 100 calories.</p>
+    <div class="actions"><button class="btn" id="add">Add to list</button><button class="btn ghost" id="clear">Clear list</button></div>
+    <p class="hint">$1.00 per 100 calories is neutral. Cheaper adds points, pricier takes them away. Best pick is at the top.</p>
+    <div class="list" id="plist"></div>
+    <details class="pfw">
+      <summary>Change flavor weighting</summary>
+      <div class="slider">
+        <div class="ends"><span>0%</span><span>100%</span></div>
+        <input type="range" id="fw2" min="0" max="100" step="5" value="25" aria-label="Flavor weighting">
+        <span class="now">Flavor counts <b id="fwlabel2">25%</b>, health <b id="hwlabel2">75%</b></span>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>At the store</h2>
+    <ol>
+      <li>Pick from the A and B fruits in the Buy Score list.</li>
+      <li>Use <b>Price check</b> to enter shelf prices. It ranks what you add by health, flavor and cost per 100 calories.</li>
+      <li>Fruits marked <span class="tag" style="margin:0">Buy organic</span> gain 8+ points as organic. The rest are fine conventional.</li>
+      <li>Frozen organic berries count the same as fresh organic. Plain fruit only, no added sugar or syrup.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>How the scores work</summary>
+      <ul class="fine">
+        <li><b>Health</b>: nutrients (up to 70), pesticides (up to 30) and a fiber weighting (set by the fiber slider under the Health list: favor fiber, penalize it, or leave it neutral; overall scores stay balanced either way), then moved 25% closer to 100.</li>
+        <li><b>Nutrients per 100 calories</b>: weights start on the Typical American profile, which favors the nutrients most people fall short on: potassium, magnesium, calcium, vitamins A, C, E and K, and choline. Pick another diet profile or set your own. Change them with the sliders under the Health list.</li>
+        <li><b>Pesticides</b>: EWG 2026 Dirty Dozen and Clean Fifteen. Organic scores 28–30. Raspberries, figs and dates are estimates.</li>
+        <li><b>Flavor</b>: your own rating of each fruit from 1 (dislike) to 10 (love).</li>
+        <li><b>Buy Score</b>: 75% health, 25% flavor by default; change it under the Buy Score list. It unlocks once you save your own fruit ratings, and stays unlocked on that device. Flavor is centered so the average Buy Score equals the average Health score (organic and conventional each), so flavor reorders fruits without dragging scores down.</li>
+        <li><b>Price</b>: cost per 100 calories of the part you eat, after peel, rind, core and pits. $1.00 is neutral (between typical Sam's Club and Kroger prices, Nov 2026) and leaves the Buy Score unchanged. Cheaper fruit gets a bonus and pricier fruit a penalty: each halving or doubling of the cost moves the score by 25 points times the slider setting (0% to 70%). At 0% price is ignored. At 70%, a fruit at $0.50 gains about 18 points and one at $4.00 loses 35.</li>
+        <li><b>Grades</b>: A 90+, B 80+, C 70+, D 60+, F below 60.</li>
+        <li>Sources: <a href="https://non-gmoreport.com/?p=18996">EWG 2026 lists</a>; nutrient values are approximate USDA figures.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<script>
+try{document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}catch(e){}
+const NM=[["Vitamin E", "mg", 17], ["Vitamin K", "µg", 17], ["Magnesium", "mg", 14], ["Potassium", "mg", 12], ["Folate", "µg", 12], ["Thiamin (B1)", "mg", 10], ["Vitamin C", "mg", 8], ["Polyphenols", "mg", 5], ["Manganese", "mg", 2.5], ["Calcium", "mg", 2.5], ["Vitamin A", "µg", 0], ["Vitamin B6", "mg", 0], ["Riboflavin (B2)", "mg", 0], ["Niacin (B3)", "mg", 0], ["Pantothenic acid (B5)", "mg", 0], ["Copper", "mg", 0], ["Iron", "mg", 0], ["Zinc", "mg", 0], ["Phosphorus", "mg", 0], ["Choline", "mg", 0], ["Lycopene", "µg", 0], ["Lutein + zeaxanthin", "µg", 0]];
+const ND={"Cantaloupe": [0.1471, 7.353, 35.29, 785.3, 61.76, 0.1206, 107.9, 29.41, 0.1206, 26.47, 497.1, 0.2118, 0.05588, 2.159, 0.3088, 0.1206, 0.6176, 0.5294, 44.12, 22.35, 2.941, 76.47], "Papaya": [0.6977, 6.047, 48.84, 423.3, 86.05, 0.05349, 141.6, 34.88, 0.09302, 46.51, 109.3, 0.08837, 0.06279, 0.8302, 0.4442, 0.1047, 0.5814, 0.186, 23.26, 14.19, 4251.0, 207.0], "Kiwi": [2.393, 66.07, 27.87, 511.5, 40.98, 0.04426, 152.0, 98.36, 0.1607, 55.74, 6.557, 0.1033, 0.04098, 0.559, 0.3, 0.2131, 0.5082, 0.2295, 55.74, 12.79, 0.0, 200.0], "Strawberries": [0.9062, 6.875, 40.62, 478.1, 75.0, 0.075, 183.8, 781.2, 1.206, 50.0, 3.125, 0.1469, 0.06875, 1.206, 0.3906, 0.15, 1.281, 0.4375, 75.0, 17.81, 0.0, 81.25], "Orange": [0.383, 0.0, 21.28, 385.1, 63.83, 0.1851, 113.2, 106.4, 0.05319, 85.11, 23.4, 0.1277, 0.08511, 0.6, 0.5319, 0.09574, 0.2128, 0.1702, 48.94, 17.87, 0.0, 274.5], "Blackberries": [2.721, 46.05, 46.51, 376.7, 58.14, 0.04651, 48.84, 604.7, 1.502, 67.44, 25.58, 0.06977, 0.06047, 1.502, 0.6419, 0.3837, 1.442, 1.233, 51.16, 19.77, 0.0, 274.4], "Mango": [1.5, 7.0, 16.67, 280.0, 71.67, 0.04667, 60.67, 100.0, 0.105, 18.33, 90.0, 0.1983, 0.06333, 1.115, 0.3283, 0.185, 0.2667, 0.15, 23.33, 12.67, 5.0, 38.33], "Pineapple": [0.04, 1.4, 24.0, 218.0, 36.0, 0.158, 95.6, 50.0, 1.854, 26.0, 6.0, 0.224, 0.064, 1.0, 0.426, 0.22, 0.58, 0.24, 16.0, 11.0, 0.0, 0.0], "Watermelon": [0.1667, 0.3333, 33.33, 373.3, 10.0, 0.11, 27.0, 33.33, 0.1267, 23.33, 93.33, 0.15, 0.07, 0.5933, 0.7367, 0.14, 0.8, 0.3333, 36.67, 13.67, 15110.0, 26.67], "Banana": [0.1124, 0.5618, 30.34, 402.2, 22.47, 0.03483, 9.775, 16.85, 0.3034, 5.618, 3.371, 0.4124, 0.08202, 0.7472, 0.3753, 0.08764, 0.2921, 0.1685, 24.72, 11.01, 0.0, 24.72], "Peach": [1.872, 6.667, 23.08, 487.2, 10.26, 0.06154, 16.92, 153.8, 0.1564, 15.38, 41.03, 0.0641, 0.07949, 2.067, 0.3923, 0.1744, 0.641, 0.4359, 51.28, 15.64, 0.0, 233.3], "Cherries": [0.1111, 3.333, 17.46, 352.4, 6.349, 0.04286, 11.11, 317.5, 0.1111, 20.63, 4.762, 0.07778, 0.05238, 0.2444, 0.3159, 0.09524, 0.5714, 0.1111, 33.33, 9.683, 0.0, 134.9], "Blueberries": [1.0, 33.86, 10.53, 135.1, 10.53, 0.06491, 17.02, 614.0, 0.5895, 10.53, 5.263, 0.09123, 0.07193, 0.7333, 0.2175, 0.1, 0.4912, 0.2807, 21.05, 10.53, 0.0, 140.4], "Grapes": [0.2754, 21.16, 10.14, 276.8, 2.899, 0.1, 4.638, 144.9, 0.1029, 14.49, 4.348, 0.1246, 0.1014, 0.2725, 0.07246, 0.1841, 0.5217, 0.1014, 28.99, 8.116, 0.0, 104.3], "Apple": [0.3462, 4.231, 9.615, 205.8, 5.769, 0.03269, 8.846, 250.0, 0.06731, 11.54, 5.769, 0.07885, 0.05, 0.175, 0.1173, 0.05192, 0.2308, 0.07692, 21.15, 6.538, 0.0, 55.77], "Pear": [0.2105, 7.719, 12.28, 203.5, 12.28, 0.02105, 7.544, 70.18, 0.08421, 15.79, 1.754, 0.05088, 0.04561, 0.2825, 0.08596, 0.1439, 0.3158, 0.1754, 21.05, 8.947, 0.0, 77.19], "Raspberries": [1.673, 15.0, 42.31, 290.4, 40.38, 0.06154, 50.38, 384.6, 1.288, 48.08, 3.846, 0.1058, 0.07308, 1.15, 0.6327, 0.1731, 1.327, 0.8077, 55.77, 23.65, 0.0, 261.5], "Grapefruit": [0.3095, 0.0, 21.43, 321.4, 30.95, 0.1024, 74.29, 119.0, 0.05238, 52.38, 138.1, 0.1262, 0.07381, 0.4857, 0.6238, 0.07619, 0.1905, 0.1667, 42.86, 18.33, 3379.0, 11.9], "Pomegranate": [0.7229, 19.76, 14.46, 284.3, 45.78, 0.08072, 12.29, 361.4, 0.1434, 12.05, 0.0, 0.09036, 0.06386, 0.353, 0.4542, 0.1904, 0.3614, 0.4217, 43.37, 9.157, 0.0, 0.0], "Honeydew": [0.05556, 8.056, 27.78, 633.3, 52.78, 0.1056, 50.0, 27.78, 0.075, 16.67, 8.333, 0.2444, 0.03333, 1.161, 0.4306, 0.06667, 0.4722, 0.25, 30.56, 21.11, 0.0, 75.0], "Figs": [0.1486, 6.351, 22.97, 313.5, 8.108, 0.08108, 2.703, 135.1, 0.173, 47.3, 9.459, 0.1527, 0.06757, 0.5405, 0.4054, 0.09459, 0.5, 0.2027, 18.92, 6.351, 12.16, 12.16], "Dates": [0.01805, 0.9747, 19.49, 251.3, 5.415, 0.01805, 0.0, 54.15, 0.1069, 23.1, 2.527, 0.08989, 0.02166, 0.5812, 0.2906, 0.1307, 0.3249, 0.1588, 22.38, 3.574, 0.0, 8.303], "Golden kiwi": [2.222, 9.683, 19.05, 500.0, 49.21, 0.03175, 256.0, 95.24, 0.07937, 26.98, 3.175, 0.1254, 0.1175, 0.3667, 0.1905, 0.2381, 0.3333, 0.127, 38.1, 7.937, 0.0, 47.62]};
+const CAP=[1.915, 36.84, 37.21, 506.7, 60.0, 0.1264, 121.6, 491.2, 1.202, 53.95, 110.5, 0.1956, 0.06809, 1.653, 0.5135, 0.176, 1.062, 0.6462, 44.62, 17.88, 3401.0, 219.5];
+const FIB={"Cantaloupe": 2.647, "Papaya": 3.953, "Kiwi": 4.918, "Strawberries": 6.25, "Orange": 5.106, "Blackberries": 12.326, "Mango": 2.667, "Pineapple": 2.8, "Watermelon": 1.333, "Banana": 2.921, "Peach": 3.846, "Cherries": 3.333, "Blueberries": 4.211, "Grapes": 1.304, "Apple": 4.615, "Pear": 5.439, "Raspberries": 12.5, "Grapefruit": 3.81, "Pomegranate": 4.819, "Honeydew": 2.222, "Figs": 3.919, "Dates": 2.419, "Golden kiwi": 2.222};
+const FIBMAX=12.5;
+const PEST={"Cantaloupe": 20, "Papaya": 29, "Kiwi": 27, "Strawberries": 8, "Orange": 20, "Blackberries": 11, "Mango": 28, "Pineapple": 30, "Watermelon": 28, "Banana": 27, "Peach": 9, "Cherries": 10, "Blueberries": 12, "Grapes": 8, "Apple": 11, "Pear": 12, "Raspberries": 16, "Grapefruit": 20, "Pomegranate": 20, "Honeydew": 22, "Figs": 20, "Dates": 20, "Golden kiwi": 27};
+const MEFLAV={};
+let FLAV=MEFLAV;
+const DEFW=[12,6,14,18,4,0,10,6,0,12,10,0,0,0,0,0,0,0,0,8,0,0];
+let W=DEFW.slice();
+try{const s=JSON.parse(localStorage.getItem("fg-weights")||"null");if(Array.isArray(s)&&s.length===W.length)W=s.map(Number)}catch(e){}
+// name, buyOrg, buyConv, healthOrg, healthConv, flavor
+let F=[];const B={};
+const FMEAN=Object.values(FIB).reduce((a,b)=>a+b,0)/Object.keys(FIB).length, FBASE=20*(1-FMEAN/FIBMAX);
+let FWT=.25;try{const s=localStorage.getItem("fg-fw");if(s!==null&&!isNaN(+s))FWT=Math.max(0,Math.min(1,+s))}catch(e){}
+let FLAVSET=false;try{FLAVSET=localStorage.getItem("fg-flavset")==="1"}catch(e){}
+function markFlavSet(){FLAVSET=true;try{localStorage.setItem("fg-flavset","1")}catch(e){}}
+let FT=0;try{const s=localStorage.getItem("fg-fiber");if(s!==null&&!isNaN(+s))FT=+s}catch(e){}
+const FMIN=Math.min(...Object.values(FIB)), KLO=(20-FBASE)/(FMEAN-FMIN), KHI=20/FIBMAX;
+const fibBonus=n=>FBASE+FT*(FT>0?KLO:KHI)*(FMEAN-FIB[n]);
+function computeScores(){
+  const S=W.reduce((a,b)=>a+b,0);
+  const H={};
+  for(const n in ND){
+    const v=ND[n];let s=0;
+    if(S>0)NM.forEach((m,i)=>{if(W[i])s+=W[i]*Math.min(v[i]/CAP[i],1)});
+    const nut=S>0?70*s/S:0, bonus=fibBonus(n), pc=PEST[n], po=pc>=27?30:28;
+    const cv=r=>{const q=Math.round(r);return Math.round(q+.25*(100-q))};
+    H[n]={o:cv(nut+bonus+po),c:cv(nut+bonus+pc)};
+  }
+  const names=Object.keys(ND),L=names.length;
+  const fs=n=>50+((FLAV[n]??5)-2)/7*50, mf=names.reduce((a,n)=>a+fs(n),0)/L;
+  const mo=names.reduce((a,n)=>a+H[n].o,0)/L, mc=names.reduce((a,n)=>a+H[n].c,0)/L;
+  F=names.map(n=>{const bo=Math.round((1-FWT)*H[n].o+FWT*(fs(n)+mo-mf)),bc=Math.round((1-FWT)*H[n].c+FWT*(fs(n)+mc-mf));B[n]={o:bo,c:bc};return [n,bo,bc,H[n].o,H[n].c,FLAV[n]??5]});
+}
+computeScores();
+const openN=new Set();
+function fmtN(x){return x>=100?Math.round(x).toString():x>=10?x.toFixed(1):x>=1?x.toFixed(1):x.toFixed(2)}
+const DV=[15,120,420,4700,400,1.2,90,null,2.3,1300,900,1.7,1.3,16,5,0.9,18,11,1250,550,null,null];
+function pct(x){return (x<1?x.toFixed(1):Math.round(x))+"% DV"}
+function dvTxt(i,x){return DV[i]?pct(x/DV[i]*100):fmtN(x)+" "+NM[i][1]}
+const NMAX=NM.map((m,i)=>Math.max(...Object.values(ND).map(v=>v[i])));
+const lvl=f=>f<.12?0:f<.3?1:f<.5?2:f<.75?3:4;
+function barHTML(i,x){const f=Math.min(1,x/NMAX[i]),t=Math.min(100,CAP[i]/NMAX[i]*100);return `<div class="nbar"><i class="lv${lvl(f)}" style="width:${Math.max(2,f*100).toFixed(0)}%"></i></div>`}
+const NKEY=`<div class="nkey"><span><i class="lv0"></i>Very low</span><span><i class="lv1"></i>Low</span><span><i class="lv2"></i>Some</span><span><i class="lv3"></i>Good</span><span><i class="lv4"></i>A lot</span><span><i class="tk"></i>Full points</span></div>`;
+const EX={
+"Kiwi":[61,83.1,14.7,9.0,3.0,1.14,0.52,4.11,4.35,0.15,52,0,0],
+"Golden kiwi":[63,82.4,15.8,12.3,1.4,1.02,0.28,5.4,5.9,1.0,48,1,0],
+"Strawberries":[32,91.0,7.7,4.9,2.0,0.67,0.30,1.99,2.44,0.47,40,0,0],
+"Blackberries":[43,88.2,9.6,4.9,5.3,1.39,0.49,2.31,2.40,0.07,25,1,0],
+"Pineapple":[50,86.0,13.1,9.85,1.4,0.54,0.12,1.73,2.12,5.99,59,0,0],
+"Mango":[60,83.5,15.0,13.7,1.6,0.82,0.38,0.66,4.68,6.97,51,0,0],
+"Watermelon":[30,91.5,7.6,6.2,0.4,0.61,0.15,1.58,3.36,1.21,76,0,0],
+"Orange":[47,86.8,11.8,9.35,2.4,0.94,0.12,2.02,2.36,4.19,43,0,202],
+"Peach":[39,88.9,9.5,8.4,1.5,0.91,0.25,1.95,1.53,4.76,42,0,0],
+"Grapes":[69,80.5,18.1,15.5,0.9,0.72,0.16,7.20,8.13,0.15,53,0,104],
+"Cantaloupe":[34,90.2,8.2,7.9,0.9,0.84,0.19,1.54,1.87,4.35,65,0,0],
+"Blueberries":[57,84.2,14.5,10.0,2.4,0.74,0.33,4.88,4.97,0.11,53,0,0],
+"Honeydew":[36,89.8,9.1,8.1,0.8,0.54,0.14,2.68,2.96,2.5,62,1,0],
+"Raspberries":[52,85.8,11.9,4.4,6.5,1.2,0.65,1.86,2.35,0.2,32,1,0],
+"Papaya":[43,88.1,10.8,7.8,1.7,0.47,0.26,4.09,3.73,0,59,0,0],
+"Banana":[89,74.9,22.8,12.2,2.6,1.09,0.33,4.98,4.85,2.39,51,0,118],
+"Dates":[277,21.3,75.0,66.5,6.7,1.81,0.15,33.68,31.95,0.53,42,0,0],
+"Pomegranate":[83,77.9,18.7,13.7,4.0,1.67,1.17,6.5,6.8,0.1,35,1,0],
+"Apple":[52,85.6,13.8,10.4,2.4,0.26,0.17,2.43,5.90,2.07,36,0,197],
+"Cherries":[63,82.3,16.0,12.8,2.1,1.06,0.2,6.59,5.37,0.15,22,0,0],
+"Figs":[74,79.1,19.2,16.3,2.9,0.75,0.3,6.99,6.38,0.06,55,1,0],
+"Grapefruit":[42,88.1,10.7,6.9,1.6,0.77,0.14,1.61,1.77,3.51,25,0,0],
+"Pear":[57,84.0,15.2,9.8,3.1,0.36,0.14,2.76,6.42,0.71,38,0,0]};
+// [kcal, water g, carbs g, sugars g, fiber g, protein g, fat g, glucose g, fructose g, sucrose g (all per 100 g), GI, GI estimated?, Holt satiety index or 0]
+const PEST_EST={Raspberries:1,Figs:1,Dates:1,"Golden kiwi":1};
+const lgG=Object.values(EX).map(e=>Math.log(10000/e[0])),LGMIN=Math.min(...lgG),LGMAX=Math.max(...lgG);
+const FBMAX=Math.max(...Object.values(EX).map(e=>e[4]/e[0]*100));
+function fullness(e){const a=(Math.log(10000/e[0])-LGMIN)/(LGMAX-LGMIN),b=(e[4]/e[0]*100)/FBMAX;return Math.max(1,Math.round((0.75*a+0.25*b)*9+1))}
+const f1=x=>x>=100?Math.round(x).toString():x>=10?x.toFixed(1).replace(/\.0$/,""):x.toFixed(1);
+function gr(x){return x<0.05?"0 g":f1(x)+" g"}
+function sheetHTML(n){
+  const e=EX[n],k=e[0],pc=x=>x/k*100,row=F.find(x=>x[0]===n)||[n,0,0,0,0,5];
+  const [_,bo,bc,ho,hc]=row, fl=allProfs().length?FLAV[n]:null;
+  const basics=[["Calories",k+" kcal","100 kcal"],["Water",gr(e[1]),gr(pc(e[1]))],["Carbs",gr(e[2]),gr(pc(e[2]))],["Sugars",gr(e[3]),gr(pc(e[3]))],["Fiber",gr(e[4]),gr(pc(e[4]))],["Protein",gr(e[5]),gr(pc(e[5]))],["Fat",gr(e[6]),gr(pc(e[6]))]];
+  const G=e[7],Fr=e[8],Su=e[9],tot=G+Fr+Su||1,fF=Fr+Su/2,fG=G+Su/2,ratio=fG?fF/fG:0;
+  const rnote=ratio>1.15?"More fructose than glucose":ratio<0.87?"More glucose than fructose":"About even fructose and glucose";
+  const gi=e[10],band=gi<=55?["Low","g-A"]:gi<=69?["Medium","g-C"]:["High","g-D"];
+  const avail=Math.max(0,e[2]-e[4]),gl=gi*avail/100,glc=gl/k*100;
+  const fu=fullness(e),fuWord=fu>=8?"Very filling":fu>=6?"Filling":fu>=4?"Moderate":"Not very filling";
+  const pcv=PEST[n],por=pcv>=27?30:28,pword=pcv>=27?"Low residue":pcv>=18?"Moderate residue":"High residue, organic recommended";
+  const S=W.reduce((a,b)=>a+b,0),v=ND[n];
+  const idx=NM.map((m,i)=>i).sort((a,b)=>(W[b]-W[a])||(a-b));
+  const nut=idx.map(i=>`<div class="nrow${W[i]>0?"":" off"}"><span class="nl">${NM[i][0]}<small>${W[i]>0?Math.round(W[i]/S*100)+"%":"not weighted"}</small></span>${barHTML(i,v[i])}<span class="nv">${dvTxt(i,v[i])}</span></div>`).join("");
+  return `<div class="sh-head"><div><h2 id="sheetTitle">${n}</h2><p class="hint">Stat sheet · values are approximate</p></div><button class="sh-x" id="sheetClose" aria-label="Close stat sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sh-grades">
+    <div class="sh-g"><small>Buy Score</small><div class="scores">${FLAVSETOK()?chip("Org",bo)+chip("Conv",bc):'<span class="hint">Rate fruits to unlock</span>'}</div></div>
+    <div class="sh-g"><small>Health</small><div class="scores">${chip("Org",ho)+chip("Conv",hc)}</div></div>
+    <div class="sh-g"><small>Flavor</small><b class="sh-big">${fl==null?"–":fl+"/10"}</b></div>
+    <div class="sh-g"><small>Fullness</small><b class="sh-big">${fu}/10</b></div>
+  </div>
+  <section class="sh-sec"><h3>Basics</h3><div class="sh-tbl"><span></span><b>Per 100 g</b><b>Per 100 cal</b>${basics.map(r=>`<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join("")}</div></section>
+  <section class="sh-sec"><h3>Sugars</h3>
+    <div class="sugbar" role="img" aria-label="Glucose ${f1(fG)} g, fructose ${f1(fF)} g per 100 g"><i class="sg" style="width:${fG/tot*100}%"></i><i class="sf" style="width:${fF/tot*100}%"></i></div>
+    <div class="sugkey"><span><i class="sg"></i>Glucose ${gr(fG)}</span><span><i class="sf"></i>Fructose ${gr(fF)}</span><span class="hint">per 100 g</span></div>
+    <p class="sh-line"><b>Fructose to glucose ${ratio?ratio.toFixed(2):"–"} : 1</b> · ${rnote}.</p>
+    <p class="hint">Totals include sucrose (table sugar), which splits 1:1 into glucose and fructose when digested.${Su>0.05?` This fruit has ${gr(Su)} of sucrose per 100 g, counted half to each.`:""}</p></section>
+  <section class="sh-sec"><h3>Blood sugar</h3>
+    <div class="sh-kv"><span>Glycemic index</span><span><span class="chip-sm ${band[1]}">${gi} · ${band[0]}</span>${e[11]?' <em>estimate</em>':""}</span>
+    <span>Glycemic load, 100 g</span><span>${gl.toFixed(1)}</span><span>Glycemic load, 100 cal</span><span>${glc.toFixed(1)}</span></div>
+    <p class="hint">GI: 55 or under is low, 70 or over is high. Load accounts for how many carbs you actually eat.</p></section>
+  <section class="sh-sec"><h3>Fullness</h3>
+    <div class="sh-kv"><span>Estimated fullness</span><span><b>${fu}/10</b> · ${fuWord}</span><span>Fruit in 100 calories</span><span>${Math.round(10000/k)} g</span><span>Fiber in 100 calories</span><span>${gr(pc(e[4]))}</span>${e[12]?`<span>Satiety index (measured)</span><span>${e[12]} <em>white bread = 100</em></span>`:""}</div>
+    <p class="hint">Estimated from how much food and fiber you get per calorie.</p></section>
+  <section class="sh-sec"><h3>Vitamins and minerals <span class="hint">% daily value per 100 cal</span></h3>${nut}</section>
+  <section class="sh-sec"><h3>Pesticides</h3>
+    <div class="sh-kv"><span>Conventional</span><span>${pcv}/30 · ${pword}${PEST_EST[n]?' <em>estimate</em>':""}</span><span>Organic</span><span>${por}/30</span></div></section>`;
+}
+function nutriHTML(n){const v=ND[n],S=W.reduce((x,y)=>x+y,0);
+  const idx=NM.map((m,i)=>i).filter(i=>W[i]>0).sort((x,y)=>W[y]-W[x]);
+  const rows=idx.map(i=>`<div class="nrow"><span class="nl">${NM[i][0]}<small>${Math.round(W[i]/S*100)}%</small></span>${barHTML(i,v[i])}<span class="nv">${dvTxt(i,v[i])}</span></div>`).join("");
+  const off=NM.length-idx.length, f=FIB[n];
+  return `<h3>% daily value per 100 calories · most weighted first</h3>${rows||'<p class="nnote">No nutrients are weighted. Raise a slider below.</p>'}${off?`<p class="nnote">${off} more nutrients aren't counted. Raise their sliders below to include them.</p>`:""}<h3>Fiber · ${FT>0?"penalized":FT<0?"favored":"neutral"}</h3><div class="nrow"><span class="nl">Fiber</span><div class="nbar"><i class="lv${FT>0?4-lvl(f/FIBMAX):FT<0?lvl(f/FIBMAX):2}" style="width:${Math.max(2,f/FIBMAX*100).toFixed(0)}%"></i></div><span class="nv">${pct(f/28*100)}</span></div><p class="nnote">A full bar matches the richest fruit on the list. Green means a lot, red means very little. The small percent beside each name is its share of the nutrient score. Daily values are FDA adult values; nutrients with no daily value show the amount instead. Approximate USDA figures.</p>`}
+const g=s=>s>=90?"A":s>=80?"B":s>=70?"C":s>=60?"D":"F";
+let CURV="buy",ACTNAME="";
+const legendFor=v=>({buy:`${Math.round((1-FWT)*100)}% health, ${Math.round(FWT*100)}% flavor${ACTNAME?` (${ACTNAME}'s taste)`:""}`,health:"Tap any fruit for its full stat sheet",flavor:ACTNAME?`${ACTNAME}'s taste, 1 to 10`:"Rate the fruits to see your list",price:"Health, flavor and cost per calorie"})[v];
+const list=document.getElementById("list");
+function chip(label,s){return `<div class="chip g-${g(s)}"><small>${label}</small><strong>${s} ${g(s)}</strong></div>`}
+function render(v){
+  const isP=v==="price";document.getElementById("list").hidden=isP;document.getElementById("wbox").hidden=v!=="health";document.getElementById("recbox").hidden=v!=="health";document.getElementById("fbox").hidden=v!=="flavor";CURV=v;document.getElementById("price").hidden=!isP;
+  document.getElementById("legend").textContent=legendFor(v);
+  document.querySelectorAll(".vbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  try{localStorage.setItem("fg-view",v)}catch(e){}
+  const done=hasRated();
+  const locked=v==="buy"&&!done;
+  document.getElementById("v-buy").classList.toggle("locked",!done);
+  document.getElementById("lockbox").hidden=!locked;
+  document.getElementById("bbox").hidden=v!=="buy"||locked;
+  document.getElementById("ratecta").hidden=v!=="flavor"||hasRated();
+  if(locked){document.getElementById("list").hidden=true;document.getElementById("legend").textContent="Unlocks after you add flavor ratings";return}
+  if(v==="flavor"&&!allProfs().length){document.getElementById("list").hidden=true;return}
+  if(isP)return;
+  let rows=F.map(f=>({n:f[0],o:v==="buy"?f[1]:f[3],c:v==="buy"?f[2]:f[4],fl:f[5]}));
+  rows.sort(v==="flavor"?(a,b)=>b.fl-a.fl||a.n.localeCompare(b.n):(a,b)=>b.o-a.o||b.c-a.c);
+  list.innerHTML=rows.map((r,i)=>{
+    if(v==="flavor"){
+      const dots=Array.from({length:10},(_,k)=>`<span class="${k<r.fl?"on":""}"></span>`).join("");
+      return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog"><span class="rank">${i+1}</span><div class="name"><b>${r.n}</b></div><div class="scores" style="align-items:center;gap:10px"><div class="dots" aria-hidden="true">${dots}</div><span class="flavnum">${r.fl}</span></div></button>`;
+    }
+    const gap=r.o-r.c;
+    const tag=gap>=8?`<span class="tag">Buy organic</span>`:`<span class="tag ok">Conventional OK</span>`;
+    const inner=`<span class="rank">${i+1}</span><div class="name"><b>${r.n}</b>${tag}<div class="bar"><i style="width:${r.o}%"></i></div></div><div class="scores">${chip("Organic",r.o)}${chip("Conv.",r.c)}</div>`;
+    return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog">${inner}</button>`;
+  }).join("");
+  list.querySelectorAll(".rowbtn").forEach(b=>b.onclick=()=>openSheet(b.dataset.n));
+  document.getElementById("legend").textContent=legendFor(v);
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  try{localStorage.setItem("fg-view",v)}catch(e){}
+}
+document.querySelectorAll(".vbtn").forEach(b=>b.addEventListener("click",()=>render(b.dataset.v)));
+let start="buy";try{start=localStorage.getItem("fg-view")||"buy"}catch(e){}
+
+// kcal per 100 g edible, edible yield, default unit, grams each, container oz
+const M={Kiwi:[61,.86,"ea",75,16],"Golden kiwi":[63,.86,"ct",100,16],Strawberries:[32,.94,"ct",0,16],Blackberries:[43,1,"ct",0,6],Pineapple:[50,.52,"ea",1600,16],Mango:[60,.69,"ea",400,0],Watermelon:[30,.52,"ea",6800,18],Orange:[47,.73,"lb",180,0],Cantaloupe:[34,.51,"ea",1400,16],Peach:[39,.96,"lb",150,0],Blueberries:[57,1,"ct",0,6],Grapes:[69,.96,"lb",1361,0],Honeydew:[36,.54,"ea",2000,18],Raspberries:[52,1,"ct",0,6],Papaya:[43,.67,"lb",500,0],Banana:[89,.64,"lb",120,0],Dates:[277,.9,"ct",0,16],Pomegranate:[83,.52,"ea",280,0],Apple:[52,.9,"lb",180,0],Cherries:[63,.9,"lb",907,0],Figs:[74,.99,"ct",0,8],Grapefruit:[42,.5,"ea",330,0],Pear:[57,.9,"lb",180,0]};
+const $=id=>document.getElementById(id);
+const pf=$("pf"),po=$("po"),pu=$("pu"),pp=$("pp"),pz=$("pz"),pzl=$("pzl");
+function ozVal(){return (parseFloat(pzl.value)||0)*16+(parseFloat(pz.value)||0)}
+function setOz(o){pzl.value=Math.floor(o/16)||"";pz.value=Math.round((o%16)*10)/10||""}
+pf.innerHTML=Object.keys(M).sort().map(n=>`<option>${n}</option>`).join("");
+function fmtSize(oz){oz=Math.round(oz*10)/10;if(!(oz>16))return oz+" oz";const lb=Math.floor(oz/16),r=Math.round((oz-lb*16)*10)/10;return lb+" lb"+(r?" "+r+" oz":"")}
+function grams(n,u,oz){const m=M[n];return u==="lb"?453.6:u==="ct"?oz*28.35:(m[3]||m[4]*28.35)}
+const CUT=new Set(["Pineapple","Watermelon","Honeydew","Cantaloupe"]);
+const cut=(n,u)=>CUT.has(n)&&u!=="ea";
+function cost100(n,u,price,oz){const m=M[n];const kcal=grams(n,u,oz)*(cut(n,u)?1:m[1])*m[0]/100;return kcal>0?price/kcal*100:NaN}
+function finalScore(it,w){const buy=B[it.n][it.t];const adj=w*25*Math.log2(1/it.k);return Math.max(0,Math.min(120,Math.round(buy+adj)))}
+let items=[];try{items=JSON.parse(localStorage.getItem("fg-items2")||"null")}catch(e){items=null}
+if(!Array.isArray(items))items=[{n:"Banana",t:"c",u:"lb",p:.65,ex:1},{n:"Strawberries",t:"o",u:"ct",p:5.99,oz:16,ex:1},{n:"Kiwi",t:"c",u:"ea",p:.5,ex:1},{n:"Blueberries",t:"o",u:"ct",p:4.99,oz:6,ex:1},{n:"Apple",t:"c",u:"lb",p:1.33,ex:1}];
+let uid=0;items.forEach(i=>{i.k=cost100(i.n,i.u,i.p,i.oz);i.id=++uid});
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+function save(){try{localStorage.setItem("fg-items2",JSON.stringify(items))}catch(e){}}
+function w(){return +$("budget").value/100}
+const uname={lb:"/lb",ct:"container",ea:"each"};
+function renderPrice(){
+  $("wlabel").textContent=$("budget").value+"%";
+  const W=w();
+  const rows=items.map((it,i)=>({it,i,s:finalScore(it,W)})).sort((a,b)=>b.s-a.s);
+  const before={};$("plist").querySelectorAll(".prow").forEach(e=>before[e.dataset.id]=e.getBoundingClientRect().top);
+  $("plist").innerHTML=rows.length?rows.map((r,k)=>{const it=r.it;
+    const sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
+    return `<div class="row prow" data-id="${it.id}"><span class="rank">${k+1}</span><div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal</small></div><div class="scores" style="align-items:center">${chip("Final",r.s)}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
+  $("plist").querySelectorAll(".x").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);save();renderPrice()});
+  if(!calm.matches)$("plist").querySelectorAll(".prow").forEach(e=>{const t=before[e.dataset.id];if(t==null)return;const d=t-e.getBoundingClientRect().top;if(Math.abs(d)<1)return;
+    e.style.position="relative";e.style.zIndex=d>0?2:1;
+    e.animate([{transform:`translateY(${d}px)`,background:d>0?"var(--accent-soft)":"var(--surface)"},{transform:"none",background:"var(--surface)"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>{e.style.zIndex=""}});
+}
+function syncUnit(){const m=M[pf.value];const c=CUT.has(pf.value)?" (edible portion)":"";pu.options[0].text="Per lb"+c;pu.options[1].text="Per container"+c;$("pzwrap").hidden=pu.value!=="ct";preview()}
+pf.onchange=()=>{pu.value=M[pf.value][2];pz.value="";pzl.value="";syncUnit()};
+pu.onchange=syncUnit;
+function preview(){const price=parseFloat(pp.value);
+  if(!(price>0)){$("pv").textContent="Enter a price to see the cost per 100 calories.";return}
+  const k=cost100(pf.value,pu.value,price,ozVal());
+  if(!isFinite(k)){$("pv").textContent="Enter the container size from the label.";return}
+  const s=finalScore({n:pf.value,t:po.value,k},w());
+  const lb=grams(pf.value,"ea",0)/453.6;const as=pu.value==="ea"?` · assumes about ${lb<1?(lb*16).toFixed(0)+" oz":lb.toFixed(1).replace(/\.0$/,"")+" lb"} each`:"";
+  $("pv").innerHTML=`<b>$${k.toFixed(2)}</b> per 100 calories · final score <b>${s} ${g(s)}</b>${as}`;
+}
+pp.addEventListener("input",()=>{const d=pp.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,5);pp.value=d?(+d/100).toFixed(2):""});
+[pp,pz,pzl,po].forEach(e=>e.addEventListener("input",preview));
+$("add").onclick=()=>{const price=parseFloat(pp.value);
+  const k=cost100(pf.value,pu.value,price,ozVal());
+  if(!(price>0)||!isFinite(k)){preview();pp.focus();return}
+  items=items.filter(i=>!i.ex);
+  items.push({n:pf.value,t:po.value,u:pu.value,p:price,oz:pu.value==="ct"?ozVal():undefined,k,id:++uid});
+  save();pp.value="";preview();renderPrice()};
+$("clear").onclick=()=>{items=[];save();renderPrice()};
+$("budget").addEventListener("input",()=>{try{localStorage.setItem("fg-w",$("budget").value)}catch(e){}renderPrice();preview()});
+try{const sw=localStorage.getItem("fg-w");if(sw)$("budget").value=sw}catch(e){}
+pf.value="Strawberries";pu.value="ct";syncUnit();renderPrice();
+function buildWeights(){const g=$("wgrid"),S=W.reduce((a,b)=>a+b,0);
+  g.innerHTML=NM.map((m,i)=>`${i===0?'<div class="wgroup">Main weights</div>':i===10?'<div class="wgroup">More nutrients (off by default)</div>':""}<div class="wrow${W[i]>0?" on":""}"><label for="w${i}">${m[0]}</label><span class="ws" id="ws${i}">${S?Math.round(W[i]/S*100):0}%</span><input type="range" id="w${i}" min="0" max="25" step="0.5" value="${W[i]}" data-i="${i}"></div>`).join("");
+  g.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{W[+el.dataset.i]=+el.value;onWeights()}));}
+function onWeights(){const S=W.reduce((a,b)=>a+b,0);
+  NM.forEach((m,i)=>{$("ws"+i).textContent=(S?Math.round(W[i]/S*100):0)+"%";$("ws"+i).parentElement.classList.toggle("on",W[i]>0)});
+  try{localStorage.setItem("fg-weights",JSON.stringify(W))}catch(e){}
+  computeScores();render("health");renderPrice();markPreset();}
+$("wreset").onclick=()=>{W=DEFW.slice();buildWeights();onWeights()};
+const PRESETS=[
+ ["Typical American",[12,6,14,18,4,0,10,6,0,12,10,0,0,0,0,0,0,0,0,8,0,0],"Targets the nutrients most Americans fall short on: potassium, magnesium, calcium, vitamins A, C, E and K, and choline. The starting point for everyone."],
+ ["Low vegetable",[17,17,14,10,12,8,10,5,3,2,0,0,0,0,0,0,0,0,0,0,0,5],"Few vegetables. Fruit has to cover vitamins E and K, magnesium, folate and the lutein that greens usually supply."],
+ ["Carnivore",[12,10,18,6,8,2,24,6,7,5,0,0,0,0,0,0,0,0,0,0,2,0],"Steak, eggs and other meat, little fruit. Meat covers B vitamins, iron, zinc, choline and a fair amount of potassium, so the little fruit eaten should bring vitamin C and magnesium."],
+ ["High vegetable",[3,0,4,14,3,6,12,18,8,0,0,8,0,0,6,8,0,0,0,0,10,0],"Lots of greens already supply vitamin K, folate, calcium and lutein. Fruit is judged on polyphenols, potassium, vitamin C, lycopene and B vitamins."],
+ ["Vegan",[0,0,4,0,0,0,14,0,4,16,0,4,10,0,0,4,12,12,0,10,0,0],"Plants already supply potassium, folate, magnesium and vitamin K. Fruit is judged on calcium, iron, zinc, choline and riboflavin, plus vitamin C to help absorb plant iron. B12 must come from a supplement."],
+ ["Electrolytes",[0,0,25,25,4,8,8,6,0,10,0,0,0,0,0,0,0,0,4,0,0,0],"For heart health, training and sauna days. Potassium and magnesium lead, with calcium, phosphorus, thiamin, vitamin C and polyphenols."]];
+function markPreset(){const i=PRESETS.findIndex(p=>p[1].every((x,j)=>x===W[j]));$("presets").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));$("pdesc").textContent=i>=0?PRESETS[i][2]:"Custom weights."}
+$("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join("");
+$("presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{W=PRESETS[+b.dataset.i][1].slice();buildWeights();onWeights()});
+function fibLabel(){const v=Object.keys(FIB).map(fibBonus),lo=Math.round(Math.min(...v)),hi=Math.round(Math.max(...v));
+  const a=Math.abs(FT),k=a<=.35?"Slightly ":a<=.7?"":"Strongly ",t=FT===0?"Fiber is neutral":`${k}${FT>0?"penalizing":"favoring"} fiber`;
+  $("fibnow").innerHTML=`<span class="fibpill ${FT>0?"neg":FT<0?"pos":""}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`}
+$("fib").value=-FT*100;fibLabel();
+$("fib").addEventListener("input",()=>{FT=-$("fib").value/100;try{localStorage.setItem("fg-fiber",FT)}catch(e){}fibLabel();computeScores();render("health");renderPrice()});
+
+// ---- flavor profiles ----
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const FRUITS=Object.keys(ND).sort();
+function cleanR(r){const o={};FRUITS.forEach(f=>{const v=Number(r&&r[f]);o[f]=isFinite(v)?Math.max(1,Math.min(10,Math.round(v))):5});return o}
+let DBP=[],LOCP=[],DBX=null,MYID=null,OWNER=false;
+try{const x=JSON.parse(localStorage.getItem("fg-locflav")||"[]");if(Array.isArray(x))LOCP=x.map(p=>({name:String(p.name||"Someone").slice(0,30),r:cleanR(p.r)}))}catch(e){}
+let ACTIVE="";try{ACTIVE=localStorage.getItem("fg-flavp")||""}catch(e){}
+function allProfs(){return [...DBP.map(p=>({id:"db:"+p.doc,name:p.name,r:p.r,doc:p.doc})),...LOCP.map((p,i)=>({id:"loc:"+i,name:p.name,r:p.r,local:true}))]}
+function applyProfile(){const ps=allProfs(),p=ps.find(x=>x.id===ACTIVE)||ps.find(x=>x.local||x.doc===MYID)||ps[0];if(p){FLAV=p.r;ACTNAME=p.name}else{FLAV=MEFLAV;ACTNAME=""}computeScores()}
+function refreshAll(){applyProfile();renderProfiles();render(CURV);renderPrice()}
+function renderProfiles(){const ps=allProfs();
+  $("fprof").innerHTML=ps.length?"":`<span class="hint">No ratings yet. Tap Rate fruits to add yours.</span>`;if(ps.length)$("fprof").innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===ACTIVE}">${esc(p.name)}${p.local?" (this device)":""}</button>`).join("");
+  $("fprof").querySelectorAll("button").forEach(b=>b.onclick=()=>{ACTIVE=b.dataset.id;markFlavSet();try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}refreshAll()});
+  const a=ps.find(p=>p.id===ACTIVE);$("fremove").hidden=!a||(a.doc&&!OWNER&&a.doc!==MYID);}
+$("fremove").onclick=async()=>{const a=allProfs().find(p=>p.id===ACTIVE);if(!a)return;
+  if(a.local){LOCP.splice(+a.id.slice(4),1);try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}}
+  else if(a.doc&&DBX){try{await DBX.doc("flavors/"+a.doc).delete()}catch(e){}}
+  ACTIVE="";try{localStorage.setItem("fg-flavp","")}catch(e){}refreshAll()};
+function codeFor(name,r){return name+": "+FRUITS.map(f=>f+" "+r[f]).join(", ")}
+const normF=w=>w.toLowerCase().trim().replace(/\s+/g," ").replace(/ies$/,"y").replace(/(ch|sh|o)es$/,"$1").replace(/s$/,"");
+function parseCode(t){const m=t.match(/^\s*([^:\n]{1,30}):([\s\S]*)$/);if(!m)return null;const r={};let n=0;
+  for(const part of m[2].split(",")){const x=part.match(/^\s*([A-Za-z][A-Za-z ]*?)\s*[:=]?\s*(\d{1,2})\s*$/);if(!x)continue;const k=normF(x[1]);const f=FRUITS.find(f=>normF(f)===k);if(f){r[f]=+x[2];n++}}
+  return n>=10?{name:m[1].trim(),r:cleanR(r)}:null}
+function buildRater(){$("rgrid").innerHTML=FRUITS.map((f,i)=>`<div class="rrow"><label for="rt${i}">${f}</label><b id="rv${i}">5</b><input type="range" id="rt${i}" min="1" max="10" step="1" value="5" data-i="${i}"></div>`).join("");
+  $("rgrid").querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{$("rv"+el.dataset.i).textContent=el.value}))}
+$("rateBtn").onclick=()=>{$("rater").hidden=false;$("rshare").hidden=true;$("rmsg").textContent="";$("rname").focus()};
+$("rcancel").onclick=()=>{$("rater").hidden=true};
+$("rsave").onclick=async()=>{const name=$("rname").value.trim().slice(0,30);
+  if(!name){$("rmsg").textContent="Add your name first.";$("rname").focus();return}
+  const r={};FRUITS.forEach((f,i)=>r[f]=+$("rt"+i).value);
+  let saved=false;
+  if(DBX&&MYID){try{await DBX.doc("flavors/"+MYID).set({name,ratings:r,updated:Date.now()});saved=true;ACTIVE="db:"+MYID}catch(e){}}
+  if(!saved){const j=LOCP.findIndex(p=>p.name===name);const p={name,r:cleanR(r)};if(j>=0)LOCP[j]=p;else LOCP.push(p);
+    try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}ACTIVE="loc:"+(j>=0?j:LOCP.length-1);
+    $("rcode").value=codeFor(name,cleanR(r));$("rshare").hidden=false;}
+  try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}
+  markFlavSet();try{localStorage.setItem("fg-rated","1")}catch(e){}
+  $("rmsg").textContent=saved?`Saved. ${name} is now a choice for everyone who opens this page.`:`Saved on this device. Send the text below so it can be added for everyone.`;
+  refreshAll()};
+$("rcopy").onclick=async()=>{const t=$("rcode");try{await navigator.clipboard.writeText(t.value);$("rcopy").textContent="Copied"}catch(e){t.focus();t.select();$("rcopy").textContent="Text selected, copy it"}};
+$("iadd").onclick=async()=>{const p=parseCode($("icode").value);
+  if(!p){$("imsg").textContent="Couldn't read that. It should look like: Name: Apple 8, Banana 6, ...";return}
+  let ok=false;if(DBX){try{const id="imp-"+Date.now().toString(36);await DBX.doc("flavors/"+id).set({name:p.name,ratings:p.r,updated:Date.now()});ACTIVE="db:"+id;ok=true}catch(e){}}
+  if(!ok){LOCP.push(p);try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}ACTIVE="loc:"+(LOCP.length-1)}
+  try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}
+  markFlavSet();
+  $("imsg").textContent=ok?`Added ${p.name} for everyone.`:`Added ${p.name} on this device only.`;$("icode").value="";refreshAll()};
+let SHEETN=null;
+function FLAVSETOK(){return hasRated()}
+function openSheet(n){SHEETN=n;const d=document.getElementById("sheet");document.getElementById("sheetBody").innerHTML=sheetHTML(n);document.getElementById("sheetClose").onclick=()=>d.close();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}document.getElementById("sheetBody").scrollTop=0}
+document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")e.target.close()});
+document.getElementById("sheet").addEventListener("close",()=>{SHEETN=null});
+function hasRated(){try{if(localStorage.getItem("fg-rated")==="1")return true}catch(e){}return LOCP.length>0||(!!MYID&&DBP.some(p=>p.doc===MYID))}
+function openRater(){render("flavor");$("rater").hidden=false;$("rshare").hidden=true;$("rmsg").textContent="";setTimeout(()=>{$("rater").scrollIntoView({behavior:"smooth",block:"start"});$("rname").focus({preventScroll:true})},50)}
+$("ctaRate").onclick=openRater;$("lockRate").onclick=openRater;
+function fwLabels(){["","2"].forEach(x=>{$("fw"+x).value=Math.round(FWT*100);$("fwlabel"+x).textContent=Math.round(FWT*100)+"%";$("hwlabel"+x).textContent=Math.round((1-FWT)*100)+"%"})}
+fwLabels();
+["fw","fw2"].forEach(id=>$(id).addEventListener("input",()=>{FWT=+$(id).value/100;try{localStorage.setItem("fg-fw",FWT)}catch(e){}fwLabels();computeScores();render(CURV);renderPrice()}));
+buildRater();applyProfile();renderProfiles();
+(async()=>{if(!window.claude||!claude.use){$("importBox").hidden=false;return}
+  const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(user){OWNER=await user.isOwner();MYID=await user.id();if(OWNER)$("importBox").hidden=false;render(CURV)}
+  if(!db)return;DBX=db;
+  db.collection("flavors").onSnapshot(sn=>{DBP=sn.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return {doc:d.id,name:String(x.name||"Someone").slice(0,30),r:cleanR(x.ratings)}});refreshAll()},()=>{});
+})();
+
+// ---- nutrient finder ----
+const REC_ORDER=[6,3,"fib",1,0,4,2,10,11,8,15,7,20,21,9,16,5,12,13,14,17,18,19];
+const REC_COMMON=10;
+let RECSEL=[];try{const x=JSON.parse(localStorage.getItem("fg-rec")||"[]");if(Array.isArray(x))RECSEL=x.filter(k=>REC_ORDER.includes(k))}catch(e){}
+let RECMORE=false;
+const recName=k=>k==="fib"?"Fiber":NM[k][0];
+const lcN=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const recVal=(n,k)=>k==="fib"?FIB[n]:ND[n][k];
+const recMax={};REC_ORDER.forEach(k=>recMax[k]=Math.max(...Object.keys(ND).map(n=>recVal(n,k))));
+function recAmt(k,x){if(k==="fib")return pct(x/28*100);return dvTxt(k,x)}
+function recRank(n,k){const v=recVal(n,k);return Object.keys(ND).filter(m=>recVal(m,k)>v).length+1}
+function renderRec(keep){
+  const chips=REC_ORDER.filter((k,i)=>RECMORE||i<REC_COMMON||RECSEL.includes(k));
+  $("recchips").innerHTML=chips.map(k=>`<button type="button" data-k="${k}" aria-pressed="${RECSEL.includes(k)}">${recName(k)}</button>`).join("")+`<button type="button" class="more" id="recmore">${RECMORE?"Fewer":"More nutrients"}</button>`;
+  $("recchips").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k==="fib"?"fib":+b.dataset.k;RECSEL=RECSEL.includes(k)?RECSEL.filter(x=>x!==k):[...RECSEL,k];try{localStorage.setItem("fg-rec",JSON.stringify(RECSEL))}catch(e){}renderRec()});
+  $("recmore").onclick=()=>{RECMORE=!RECMORE;renderRec(true)};
+  $("recgo").disabled=!RECSEL.length;
+  if(keep)return;
+  $("recout").innerHTML=`<p class="hint">${RECSEL.length?"Tap Show fruits to see your matches.":"Pick one or more nutrients, then tap Show fruits."}</p>`;
+}
+function showRec(){
+  if(!RECSEL.length)return;
+  const names=Object.keys(ND);
+  const sc=names.map(n=>({n,s:RECSEL.reduce((a,k)=>a+recVal(n,k)/(recMax[k]||1),0)/RECSEL.length})).sort((a,b)=>b.s-a.s).slice(0,5);
+  $("recout").innerHTML=sc.map((r,i)=>{
+    const n=r.n,ranks=RECSEL.map(k=>recRank(n,k));
+    let why;
+    if(RECSEL.length===1){const k=RECSEL[0],rk=ranks[0],nm=lcN(recName(k));why=rk===1?`The richest source of ${nm} on the list.`:rk<=3?`One of the top 3 sources of ${nm}.`:rk<=6?`A strong source of ${nm}.`:`A decent source of ${nm}.`}
+    else{const top=RECSEL.filter((k,j)=>ranks[j]<=5).map(k=>lcN(recName(k)));why=top.length===RECSEL.length?(RECSEL.length===2?`Strong in both of your picks.`:`Strong in all ${RECSEL.length} of your picks.`):top.length?`A good mix, especially strong in ${top.join(" and ")}.`:`A good balance of your picks.`}
+    const vals=RECSEL.map(k=>`<span>${recName(k)} ${recAmt(k,recVal(n,k))}</span>`).join("");
+    const dvOf=k=>k==="fib"?recVal(n,k)/28*100:DV[k]?recVal(n,k)/DV[k]*100:null;
+    const also=REC_ORDER.filter(k=>{if(RECSEL.includes(k))return false;const d=dvOf(k);return d==null?recVal(n,k)/(recMax[k]||1)>=0.5:d>=10&&recVal(n,k)/(recMax[k]||1)>=0.35}).sort((a,b)=>recVal(n,b)/recMax[b]-recVal(n,a)/recMax[a]).slice(0,3).map(k=>lcN(recName(k)));
+    const h=(F.find(x=>x[0]===n)||[])[3];
+    return `<button type="button" class="reccard" data-n="${n}" aria-haspopup="dialog"><span class="rectop"><span class="recrank">${i+1}</span><b>${n}</b>${h!=null?`<span class="chip-sm g-${g(h)}">Health ${h} ${g(h)}</span>`:""}</span><p class="recwhy">${why}</p><span class="recvals">${vals}</span>${also.length?`<p class="recalso">Also rich in ${also.length>1?also.slice(0,-1).join(", ")+" and "+also[also.length-1]:also[0]}.</p>`:""}</button>`}).join("")+`<p class="hint">Amounts are per 100 calories. Tap a fruit for its full stat sheet.</p>`;
+  $("recout").querySelectorAll(".reccard").forEach(b=>b.onclick=()=>openSheet(b.dataset.n));
+}
+$("recgo").onclick=showRec;
+try{if(localStorage.getItem("fg-recopen")==="1")$("recdet").open=true}catch(e){}
+$("recdet").addEventListener("toggle",()=>{try{localStorage.setItem("fg-recopen",$("recdet").open?"1":"0")}catch(e){}});
+renderRec();
+buildWeights();markPreset();
+render(start);
+</script>
+
+</body>
+</html>
