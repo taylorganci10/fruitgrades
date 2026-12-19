@@ -318,6 +318,22 @@ details[open] summary{margin-bottom:10px}
 .pfw[open] summary{margin-bottom:14px}
 .bbox details[open] summary{margin-bottom:14px}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+
+.gear{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer}
+.gear:hover{color:var(--accent)}
+.gear:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.st-sec{display:flex;flex-direction:column;gap:10px}
+.st-sec h3{margin:0;font:800 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.st-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--track);border-radius:12px;padding:4px}
+.st-seg button{font:600 14px var(--body);min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+.st-seg button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow);font-weight:700}
+.st-row{display:flex;flex-wrap:wrap;gap:8px}
+.st-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.st-list b{text-align:right}
+.st-danger{border:1px solid var(--gF);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.btn.danger{background:var(--gF);color:var(--surface)}
+.st-msg{font-size:14px;color:var(--accent);min-height:1em;margin:0}
 </style>
 
 <div class="wrap">
@@ -501,6 +517,9 @@ details[open] summary{margin-bottom:10px}
   </section>
 </div>
 
+
+  <button class="gear" id="gearBtn" aria-label="Settings" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <dialog class="sheet" id="settings" aria-labelledby="stTitle"><div class="sheet-body" id="stBody"></div></dialog>
   <div class="ob" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
     <div class="ob-in" id="obIn"></div>
   </div>
@@ -1046,6 +1065,42 @@ $("wquiz").onclick=()=>QPROFS.length?obWho():startQuiz(-1);
 buildWeights();markPreset();
 render(start);
 try{if(localStorage.getItem("fg-welcomed")!=="1")obWelcome()}catch(e){obWelcome()}
+
+// ---- settings ----
+function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme")}
+let THEME="system";try{THEME=localStorage.getItem("fg-theme")||"system"}catch(e){}applyTheme(THEME);
+function fgKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith("fg-"))k.push(x)}}catch(e){}return k}
+function stCounts(){const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+  const sv=J("fg-saved","{}");let np=0;Object.values(sv||{}).forEach(a=>{if(Array.isArray(a))np+=a.length});
+  return [["Quiz profiles",(J("fg-qprofiles","[]")||[]).length],["Flavor ratings on this device",(J("fg-locflav","[]")||[]).length+(MYID&&DBP.some(p=>p.doc===MYID)?1:0)],["Stores",(J("fg-stores","[]")||[]).length],["Saved prices",np],["Price check list",(J("fg-items2","[]")||[]).length]]}
+let RESETARM=false;
+function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Settings</h2><p class="hint">Everything here is saved on this device only.</p></div><button class="sh-x" id="stClose" aria-label="Close settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <section class="st-sec"><h3>Appearance</h3><div class="st-seg" role="group" aria-label="Theme">${[["system","System"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<button data-t="${v}" aria-pressed="${THEME===v}">${l}</button>`).join("")}</div></section>
+  <section class="st-sec"><h3>Your profile</h3><div class="st-row"><button class="btn ghost" id="stQuiz">Take the quiz</button><button class="btn ghost" id="stWelcome">Show welcome screen</button></div></section>
+  <section class="st-sec"><h3>Your data</h3><ul class="st-list">${stCounts().map(([a,b])=>`<li>${a}</li><b>${b}</b>`).join("")}</ul>
+    ${window.claude?"":`<p class="hint" style="margin:0">Moving to a new phone or browser? Save a backup here and load it there.</p>
+    <div class="st-row"><button class="btn ghost" id="stExport">Save backup</button><button class="btn ghost" id="stImport">Load backup</button><input type="file" id="stFile" accept=".json,application/json" hidden></div>`}<p class="st-msg" id="stMsg" role="status"></p></section>
+  <section class="st-sec st-danger"><h3 style="color:var(--gF)">Reset</h3><p class="hint" style="margin:0">Erases your quiz profiles, flavor ratings, stores, saved prices, sliders and settings on this device${MYID&&DBP.some(p=>p.doc===MYID)?", and removes your shared flavor ratings":""}. The site starts over like your first visit. This can't be undone.</p>
+    <button class="btn danger" id="stReset">${RESETARM?"Tap again to erase everything":"Reset all data"}</button>${RESETARM?`<button class="btn ghost" id="stCancel">Cancel</button>`:""}</section>
+  <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient data from USDA, pesticide data from EWG 2026</p>`}
+function renderSettings(){const b=$("stBody");b.innerHTML=settingsHTML();const d=$("settings");
+  $("stClose").onclick=()=>d.close();
+  b.querySelectorAll(".st-seg button").forEach(x=>x.onclick=()=>{THEME=x.dataset.t;try{localStorage.setItem("fg-theme",THEME)}catch(e){}applyTheme(THEME);renderSettings()});
+  $("stQuiz").onclick=()=>{d.close();QPROFS.length?obWho():startQuiz(-1)};
+  $("stWelcome").onclick=()=>{d.close();obWelcome()};
+  if($("stExport"))$("stExport").onclick=()=>{const o={app:"fruitgrades",v:1,date:new Date().toISOString(),data:{}};fgKeys().forEach(k=>{try{o.data[k]=localStorage.getItem(k)}catch(e){}});
+    const blob=new Blob([JSON.stringify(o,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fruit-grades-backup-"+todayStr()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$("stMsg").textContent="Backup saved to your downloads."};
+  if($("stImport"))$("stImport").onclick=()=>$("stFile").click();
+  if($("stFile"))$("stFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=="fruitgrades"||typeof o.data!=="object")throw 0;
+      fgKeys().forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith("fg-")&&typeof v==="string")localStorage.setItem(k,v)});location.reload()}catch(err){$("stMsg").textContent="That file isn't a Fruit Grades backup."}};r.readAsText(f)};
+  $("stReset").onclick=async()=>{if(!RESETARM){RESETARM=true;renderSettings();$("stReset").focus();return}
+    $("stReset").disabled=true;$("stReset").textContent="Erasing…";
+    if(DBX&&MYID&&DBP.some(p=>p.doc===MYID)){try{await DBX.doc("flavors/"+MYID).delete()}catch(e){}}
+    fgKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});try{sessionStorage.clear()}catch(e){}
+    location.reload()};
+  if($("stCancel"))$("stCancel").onclick=()=>{RESETARM=false;renderSettings()};}
+$("gearBtn").onclick=()=>{RESETARM=false;renderSettings();const d=$("settings");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}$("stBody").scrollTop=0};
+$("settings").addEventListener("close",()=>{RESETARM=false});
 </script>
 
 </body>
