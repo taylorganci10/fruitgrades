@@ -16,7 +16,7 @@
 </head>
 <body>
 <title>Fruit Grades</title>
-<meta name="claude:search" content="A fruit shopping guide that grades fruits on health, flavor and price per calorie. Switch between Buy Score, Health and Flavor lists, tap any fruit for a full stat sheet with nutrients, sugars, glycemic index and fullness, and enter shelf prices in Price check. Clean green and white app design that follows light and dark mode. Also a produce scorecard or nutrition ranking tool.">
+<meta name="claude:search" content="A fruit shopping guide that grades fruits on health, flavor and price per calorie. Switch between Buy Score, Health and Flavor lists, tap any fruit for a full stat sheet with nutrients, sugars, glycemic index and fullness, and enter shelf prices in Price check. New visitors get a welcome screen and an optional quiz about diet, supplements, activity and sweat that sets nutrient weights. Clean green and white app design that follows light and dark mode. Also a produce scorecard or nutrition ranking tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: clean app shell — large title, one green action card, segmented tabs, list in a single rounded card */
@@ -183,6 +183,53 @@ details[open] summary{margin-bottom:10px}
 .form .sizes label{flex-direction:row;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:14px}
 @media (max-width:520px){.form{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+.ob{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ob-in{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:18px}
+.ob h1{font:800 34px/1.1 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.ob h2{font:800 24px/1.2 var(--display);margin:0;text-wrap:balance}
+.ob p{margin:0;font-size:16px;color:var(--muted);max-width:60ch}
+.ob-hero{background:var(--hero);color:var(--hero-ink);border-radius:28px;padding:28px 22px;display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.ob-hero p{color:var(--hero-sub)}
+.ob-fruits{display:flex;gap:0}
+.ob-fruits span{width:46px;height:46px;border-radius:50%;border:5px solid;box-sizing:border-box;margin-right:-8px}
+.ob-pts{display:flex;flex-direction:column;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.ob-pts li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ob-pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:8px;flex:none}
+.ob-big{min-height:54px;font-size:17px;width:100%}
+.ob-foot{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:8px}
+.ob-link{background:none;border:0;color:var(--muted);font:600 15px var(--body);min-height:44px;cursor:pointer;text-decoration:underline}
+.ob-choice{display:flex;flex-direction:column;gap:12px}
+.ob-card{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px;cursor:pointer}
+.ob-card b{font:800 18px var(--display)}
+.ob-card span{font-size:14px;color:var(--muted)}
+.ob-card.main{border-color:var(--accent)}
+.ob-card .tagline{font-size:12px;font-weight:700;color:var(--accent)}
+.ob-card:focus-visible,.ob-opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ob-top{display:flex;align-items:center;gap:12px}
+.ob-prog{flex:1;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.ob-prog i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .25s ease}
+.ob-step{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.ob-opts{display:flex;flex-direction:column;gap:10px}
+.ob-opts.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ob-opt{min-height:52px;font:600 15px var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 14px;text-align:left;cursor:pointer}
+.ob-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.ob-nav{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.ob-nav .btn{flex:1;min-height:50px}
+.ob-res{display:flex;flex-direction:column;gap:8px}
+.ob-r{background:var(--surface);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ob-r .top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.ob-r .why{font-size:13px;color:var(--muted)}
+.ob-r .bar{max-width:none;margin:0}
+.ob-cov{font-size:14px;color:var(--muted)}
+.ob-name{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.ob-name input{font:500 17px var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px;width:100%}
+.ob-name input:focus-visible{outline:none;border-color:var(--accent)}
+.ob-seg{align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+.presets button.mine::before{content:"\2605  ";color:inherit}
+.ob-prof{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.ob-prof .ob-link{align-self:flex-end;min-height:36px;font-size:13px}
+.ob-note{font-size:12px;color:var(--muted)}
+@media (max-width:380px){.ob-opts.many{grid-template-columns:1fr}}
 .recbox{padding:4px 18px}
 .recbox summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none}
 .recbox summary::-webkit-details-marker{display:none}
@@ -197,6 +244,13 @@ details[open] summary{margin-bottom:10px}
 .recchips button{font:600 13px var(--body);color:var(--ink);background:var(--track);border:0;border-radius:999px;min-height:36px;padding:0 13px;cursor:pointer}
 .recchips button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .recchips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.recchips button.need{box-shadow:inset 0 0 0 2px var(--accent)}
+.recchips button.need[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--on-accent),0 0 0 2px var(--accent)}
+.recneed{margin:-4px 0 0;display:flex;align-items:center;gap:6px}
+.recneed::before{content:"";width:18px;height:12px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--accent);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bolt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:var(--gC-bg);color:var(--gC);vertical-align:-3px}
+.bolt.in{width:auto;height:auto;margin:0;background:none;color:inherit;vertical-align:-2px}
 .recchips .more{background:none;color:var(--accent);text-decoration:underline;padding:0 6px}
 .btn:disabled{opacity:.45;cursor:default}
 .recout{display:flex;flex-direction:column;gap:8px}
@@ -293,8 +347,9 @@ details[open] summary{margin-bottom:10px}
     <details id="recdet">
     <summary><span class="rs-t"><b>Find fruits for a nutrient</b><span class="hint">Vitamin C, potassium, fiber and more</span></span><span class="rs-c" aria-hidden="true"></span></summary>
     <div class="recin">
-    <p class="hint">Pick one or more nutrients, then tap Show fruits to see the best fruits for them, measured per 100 calories.</p>
+    <p class="hint">Pick one or more nutrients, or Workout fuel, then tap Show fruits. Nutrients are measured per 100 calories. A lightning bolt in the lists marks the best workout fuel.</p>
     <div class="recchips" id="recchips" role="group" aria-label="Nutrients to find"></div>
+    <p class="hint recneed" id="recneed" hidden></p>
     <div class="actions"><button class="btn" id="recgo">Show fruits</button></div>
     <div class="recout" id="recout" aria-live="polite"></div>
     </div>
@@ -318,7 +373,7 @@ details[open] summary{margin-bottom:10px}
   </section>
 
   <section class="card wbox" id="wbox" hidden>
-    <div class="whead"><h2>Nutrient weights</h2><button class="btn ghost" id="wreset">Reset to defaults</button></div>
+    <div class="whead"><h2>Nutrient weights</h2><div class="actions"><button class="btn ghost" id="wquiz">Take the quiz</button><button class="btn ghost" id="wreset">Reset to defaults</button></div></div>
     <p class="hint">Slide to change how much each nutrient counts. Health, Buy Score and Price check all update. The percent is each nutrient's share of the nutrient score.</p>
     <div class="presets" id="presets" role="group" aria-label="Diet profiles"></div>
     <p class="hint" id="pdesc"></p>
@@ -328,6 +383,18 @@ details[open] summary{margin-bottom:10px}
       <input type="range" id="fib" min="-100" max="100" step="10" value="-100" list="fticks" aria-label="Fiber preference">
       <datalist id="fticks"><option value="-100"></option><option value="-50"></option><option value="0"></option><option value="50"></option><option value="100"></option></datalist>
       <span class="now" id="fibnow"></span>
+    </div>
+    <div class="slider fslider">
+      <div class="wgroup">Blood sugar (glycemic index)</div>
+      <div class="ends"><span>Quick energy</span><span>Neutral</span><span>Low GI</span></div>
+      <input type="range" id="gi" min="-100" max="100" step="10" value="0" list="fticks" aria-label="Glycemic index preference">
+      <span class="now" id="ginow"></span>
+    </div>
+    <div class="slider fslider">
+      <div class="wgroup">Fullness (weight goals)</div>
+      <div class="ends"><span>Calorie-dense</span><span>Neutral</span><span>Filling</span></div>
+      <input type="range" id="sat" min="-100" max="100" step="10" value="0" list="fticks" aria-label="Fullness preference">
+      <span class="now" id="satnow"></span>
     </div>
     <div class="wgrid" id="wgrid"></div>
   </section>
@@ -405,12 +472,18 @@ details[open] summary{margin-bottom:10px}
         <li><b>Flavor</b>: your own rating of each fruit from 1 (dislike) to 10 (love).</li>
         <li><b>Buy Score</b>: 75% health, 25% flavor by default; change it under the Buy Score list. It unlocks once you save your own fruit ratings, and stays unlocked on that device. Flavor is centered so the average Buy Score equals the average Health score (organic and conventional each), so flavor reorders fruits without dragging scores down.</li>
         <li><b>Price</b>: cost per 100 calories of the part you eat, after peel, rind, core and pits. $1.00 is neutral (between typical Sam's Club and Kroger prices, Nov 2026) and leaves the Buy Score unchanged. Cheaper fruit gets a bonus and pricier fruit a penalty: each halving or doubling of the cost moves the score by 25 points times the slider setting (0% to 70%). At 0% price is ignored. At 70%, a fruit at $0.50 gains about 18 points and one at $4.00 loses 35.</li>
+        <li><b>Blood sugar</b>: an optional glycemic slider. Fruit at the median glycemic load per 100 calories gets 0 points; the rest gain or lose up to 10 points as the slider moves toward low GI or quick energy. Neutral by default.</li>
+        <li><b>Fullness</b>: an optional slider for weight goals. Fruit at the median fullness (food volume and fiber per 100 calories) gets 0 points; the rest gain or lose up to 10 points as the slider moves toward filling (losing weight) or calorie-dense (gaining weight).</li>
         <li><b>Grades</b>: A 90+, B 80+, C 70+, D 60+, F below 60.</li>
         <li>Sources: <a href="https://non-gmoreport.com/?p=18996">EWG 2026 lists</a>; nutrient values are approximate USDA figures.</li>
       </ul>
     </details>
   </section>
 </div>
+
+  <div class="ob" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
+    <div class="ob-in" id="obIn"></div>
+  </div>
 
 <script>
 try{document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}catch(e){}
@@ -420,6 +493,10 @@ const CAP=[1.915, 36.84, 37.21, 506.7, 60.0, 0.1264, 121.6, 491.2, 1.202, 53.95,
 const FIB={"Cantaloupe": 2.647, "Papaya": 3.953, "Kiwi": 4.918, "Strawberries": 6.25, "Orange": 5.106, "Blackberries": 12.326, "Mango": 2.667, "Pineapple": 2.8, "Watermelon": 1.333, "Banana": 2.921, "Peach": 3.846, "Cherries": 3.333, "Blueberries": 4.211, "Grapes": 1.304, "Apple": 4.615, "Pear": 5.439, "Raspberries": 12.5, "Grapefruit": 3.81, "Pomegranate": 4.819, "Honeydew": 2.222, "Figs": 3.919, "Dates": 2.419, "Golden kiwi": 2.222};
 const FIBMAX=12.5;
 const PEST={"Cantaloupe": 20, "Papaya": 29, "Kiwi": 27, "Strawberries": 8, "Orange": 20, "Blackberries": 11, "Mango": 28, "Pineapple": 30, "Watermelon": 28, "Banana": 27, "Peach": 9, "Cherries": 10, "Blueberries": 12, "Grapes": 8, "Apple": 11, "Pear": 12, "Raspberries": 16, "Grapefruit": 20, "Pomegranate": 20, "Honeydew": 22, "Figs": 20, "Dates": 20, "Golden kiwi": 27};
+const GLV={"Kiwi": 9.97, "Golden kiwi": 10.97, "Strawberries": 7.12, "Blackberries": 2.5, "Pineapple": 13.81, "Mango": 11.39, "Watermelon": 18.24, "Orange": 8.6, "Peach": 8.62, "Grapes": 13.21, "Cantaloupe": 13.96, "Blueberries": 11.25, "Honeydew": 14.29, "Raspberries": 3.32, "Papaya": 12.49, "Banana": 11.58, "Dates": 10.36, "Pomegranate": 6.2, "Apple": 7.89, "Cherries": 4.85, "Figs": 12.11, "Grapefruit": 5.42, "Pear": 8.07};
+const GLMED=10.36,GLD=7.88;
+const FULLV={"Kiwi": 0.609, "Golden kiwi": 0.544, "Strawberries": 0.853, "Blackberries": 0.875, "Pineapple": 0.634, "Mango": 0.569, "Watermelon": 0.777, "Orange": 0.701, "Peach": 0.738, "Grapes": 0.495, "Cantaloupe": 0.761, "Blueberries": 0.618, "Honeydew": 0.733, "Raspberries": 0.814, "Papaya": 0.708, "Banana": 0.442, "Dates": 0.048, "Pomegranate": 0.503, "Apple": 0.657, "Cherries": 0.566, "Figs": 0.524, "Grapefruit": 0.713, "Pear": 0.642};
+const FUMED=0.642,FUD=0.233;
 const MEFLAV={};
 let FLAV=MEFLAV;
 const DEFW=[12,6,14,18,4,0,10,6,0,12,10,0,0,0,0,0,0,0,0,8,0,0];
@@ -431,6 +508,10 @@ const FMEAN=Object.values(FIB).reduce((a,b)=>a+b,0)/Object.keys(FIB).length, FBA
 let FWT=.25;try{const s=localStorage.getItem("fg-fw");if(s!==null&&!isNaN(+s))FWT=Math.max(0,Math.min(1,+s))}catch(e){}
 let FLAVSET=false;try{FLAVSET=localStorage.getItem("fg-flavset")==="1"}catch(e){}
 function markFlavSet(){FLAVSET=true;try{localStorage.setItem("fg-flavset","1")}catch(e){}}
+let GT=0;try{const s=localStorage.getItem("fg-gi");if(s!==null&&!isNaN(+s))GT=Math.max(-1,Math.min(1,+s))}catch(e){}
+const giPts=n=>GT*10*Math.max(-1,Math.min(1,(GLMED-GLV[n])/GLD));
+let ST=0;try{const s=localStorage.getItem("fg-sat");if(s!==null&&!isNaN(+s))ST=Math.max(-1,Math.min(1,+s))}catch(e){}
+const satPts=n=>ST*10*Math.max(-1,Math.min(1,(FULLV[n]-FUMED)/FUD));
 let FT=0;try{const s=localStorage.getItem("fg-fiber");if(s!==null&&!isNaN(+s))FT=+s}catch(e){}
 const FMIN=Math.min(...Object.values(FIB)), KLO=(20-FBASE)/(FMEAN-FMIN), KHI=20/FIBMAX;
 const fibBonus=n=>FBASE+FT*(FT>0?KLO:KHI)*(FMEAN-FIB[n]);
@@ -442,7 +523,7 @@ function computeScores(){
     if(S>0)NM.forEach((m,i)=>{if(W[i])s+=W[i]*Math.min(v[i]/CAP[i],1)});
     const nut=S>0?70*s/S:0, bonus=fibBonus(n), pc=PEST[n], po=pc>=27?30:28;
     const cv=r=>{const q=Math.round(r);return Math.round(q+.25*(100-q))};
-    H[n]={o:cv(nut+bonus+po),c:cv(nut+bonus+pc)};
+    const ga=Math.round(giPts(n)+satPts(n));H[n]={o:cv(nut+bonus+po)+ga,c:cv(nut+bonus+pc)+ga};
   }
   const names=Object.keys(ND),L=names.length;
   const fs=n=>50+((FLAV[n]??5)-2)/7*50, mf=names.reduce((a,n)=>a+fs(n),0)/L;
@@ -490,6 +571,15 @@ const FBMAX=Math.max(...Object.values(EX).map(e=>e[4]/e[0]*100));
 function fullness(e){const a=(Math.log(10000/e[0])-LGMIN)/(LGMAX-LGMIN),b=(e[4]/e[0]*100)/FBMAX;return Math.max(1,Math.round((0.75*a+0.25*b)*9+1))}
 const f1=x=>x>=100?Math.round(x).toString():x>=10?x.toFixed(1).replace(/\.0$/,""):x.toFixed(1);
 function gr(x){return x<0.05?"0 g":f1(x)+" g"}
+const FUEL={};(()=>{const c=x=>Math.max(0,Math.min(1,x));for(const n in EX){const e=EX[n],k=e[0],fk=e[4]/k*100,av=e[2]-e[4],fG=e[7]+e[9]/2,fF=e[8]+e[9]/2,r=fG?fF/fG:3,gi=e[10];
+  const s=0.35*(1-c(fk/8))+0.25*c((gi-30)/40)+0.25*c(av/25)+0.15*(1-c((r-1.1)/0.9));
+  const pros=[],cons=[];if(fk<3)pros.push("low fiber");if(gi>=55)pros.push("fast-acting carbs");if(av>=15)pros.push("carb-dense");if(r<=1.15)pros.push("an even sugar mix");
+  if(fk>=4.5)cons.push("too much fiber for mid-workout");if(r>1.5)cons.push("fructose-heavy, which can upset the stomach");if(av<9)cons.push("light on carbs, better as a light pre-workout snack");if(gi<40)cons.push("slow-release carbs");
+  FUEL[n]={s,lvl:s>=0.67?2:s>=0.58?1:0,pros,cons}}})();
+const FUELW=["Not ideal","Good","Great"];
+const boltHTML=n=>FUEL[n]&&FUEL[n].lvl===2?'<span class="bolt" title="Great workout fuel"><span class="sr">Great workout fuel</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>':"";
+function fuelWhy(n){const f=FUEL[n],cap=t=>t.charAt(0).toUpperCase()+t.slice(1),j=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0];
+  return f.lvl===2?cap(j(f.pros))+"."+(f.cons.length?" Note: "+f.cons[0]+".":""):f.lvl===1?(f.pros.length?cap(j(f.pros))+", but ":"")+(f.cons[0]||"not the fastest fuel")+".":cap(j(f.cons.length?f.cons:["slower, fiber-rich carbs"]))+"."}
 function sheetHTML(n){
   const e=EX[n],k=e[0],pc=x=>x/k*100,row=F.find(x=>x[0]===n)||[n,0,0,0,0,5];
   const [_,bo,bc,ho,hc]=row, fl=allProfs().length?FLAV[n]:null;
@@ -517,11 +607,12 @@ function sheetHTML(n){
     <p class="sh-line"><b>Fructose to glucose ${ratio?ratio.toFixed(2):"–"} : 1</b> · ${rnote}.</p>
     <p class="hint">Totals include sucrose (table sugar), which splits 1:1 into glucose and fructose when digested.${Su>0.05?` This fruit has ${gr(Su)} of sucrose per 100 g, counted half to each.`:""}</p></section>
   <section class="sh-sec"><h3>Blood sugar</h3>
-    <div class="sh-kv"><span>Glycemic index</span><span><span class="chip-sm ${band[1]}">${gi} · ${band[0]}</span>${e[11]?' <em>estimate</em>':""}</span>
+    <div class="sh-kv"><span>Glycemic index</span><span><span class="chip-sm ${band[1]}">${gi} · ${band[0]}</span>${e[11]?' <em>estimate</em>':""}</span>${GT?`<span>Your blood sugar setting</span><span>${(v=>v>0?"+"+v:v<0?"\u2212"+(-v):"0")(Math.round(giPts(n)))} points</span>`:""}
     <span>Glycemic load, 100 g</span><span>${gl.toFixed(1)}</span><span>Glycemic load, 100 cal</span><span>${glc.toFixed(1)}</span></div>
     <p class="hint">GI: 55 or under is low, 70 or over is high. Load accounts for how many carbs you actually eat.</p></section>
+  <section class="sh-sec"><h3>Workout fuel</h3><p class="sh-line"><span class="chip-sm ${["g-D","g-C","g-A"][FUEL[n].lvl]}">${FUEL[n].lvl===2?'<span class="bolt in"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span> ':""}${FUELW[FUEL[n].lvl]}</span> ${fuelWhy(n)}</p><p class="hint">Before or during exercise, look for low fiber, fast carbs and an even mix of glucose and fructose.</p></section>
   <section class="sh-sec"><h3>Fullness</h3>
-    <div class="sh-kv"><span>Estimated fullness</span><span><b>${fu}/10</b> · ${fuWord}</span><span>Fruit in 100 calories</span><span>${Math.round(10000/k)} g</span><span>Fiber in 100 calories</span><span>${gr(pc(e[4]))}</span>${e[12]?`<span>Satiety index (measured)</span><span>${e[12]} <em>white bread = 100</em></span>`:""}</div>
+    <div class="sh-kv"><span>Estimated fullness</span><span><b>${fu}/10</b> · ${fuWord}</span><span>Fruit in 100 calories</span><span>${Math.round(10000/k)} g</span><span>Fiber in 100 calories</span><span>${gr(pc(e[4]))}</span>${ST?`<span>Your weight goal setting</span><span>${(v=>v>0?"+"+v:v<0?"\u2212"+(-v):"0")(Math.round(satPts(n)))} points</span>`:""}${e[12]?`<span>Satiety index (measured)</span><span>${e[12]} <em>white bread = 100</em></span>`:""}</div>
     <p class="hint">Estimated from how much food and fiber you get per calorie.</p></section>
   <section class="sh-sec"><h3>Vitamins and minerals <span class="hint">% daily value per 100 cal</span></h3>${nut}</section>
   <section class="sh-sec"><h3>Pesticides</h3>
@@ -556,11 +647,11 @@ function render(v){
   list.innerHTML=rows.map((r,i)=>{
     if(v==="flavor"){
       const dots=Array.from({length:10},(_,k)=>`<span class="${k<r.fl?"on":""}"></span>`).join("");
-      return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog"><span class="rank">${i+1}</span><div class="name"><b>${r.n}</b></div><div class="scores" style="align-items:center;gap:10px"><div class="dots" aria-hidden="true">${dots}</div><span class="flavnum">${r.fl}</span></div></button>`;
+      return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog"><span class="rank">${i+1}</span><div class="name"><b>${r.n}${boltHTML(r.n)}</b></div><div class="scores" style="align-items:center;gap:10px"><div class="dots" aria-hidden="true">${dots}</div><span class="flavnum">${r.fl}</span></div></button>`;
     }
     const gap=r.o-r.c;
     const tag=gap>=8?`<span class="tag">Buy organic</span>`:`<span class="tag ok">Conventional OK</span>`;
-    const inner=`<span class="rank">${i+1}</span><div class="name"><b>${r.n}</b>${tag}<div class="bar"><i style="width:${r.o}%"></i></div></div><div class="scores">${chip("Organic",r.o)}${chip("Conv.",r.c)}</div>`;
+    const inner=`<span class="rank">${i+1}</span><div class="name"><b>${r.n}${boltHTML(r.n)}</b>${tag}<div class="bar"><i style="width:${r.o}%"></i></div></div><div class="scores">${chip("Organic",r.o)}${chip("Conv.",r.c)}</div>`;
     return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog">${inner}</button>`;
   }).join("");
   list.querySelectorAll(".rowbtn").forEach(b=>b.onclick=()=>openSheet(b.dataset.n));
@@ -633,7 +724,7 @@ function buildWeights(){const g=$("wgrid"),S=W.reduce((a,b)=>a+b,0);
 function onWeights(){const S=W.reduce((a,b)=>a+b,0);
   NM.forEach((m,i)=>{$("ws"+i).textContent=(S?Math.round(W[i]/S*100):0)+"%";$("ws"+i).parentElement.classList.toggle("on",W[i]>0)});
   try{localStorage.setItem("fg-weights",JSON.stringify(W))}catch(e){}
-  computeScores();render("health");renderPrice();markPreset();}
+  computeScores();render("health");renderPrice();markPreset();if(typeof renderRec==="function"&&document.getElementById("recchips"))try{renderRec(true)}catch(e){}}
 $("wreset").onclick=()=>{W=DEFW.slice();buildWeights();onWeights()};
 const PRESETS=[
  ["Typical American",[12,6,14,18,4,0,10,6,0,12,10,0,0,0,0,0,0,0,0,8,0,0],"Targets the nutrients most Americans fall short on: potassium, magnesium, calcium, vitamins A, C, E and K, and choline. The starting point for everyone."],
@@ -642,13 +733,28 @@ const PRESETS=[
  ["High vegetable",[3,0,4,14,3,6,12,18,8,0,0,8,0,0,6,8,0,0,0,0,10,0],"Lots of greens already supply vitamin K, folate, calcium and lutein. Fruit is judged on polyphenols, potassium, vitamin C, lycopene and B vitamins."],
  ["Vegan",[0,0,4,0,0,0,14,0,4,16,0,4,10,0,0,4,12,12,0,10,0,0],"Plants already supply potassium, folate, magnesium and vitamin K. Fruit is judged on calcium, iron, zinc, choline and riboflavin, plus vitamin C to help absorb plant iron. B12 must come from a supplement."],
  ["Electrolytes",[0,0,25,25,4,8,8,6,0,10,0,0,0,0,0,0,0,0,4,0,0,0],"For heart health, training and sauna days. Potassium and magnesium lead, with calcium, phosphorus, thiamin, vitamin C and polyphenols."]];
-function markPreset(){const i=PRESETS.findIndex(p=>p[1].every((x,j)=>x===W[j]));$("presets").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));$("pdesc").textContent=i>=0?PRESETS[i][2]:"Custom weights."}
-$("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join("");
-$("presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{W=PRESETS[+b.dataset.i][1].slice();buildWeights();onWeights()});
+function markPreset(){const L=PLIST(),i=L.findIndex(p=>p[1].every((x,j)=>x===W[j]));$("presets").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));$("pdesc").textContent=i>=0?L[i][2]:(typeof QW!=="undefined"&&QW&&QW.every((x,j)=>x===W[j]))?"Personalized from your quiz answers.":"Custom weights."}
+let QPROFS=[];try{const x=JSON.parse(localStorage.getItem("fg-qprofiles")||"null");if(Array.isArray(x))QPROFS=x.filter(p=>p&&Array.isArray(p.w))}catch(e){}
+if(!QPROFS.length){try{const w=JSON.parse(localStorage.getItem("fg-quizw")||"null"),a=JSON.parse(localStorage.getItem("fg-quiz2")||"{}");if(Array.isArray(w))QPROFS=[{id:"q"+Date.now().toString(36),name:String((a&&a.name)||"My quiz").slice(0,30),ans:a||{},w}]}catch(e){}}
+function saveQProfs(){try{localStorage.setItem("fg-qprofiles",JSON.stringify(QPROFS))}catch(e){}}
+let QWP=QPROFS.length?QPROFS[0].w:null;
+function PLIST(){return QPROFS.map(q=>[q.name,q.w,`Personalized from ${q.name}'s quiz answers.`,q.gi,q.sat]).concat(PRESETS)}
+function rebuildPresets(){const box=$("presets");box.textContent="";PLIST().forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.textContent=p[0];if(i<QPROFS.length)b.classList.add("mine");b.onclick=()=>{const L=PLIST()[i];W=L[1].slice();if(typeof L[3]==="number"&&typeof setGT==="function")setGT(L[3]);if(typeof L[4]==="number"&&typeof setST==="function")setST(L[4]);buildWeights();onWeights()};box.appendChild(b)});}
+rebuildPresets();
 function fibLabel(){const v=Object.keys(FIB).map(fibBonus),lo=Math.round(Math.min(...v)),hi=Math.round(Math.max(...v));
   const a=Math.abs(FT),k=a<=.35?"Slightly ":a<=.7?"":"Strongly ",t=FT===0?"Fiber is neutral":`${k}${FT>0?"penalizing":"favoring"} fiber`;
   $("fibnow").innerHTML=`<span class="fibpill ${FT>0?"neg":FT<0?"pos":""}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`}
 $("fib").value=-FT*100;fibLabel();
+function giLabel(){const a=Math.abs(GT),k=a<=.35?"Slightly ":a<=.7?"":"Strongly ",t=GT===0?"Glycemic index is neutral":`${k}${GT>0?"favoring low-GI fruit":"favoring quick-energy fruit"}`;
+  $("ginow").innerHTML=`<span class="fibpill ${GT>0?"pos":GT<0?"neg":""}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>${GT?` <span class="hint">Up to ${Math.round(a*10)} points either way</span>`:""}`}
+function setGT(v){GT=Math.max(-1,Math.min(1,v));$("gi").value=Math.round(GT*100);try{localStorage.setItem("fg-gi",GT)}catch(e){}giLabel()}
+$("gi").value=Math.round(GT*100);giLabel();
+function satLabel(){const a=Math.abs(ST),k=a<=.35?"Slightly ":a<=.7?"":"Strongly ",t=ST===0?"Fullness is neutral":`${k}${ST>0?"favoring filling fruit, for losing weight":"favoring calorie-dense fruit, for gaining weight"}`;
+  $("satnow").innerHTML=`<span class="fibpill ${ST>0?"pos":ST<0?"neg":""}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>${ST?` <span class="hint">Up to ${Math.round(a*10)} points either way</span>`:""}`}
+function setST(v){ST=Math.max(-1,Math.min(1,v));$("sat").value=Math.round(ST*100);try{localStorage.setItem("fg-sat",ST)}catch(e){}satLabel()}
+$("sat").value=Math.round(ST*100);satLabel();
+$("sat").addEventListener("input",()=>{setST(+$("sat").value/100);computeScores();render(CURV);renderPrice()});
+$("gi").addEventListener("input",()=>{setGT(+$("gi").value/100);computeScores();render(CURV);renderPrice()});
 $("fib").addEventListener("input",()=>{FT=-$("fib").value/100;try{localStorage.setItem("fg-fiber",FT)}catch(e){}fibLabel();computeScores();render("health");renderPrice()});
 
 // ---- flavor profiles ----
@@ -718,20 +824,26 @@ buildRater();applyProfile();renderProfiles();
 })();
 
 // ---- nutrient finder ----
-const REC_ORDER=[6,3,"fib",1,0,4,2,10,11,8,15,7,20,21,9,16,5,12,13,14,17,18,19];
+const REC_ORDER=["fuel",6,3,"fib",1,0,4,2,10,11,8,15,7,20,21,9,16,5,12,13,14,17,18,19];
 const REC_COMMON=10;
 let RECSEL=[];try{const x=JSON.parse(localStorage.getItem("fg-rec")||"[]");if(Array.isArray(x))RECSEL=x.filter(k=>REC_ORDER.includes(k))}catch(e){}
 let RECMORE=false;
-const recName=k=>k==="fib"?"Fiber":NM[k][0];
+const recName=k=>k==="fuel"?"Workout fuel":k==="fib"?"Fiber":NM[k][0];
 const lcN=s=>s.charAt(0).toLowerCase()+s.slice(1);
-const recVal=(n,k)=>k==="fib"?FIB[n]:ND[n][k];
+const recVal=(n,k)=>k==="fuel"?FUEL[n].s:k==="fib"?FIB[n]:ND[n][k];
 const recMax={};REC_ORDER.forEach(k=>recMax[k]=Math.max(...Object.keys(ND).map(n=>recVal(n,k))));
-function recAmt(k,x){if(k==="fib")return pct(x/28*100);return dvTxt(k,x)}
+function recAmt(k,x){if(k==="fuel")return x>=0.67?"Great":x>=0.58?"Good":"Not ideal";if(k==="fib")return pct(x/28*100);return dvTxt(k,x)}
 function recRank(n,k){const v=recVal(n,k);return Object.keys(ND).filter(m=>recVal(m,k)>v).length+1}
+function recNeeds(){if(typeof QPROFS==="undefined"||!QPROFS.length)return {set:new Set(),name:""};
+  const pr=QPROFS.find(q=>q.w.every((x,j)=>x===W[j]))||QPROFS[QPROFS.length-1];
+  const top=pr.w.map((x,i)=>i).filter(i=>pr.w[i]>0).sort((a,b)=>pr.w[b]-pr.w[a]).slice(0,5);
+  const set=new Set(top);if(pr.ans&&pr.ans.goal==="endurance")set.add("fuel");return {set,name:pr.name}}
 function renderRec(keep){
-  const chips=REC_ORDER.filter((k,i)=>RECMORE||i<REC_COMMON||RECSEL.includes(k));
-  $("recchips").innerHTML=chips.map(k=>`<button type="button" data-k="${k}" aria-pressed="${RECSEL.includes(k)}">${recName(k)}</button>`).join("")+`<button type="button" class="more" id="recmore">${RECMORE?"Fewer":"More nutrients"}</button>`;
-  $("recchips").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k==="fib"?"fib":+b.dataset.k;RECSEL=RECSEL.includes(k)?RECSEL.filter(x=>x!==k):[...RECSEL,k];try{localStorage.setItem("fg-rec",JSON.stringify(RECSEL))}catch(e){}renderRec()});
+  const NEED=recNeeds();
+  const chips=REC_ORDER.filter((k,i)=>RECMORE||i<REC_COMMON||RECSEL.includes(k)||NEED.set.has(k));
+  $("recchips").innerHTML=chips.map(k=>`<button type="button" data-k="${k}" class="${NEED.set.has(k)?"need":""}" aria-pressed="${RECSEL.includes(k)}">${k==="fuel"?'<span class="bolt in"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span> ':""}${recName(k)}${NEED.set.has(k)?'<span class="sr"> (one of your top needs)</span>':""}</button>`).join("")+`<button type="button" class="more" id="recmore">${RECMORE?"Fewer":"More nutrients"}</button>`;
+  $("recneed").hidden=!NEED.set.size;if(NEED.set.size)$("recneed").textContent=`Outlined: ${NEED.name}\u2019s top needs from the quiz.`;
+  $("recchips").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k==="fib"||b.dataset.k==="fuel"?b.dataset.k:+b.dataset.k;RECSEL=RECSEL.includes(k)?RECSEL.filter(x=>x!==k):[...RECSEL,k];try{localStorage.setItem("fg-rec",JSON.stringify(RECSEL))}catch(e){}renderRec()});
   $("recmore").onclick=()=>{RECMORE=!RECMORE;renderRec(true)};
   $("recgo").disabled=!RECSEL.length;
   if(keep)return;
@@ -744,11 +856,12 @@ function showRec(){
   $("recout").innerHTML=sc.map((r,i)=>{
     const n=r.n,ranks=RECSEL.map(k=>recRank(n,k));
     let why;
-    if(RECSEL.length===1){const k=RECSEL[0],rk=ranks[0],nm=lcN(recName(k));why=rk===1?`The richest source of ${nm} on the list.`:rk<=3?`One of the top 3 sources of ${nm}.`:rk<=6?`A strong source of ${nm}.`:`A decent source of ${nm}.`}
+    if(RECSEL.length===1&&RECSEL[0]==="fuel"){why=fuelWhy(n)}
+    else if(RECSEL.length===1){const k=RECSEL[0],rk=ranks[0],nm=lcN(recName(k));why=rk===1?`The richest source of ${nm} on the list.`:rk<=3?`One of the top 3 sources of ${nm}.`:rk<=6?`A strong source of ${nm}.`:`A decent source of ${nm}.`}
     else{const top=RECSEL.filter((k,j)=>ranks[j]<=5).map(k=>lcN(recName(k)));why=top.length===RECSEL.length?(RECSEL.length===2?`Strong in both of your picks.`:`Strong in all ${RECSEL.length} of your picks.`):top.length?`A good mix, especially strong in ${top.join(" and ")}.`:`A good balance of your picks.`}
     const vals=RECSEL.map(k=>`<span>${recName(k)} ${recAmt(k,recVal(n,k))}</span>`).join("");
     const dvOf=k=>k==="fib"?recVal(n,k)/28*100:DV[k]?recVal(n,k)/DV[k]*100:null;
-    const also=REC_ORDER.filter(k=>{if(RECSEL.includes(k))return false;const d=dvOf(k);return d==null?recVal(n,k)/(recMax[k]||1)>=0.5:d>=10&&recVal(n,k)/(recMax[k]||1)>=0.35}).sort((a,b)=>recVal(n,b)/recMax[b]-recVal(n,a)/recMax[a]).slice(0,3).map(k=>lcN(recName(k)));
+    const also=REC_ORDER.filter(k=>{if(k==="fuel"||RECSEL.includes(k))return false;const d=dvOf(k);return d==null?recVal(n,k)/(recMax[k]||1)>=0.5:d>=10&&recVal(n,k)/(recMax[k]||1)>=0.35}).sort((a,b)=>recVal(n,b)/recMax[b]-recVal(n,a)/recMax[a]).slice(0,3).map(k=>lcN(recName(k)));
     const h=(F.find(x=>x[0]===n)||[])[3];
     return `<button type="button" class="reccard" data-n="${n}" aria-haspopup="dialog"><span class="rectop"><span class="recrank">${i+1}</span><b>${n}</b>${h!=null?`<span class="chip-sm g-${g(h)}">Health ${h} ${g(h)}</span>`:""}</span><p class="recwhy">${why}</p><span class="recvals">${vals}</span>${also.length?`<p class="recalso">Also rich in ${also.length>1?also.slice(0,-1).join(", ")+" and "+also[also.length-1]:also[0]}.</p>`:""}</button>`}).join("")+`<p class="hint">Amounts are per 100 calories. Tap a fruit for its full stat sheet.</p>`;
   $("recout").querySelectorAll(".reccard").forEach(b=>b.onclick=()=>openSheet(b.dataset.n));
@@ -757,8 +870,128 @@ $("recgo").onclick=showRec;
 try{if(localStorage.getItem("fg-recopen")==="1")$("recdet").open=true}catch(e){}
 $("recdet").addEventListener("toggle",()=>{try{localStorage.setItem("fg-recopen",$("recdet").open?"1":"0")}catch(e){}});
 renderRec();
+// ---- welcome + questionnaire ----
+const QUIZ=[
+ {id:"greens",q:"How often do you eat leafy greens?",sub:"Spinach, kale, lettuce, broccoli and similar vegetables.",type:"one",opts:[["0","Never"],["1","A few times a month"],["2","1 to 2 times a week"],["3","3 to 5 times a week"],["4","Every day"],["5","Several times a day"]]},
+ {id:"dairy",q:"How much dairy do you have?",sub:"Milk, cheese, yogurt and similar.",type:"one",opts:[["0","None"],["1","Sometimes"],["2","About one serving a day"],["3","Several servings a day"]]},
+ {id:"fruit",q:"How much fruit do you plan to eat?",sub:"One serving is about one medium fruit or a cup of berries.",type:"one",opts:[["0","Less than 1 serving a day"],["1","About 1 serving a day"],["2","2 servings a day"],["3","3 to 4 servings a day"],["4","5 or more servings a day"]]},
+ {id:"foods",q:"Which of these do you eat most weeks?",sub:"Pick all that apply. These are the foods that matter most for your nutrient needs.",type:"many",opts:[["redmeat","Red meat"],["poultry","Chicken or turkey"],["fish","Fish or seafood"],["eggs","Eggs"],["liver","Liver or organ meats"],["beans","Beans and lentils"],["nuts","Nuts and seeds"],["grains","Whole grains"],["potatoes","Potatoes"],["avocado","Avocado"],["tomatoes","Tomatoes"],["cocoa","Dark chocolate or cocoa"],["coffee","Coffee or tea"]]},
+ {id:"supps",q:"Do you take any supplements?",sub:"Pick any you take regularly, or none.",type:"many",opts:[["multi","Multivitamin"],["c","Vitamin C"],["mg","Magnesium"],["k","Potassium or electrolytes"],["ca","Calcium"],["fe","Iron"],["zn","Zinc"],["bc","B-complex"],["folate","Folate"],["vk","Vitamin K"],["ve","Vitamin E"],["va","Vitamin A"]]},
+ {id:"active",q:"How active are you?",sub:"Answer with your daily steps or your exercise, whichever is easier.",type:"dual",modes:[["steps","Steps a day",[["0","Under 4,000"],["1","4,000 to 7,000"],["2","7,000 to 10,000"],["3","10,000 to 15,000"],["4","Over 15,000"]]],["exercise","Exercise",[["0","Little or none"],["1","Light exercise 1 to 3 times a week"],["2","Moderate exercise 3 to 5 times a week"],["3","Hard training 3 to 5 times a week"],["4","Hard training 6 or more times a week"]]]]},
+ {id:"sweat",q:"How much do you sweat?",sub:"Count workouts, heat, sauna and outdoor work.",type:"one",opts:[["0","Rarely"],["1","Heavily 1 to 2 times a week"],["2","Heavily 3 to 5 times a week"],["3","Heavily every day"],["4","Every day, and a lot (long sessions, sauna or heat)"]]},
+ {id:"goal",q:"What's your main goal?",type:"one",opts:[["health","General health"],["weight","Lose weight or control appetite"],["gain","Gain weight"],["endurance","Fuel endurance training"],["muscle","Build muscle"]]},
+ {id:"sugar",q:"Are you managing your blood sugar?",sub:"This stays on your device. It only changes how fruit is graded.",type:"one",opts:[["diabetes","Yes, diabetes or prediabetes"],["ir","Yes, insulin resistance or PCOS"],["no","No"],["skip","Prefer not to say"]]},
+ {id:"name",q:"What should we call this profile?",sub:"It shows up next to the diet profiles, so you can switch back to it anytime.",type:"text"}];
+// nutrient index: 0 E,1 K,2 Mg,3 Potassium,4 Folate,5 B1,6 C,7 Polyphenols,8 Mn,9 Ca,10 A,11 B6,12 B2,13 B3,14 B5,15 Cu,16 Fe,17 Zn,18 P,19 Choline,20 Lycopene,21 Lutein
+const QBASE=[8,8,10,12,8,5,8,6,3,8,6,4,3,3,2,3,4,3,2,5,2,3];
+function quizWeights(a){
+  const f=QBASE.map(()=>1),why=QBASE.map(()=>[]);
+  const m=(ids,x,r)=>{if(x===1||x==null)return;ids.forEach(i=>{f[i]*=x;why[i].push([x,r])})};
+  const lv=id=>{const v=parseInt(a[id],10);return isNaN(v)?null:v};
+  const has=(id,v)=>(a[id]||[]).includes(v);
+  const G=lv("greens");if(G!=null){const r=G<=2?"You rarely eat leafy greens":"Leafy greens cover it";
+    m([1],[3,2.5,1.6,1,.5,.25][G],r);m([4,21],[2,1.8,1.4,1,.6,.4][G],r);m([2,10,9,0],[1.4,1.3,1.15,1,.85,.75][G],r)}
+  const D=lv("dairy");if(D!=null){const r=D<=1?"You have little dairy":"Dairy covers it";m([9],[2.5,1.6,.6,.3][D],r);m([12,18],[1.3,1.1,.8,.6][D],r)}
+  const fd=[["redmeat",[[16,.4],[17,.4],[13,.6],[11,.6],[12,.7],[18,.7],[19,.7]],"Red meat covers it"],["poultry",[[13,.5],[11,.6],[18,.7],[17,.8]],"Poultry covers it"],["fish",[[13,.6],[11,.7],[18,.7]],"Fish covers it"],["eggs",[[19,.5],[21,.7],[12,.8]],"Eggs cover it"],["liver",[[10,.2],[15,.3],[12,.4],[4,.5],[19,.5],[16,.6]],"Liver covers it"],["beans",[[4,.5],[2,.7],[3,.7],[16,.7],[8,.6]],"Beans cover it"],["nuts",[[0,.4],[2,.6],[15,.6],[8,.6]],"Nuts and seeds cover it"],["grains",[[5,.5],[8,.5],[13,.7],[2,.8]],"Whole grains cover it"],["potatoes",[[3,.6],[11,.7],[6,.8]],"Potatoes cover it"],["avocado",[[3,.8],[4,.8],[0,.8],[1,.8]],"Avocado helps"],["tomatoes",[[20,.2]],"Tomatoes cover it"],["cocoa",[[7,.6],[2,.8],[15,.6]],"Cocoa helps"],["coffee",[[7,.6]],"Coffee or tea helps"]];
+  if(Array.isArray(a.foods)&&!["redmeat","poultry","fish"].some(k=>has("foods",k))){m([16,17],1.8,"You don't eat much meat or fish");m([19,12,13,11],1.2,"You don't eat much meat or fish")}
+  if(has("foods","redmeat")&&has("foods","poultry")&&(lv("greens")??3)<=2)m([6,2,0],1.2,"Meat-heavy diets run low");
+  fd.forEach(([k,l,r])=>{if(has("foods",k))l.forEach(([i,x])=>m([i],x,r))});
+  if(has("supps","multi"))m([0,1,2,4,5,6,9,10,11,12,13,14,15,16,17,18],0.6,"Your multivitamin helps");
+  const sp={c:[6],mg:[2],k:[3],ca:[9],fe:[16],zn:[17],bc:[5,11,12,13,14],folate:[4],vk:[1],ve:[0],va:[10]};
+  Object.entries(sp).forEach(([k,ids])=>{if(has("supps",k))m(ids,0.25,"Your supplement covers it")});
+  const [am,al]=String(a.active||"").split(":"),alv=parseInt(al,10),act=isNaN(alv)?1:alv,Ex=am==="exercise"?act:0;
+  if(act>0.5){const r=Ex>=3?"You train hard":act>=2?"You're very active":"You stay active";m([3,2],1+0.1*act,r);m([5],1+0.08*act,r);m([12,13,16],1+0.05*act,r)}
+  const Sw=lv("sweat");if(Sw){const r=Sw>=4?"You sweat a lot every day":"You sweat often";m([3],[1,1.15,1.3,1.5,1.7][Sw],r);m([2],[1,1.1,1.25,1.4,1.55][Sw],r);m([9,17],[1,1,1.1,1.2,1.25][Sw],r)}
+  let w=QBASE.map((b,i)=>b*f[i]);const mx=Math.max(...w);
+  w=w.map(x=>{const v=Math.round(x/mx*25*2)/2;return v<1?0:v});
+  return {w,f,why};
+}
+let QANS={};try{const x=JSON.parse(localStorage.getItem("fg-quiz2")||"null");if(x&&typeof x==="object")QANS=x}catch(e){}
+let QW=null;try{const x=JSON.parse(localStorage.getItem("fg-quizw")||"null");if(Array.isArray(x)&&x.length===NM.length)QW=x}catch(e){}
+const OB=()=>$("obIn");
+function obShow(){$("onboard").hidden=false;document.body.style.overflow="hidden"}
+function obClose(view){$("onboard").hidden=true;document.body.style.overflow="";try{localStorage.setItem("fg-welcomed","1")}catch(e){}if(view)render(view);window.scrollTo(0,0)}
+function obWelcome(){obShow();OB().innerHTML=`
+  <div class="ob-hero">
+    <div class="ob-fruits" aria-hidden="true"><span style="background:#8cc63f;border-color:#7a5a2e"></span><span style="background:#ff5a6e;border-color:#2d8a3e"></span><span style="background:#ffa62b;border-color:#e85d04"></span><span style="background:#f2c94c;border-color:#8a6a2e"></span></div>
+    <h1 id="obTitle">Welcome to Fruit Grades</h1>
+    <p>Find the fruit that's best for your body, your taste and your budget.</p>
+  </div>
+  <ul class="ob-pts">
+    <li>Every fruit is graded on nutrients, pesticides and fiber.</li>
+    <li>Rate the fruits you like, and your grades follow your taste.</li>
+    <li>At the store, Price check finds the best buy per calorie.</li>
+  </ul>
+  <div class="ob-foot"><button class="btn ob-big" id="obStart">Get started</button></div>`;
+  $("obStart").onclick=obChoice;$("obStart").focus();}
+function obChoice(){obShow();OB().innerHTML=`
+  <h2 id="obTitle">How do you want to start?</h2>
+  <div class="ob-choice">
+    <button class="ob-card main" id="obQuiz"><span class="tagline">About 2 minutes</span><b>Personalize my grades</b><span>Answer ${QUIZ.length} quick questions about what you eat, your supplements, how active you are and how much you sweat. We'll weight the nutrients you're most likely to need.</span></button>
+    <button class="ob-card" id="obSkip"><b>Go straight to the grades</b><span>Start with the Typical American profile. You can take the quiz anytime from the Health tab.</span></button>
+  </div>`;
+  $("obQuiz").onclick=()=>startQuiz(-1);$("obSkip").onclick=()=>obClose("health");}
+let CURQ=-1;
+function startQuiz(idx){CURQ=idx;QANS=idx>=0?JSON.parse(JSON.stringify(QPROFS[idx].ans||{})):{};if(idx>=0&&!QANS.name)QANS.name=QPROFS[idx].name;saveQ();obQ(0)}
+function obWho(){obShow();OB().innerHTML=`
+  <div class="ob-top"><span class="ob-step">Quiz</span><span style="flex:1"></span><button class="ob-link" id="obExit">Close</button></div>
+  <div><h2 id="obTitle">Who's taking the quiz?</h2><p style="margin-top:6px">Update an existing profile's answers, or make a new profile for someone else.</p></div>
+  <div class="ob-choice">${QPROFS.map((q,i)=>`<div class="ob-prof"><button class="ob-card" data-e="${i}"><span class="tagline">Saved profile</span><b></b><span>Edit these answers and update this profile.</span></button><button class="ob-link" data-d="${i}">Remove</button></div>`).join("")}
+    <button class="ob-card main" id="obNew"><b>Add a new profile</b><span>Start a fresh quiz for yourself or someone else. Existing profiles stay as they are.</span></button></div>`;
+  OB().querySelectorAll("[data-e]").forEach(b=>{b.querySelector("b").textContent=QPROFS[+b.dataset.e].name;b.onclick=()=>startQuiz(+b.dataset.e)});
+  OB().querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to remove ${QPROFS[i].name}`;return}QPROFS.splice(i,1);saveQProfs();QWP=QPROFS.length?QPROFS[0].w:null;rebuildPresets();markPreset();QPROFS.length?obWho():obClose()});
+  $("obNew").onclick=()=>startQuiz(-1);$("obExit").onclick=()=>obClose();}
+function obQ(i){obShow();const q=QUIZ[i],cur=QANS[q.id],last=i===QUIZ.length-1;
+  let body="";
+  if(q.type==="text")body=`<label class="ob-name" for="obName">Profile name<input id="obName" type="text" maxlength="30" autocomplete="off" placeholder="Your name or a nickname" value="${String(QANS.name||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}"></label>`;
+  else if(q.type==="dual"){const [cm]=String(cur||"").split(":"),mode=QANS._mode||cm||q.modes[0][0],md=q.modes.find(x=>x[0]===mode)||q.modes[0];
+    body=`<div class="seg ob-seg" role="group" aria-label="Answer with">${q.modes.map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===md[0]}">${t}</button>`).join("")}</div>
+    <div class="ob-opts" role="group" aria-labelledby="obTitle">${md[2].map(([v,t])=>`<button class="ob-opt" data-v="${md[0]}:${v}" aria-pressed="${cur===md[0]+":"+v}">${t}</button>`).join("")}</div>`}
+  else{const sel=v=>q.type==="one"?cur===v:(cur||[]).includes(v);
+    body=`<div class="ob-opts ${q.type==="many"?"many":""}" role="group" aria-labelledby="obTitle">${q.opts.map(([v,t])=>`<button class="ob-opt" data-v="${v}" aria-pressed="${sel(v)}">${t}</button>`).join("")}${q.type==="many"?`<button class="ob-opt" data-v="__none" aria-pressed="${Array.isArray(cur)&&!cur.length}">None of these</button>`:""}</div>`}
+  const needs=(q.type==="one"||q.type==="dual")&&!cur;
+  OB().innerHTML=`
+  <div class="ob-top"><span class="ob-step">${i+1} of ${QUIZ.length}</span><div class="ob-prog"><i style="width:${(i+1)/QUIZ.length*100}%"></i></div><button class="ob-link" id="obExit">Skip quiz</button></div>
+  <div><h2 id="obTitle">${q.q}</h2>${q.sub?`<p style="margin-top:6px">${q.sub}</p>`:""}</div>
+  ${body}
+  <div class="ob-nav">${i?`<button class="btn ghost" id="obBack">Back</button>`:""}<button class="btn" id="obNext"${needs?" disabled":""}>${last?"See my results":"Next"}</button></div>`;
+  OB().querySelectorAll(".ob-seg button").forEach(b=>b.onclick=()=>{QANS._mode=b.dataset.m;obQ(i)});
+  OB().querySelectorAll(".ob-opt").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+    if(q.type==="one"||q.type==="dual"){QANS[q.id]=v;saveQ();obQ(i);if(!last)setTimeout(()=>obQ(i+1),180);return}
+    let c=Array.isArray(QANS[q.id])?QANS[q.id]:[];c=v==="__none"?[]:c.includes(v)?c.filter(x=>x!==v):[...c,v];QANS[q.id]=c;saveQ();obQ(i)});
+  $("obExit").onclick=()=>obClose("health");
+  if($("obBack"))$("obBack").onclick=()=>obQ(i-1);
+  const nm=$("obName");if(nm){nm.focus();nm.addEventListener("keydown",e=>{if(e.key==="Enter")$("obNext").click()})}
+  $("obNext").onclick=()=>{if(q.type==="many"&&!Array.isArray(QANS[q.id]))QANS[q.id]=[];if(nm)QANS.name=nm.value.trim().slice(0,30);saveQ();last?obResult():obQ(i+1)};}
+function saveQ(){try{localStorage.setItem("fg-quiz2",JSON.stringify(QANS))}catch(e){}}
+function quizGI(a){if(a.sugar==="diabetes")return [1,"you're managing blood sugar"];if(a.sugar==="ir")return [.8,"you're managing insulin resistance or PCOS"];
+  let g=0,why="";if(a.goal==="weight"){g=.4;why="lower-GI fruit can help with appetite"}else if(a.goal==="endurance"){g=-.3;why="quick carbs help fuel long training"}
+  return [Math.round(g*10)/10,why]}
+function quizSat(a){return a.goal==="weight"?[.8,"filling fruit helps you eat fewer calories while staying full"]:a.goal==="gain"?[-.8,"calorie-dense fruit makes it easier to eat more"]:a.goal==="muscle"?[-.3,"denser fruit makes it easier to eat enough"]:[0,""]}
+function obResult(){obShow();const r=quizWeights(QANS),S=r.w.reduce((a,b)=>a+b,0),[qg,qgw]=quizGI(QANS),[qs,qsw]=quizSat(QANS);
+  const top=r.w.map((x,i)=>i).filter(i=>r.w[i]>0).sort((a,b)=>r.w[b]-r.w[a]).slice(0,5);
+  const reason=i=>{const up=[...new Set(r.why[i].filter(x=>x[0]>1).sort((a,b)=>b[0]-a[0]).map(x=>x[1]))].slice(0,2);return up.length?up.map((t,j)=>j?t.charAt(0).toLowerCase()+t.slice(1):t).join(", and ")+".":"An everyday nutrient most people want more of."};
+  const cov=r.w.map((x,i)=>i).filter(i=>r.f[i]<=0.5).map(i=>lcN(NM[i][0]));
+  const fl=parseInt(QANS.fruit,10),pw=[20,25,30,35,40][isNaN(fl)?2:fl];
+  OB().innerHTML=`
+  <div><h2 id="obTitle">${QANS.name?QANS.name.replace(/[&<>"']/g,""):"Your"}${QANS.name?"'s":""} nutrient priorities</h2><p style="margin-top:6px">Fruit is scored most on these, based on your answers.</p></div>
+  <div class="ob-res">${top.map(i=>`<div class="ob-r"><div class="top"><span>${NM[i][0]}</span><span>${Math.round(r.w[i]/S*100)}%</span></div><div class="bar"><i style="width:${r.w[i]/25*100}%"></i></div><span class="why">${reason(i)}</span></div>`).join("")}</div>
+  ${cov.length?`<p class="ob-cov"><b>Already covered by your diet:</b> ${cov.join(", ")}. These count for less.</p>`:""}
+  <p class="ob-cov"><b>Blood sugar:</b> ${qg>0?`favoring lower-GI fruit${qg>=.8?" strongly":""}, since ${qgw}.`:qg<0?`slightly favoring quick-energy fruit, since ${qgw}.`:"neutral. Glycemic index doesn't change your grades."}</p>
+  <p class="ob-cov"><b>Fullness:</b> ${qs>0?`favoring filling fruit, since ${qsw}.`:qs<0?`favoring calorie-dense fruit${qs>-.5?" slightly":""}, since ${qsw}.`:"neutral."}</p>
+  <p class="ob-cov">Price weight set to ${pw}%, since ${pw>=35?"you'll buy a lot of fruit, so cost adds up":pw<=25?"you'll buy only a little fruit":"you'll eat fruit daily"}. You can change any of this later.</p>
+  <p class="ob-note">A general guide, not medical advice.</p>
+  <div class="ob-nav"><button class="btn ghost" id="obRedo">Retake</button><button class="btn" id="obDone">See my grades</button></div>`;
+  $("obRedo").onclick=()=>obQ(0);
+  $("obDone").onclick=()=>{QW=r.w.slice();try{localStorage.setItem("fg-quizw",JSON.stringify(QW))}catch(e){}
+    const prof={id:CURQ>=0?QPROFS[CURQ].id:"q"+Date.now().toString(36),name:(QANS.name||"").trim()||"My quiz",ans:JSON.parse(JSON.stringify(QANS)),w:r.w.slice(),gi:qg,sat:qs};
+    if(CURQ>=0)QPROFS[CURQ]=prof;else QPROFS.push(prof);saveQProfs();CURQ=QPROFS.indexOf(prof);
+    W=r.w.slice();setGT(qg);setST(qs);rebuildPresets();buildWeights();onWeights();$("budget").value=pw;$("budget").dispatchEvent(new Event("input"));obClose("health")};}
+$("wquiz").onclick=()=>QPROFS.length?obWho():startQuiz(-1);
+
 buildWeights();markPreset();
 render(start);
+try{if(localStorage.getItem("fg-welcomed")!=="1")obWelcome()}catch(e){obWelcome()}
 </script>
 
 </body>
