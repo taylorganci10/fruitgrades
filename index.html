@@ -251,6 +251,16 @@ details[open] summary{margin-bottom:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bolt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:var(--gC-bg);color:var(--gC);vertical-align:-3px}
 .bolt.in{width:auto;height:auto;margin:0;background:none;color:inherit;vertical-align:-2px}
+.storebar{display:flex;flex-direction:column;gap:8px}
+.storebar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.storebar select,.storenew input{font:500 16px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:12px;padding:11px 12px;width:100%}
+.storenew{display:flex;flex-direction:column;gap:8px}
+.saved{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.saved h3{margin:0;font:800 16px var(--display)}
+.saved .hint{margin:0}
+.row.srow{grid-template-columns:minmax(0,1fr) auto}
+.srow .name small{display:block;color:var(--muted);font-size:13px}
+.sbtn{min-height:36px;padding:0 12px;font-size:13px}
 .recchips .more{background:none;color:var(--accent);text-decoration:underline;padding:0 6px}
 .btn:disabled{opacity:.45;cursor:default}
 .recout{display:flex;flex-direction:column;gap:8px}
@@ -431,6 +441,10 @@ details[open] summary{margin-bottom:10px}
       <datalist id="ticks"><option value="0"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="40"></option><option value="50"></option><option value="60"></option><option value="70"></option></datalist>
       <span class="now">Price weight <b id="wlabel">30%</b></span>
     </div>
+    <div class="storebar">
+      <label for="pstore">Store<select id="pstore"></select></label>
+      <div class="storenew" id="storenew" hidden><input id="pstorename" type="text" maxlength="30" autocomplete="off" placeholder="Store name, like Kroger on Main St" aria-label="New store name"><div class="actions"><button class="btn" id="storeadd">Save store</button><button class="btn ghost" id="storecancel">Cancel</button></div></div>
+    </div>
     <div class="form">
       <label for="pf">Fruit<select id="pf"></select></label>
       <label for="po">Type<select id="po"><option value="o">Organic</option><option value="c">Conventional</option></select></label>
@@ -442,6 +456,12 @@ details[open] summary{margin-bottom:10px}
     <div class="actions"><button class="btn" id="add">Add to list</button><button class="btn ghost" id="clear">Clear list</button></div>
     <p class="hint">$1.00 per 100 calories is neutral. Cheaper adds points, pricier takes them away. Best pick is at the top.</p>
     <div class="list" id="plist"></div>
+    <section class="saved" id="savedbox">
+      <h3>Saved prices</h3>
+      <p class="hint" id="savedhint"></p>
+      <div class="list" id="savedlist" hidden></div>
+      <div class="actions" id="savedacts" hidden><button class="btn ghost" id="savedall">Compare all</button><button class="btn ghost" id="storedel">Delete this store</button></div>
+    </section>
     <details class="pfw">
       <summary>Change flavor weighting</summary>
       <div class="slider">
@@ -650,7 +670,7 @@ function render(v){
       return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog"><span class="rank">${i+1}</span><div class="name"><b>${r.n}${boltHTML(r.n)}</b></div><div class="scores" style="align-items:center;gap:10px"><div class="dots" aria-hidden="true">${dots}</div><span class="flavnum">${r.fl}</span></div></button>`;
     }
     const gap=r.o-r.c;
-    const tag=gap>=8?`<span class="tag">Buy organic</span>`:`<span class="tag ok">Conventional OK</span>`;
+    const tag=gap>=8?`<span class="tag">Buy organic</span>`:``;
     const inner=`<span class="rank">${i+1}</span><div class="name"><b>${r.n}${boltHTML(r.n)}</b>${tag}<div class="bar"><i style="width:${r.o}%"></i></div></div><div class="scores">${chip("Organic",r.o)}${chip("Conv.",r.c)}</div>`;
     return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog">${inner}</button>`;
   }).join("");
@@ -689,7 +709,7 @@ function renderPrice(){
   const before={};$("plist").querySelectorAll(".prow").forEach(e=>before[e.dataset.id]=e.getBoundingClientRect().top);
   $("plist").innerHTML=rows.length?rows.map((r,k)=>{const it=r.it;
     const sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
-    return `<div class="row prow" data-id="${it.id}"><span class="rank">${k+1}</span><div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal</small></div><div class="scores" style="align-items:center">${chip("Final",r.s)}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
+    return `<div class="row prow" data-id="${it.id}"><span class="rank">${k+1}</span><div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal${it.store&&stName(it.store)?" · "+escS(stName(it.store)):""}</small></div><div class="scores" style="align-items:center">${chip("Final",r.s)}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
   $("plist").querySelectorAll(".x").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);save();renderPrice()});
   if(!calm.matches)$("plist").querySelectorAll(".prow").forEach(e=>{const t=before[e.dataset.id];if(t==null)return;const d=t-e.getBoundingClientRect().top;if(Math.abs(d)<1)return;
     e.style.position="relative";e.style.zIndex=d>0?2:1;
@@ -712,9 +732,42 @@ $("add").onclick=()=>{const price=parseFloat(pp.value);
   const k=cost100(pf.value,pu.value,price,ozVal());
   if(!(price>0)||!isFinite(k)){preview();pp.focus();return}
   items=items.filter(i=>!i.ex);
-  items.push({n:pf.value,t:po.value,u:pu.value,p:price,oz:pu.value==="ct"?ozVal():undefined,k,id:++uid});
+  const nit={n:pf.value,t:po.value,u:pu.value,p:price,oz:pu.value==="ct"?ozVal():undefined,k,id:++uid,store:CURSTORE||undefined};
+  items=items.filter(i=>!sameItem(i,nit));items.push(nit);
+  if(CURSTORE){const L=SAVED[CURSTORE]=(SAVED[CURSTORE]||[]).filter(x=>!sameItem(x,nit));L.unshift({n:nit.n,t:nit.t,u:nit.u,p:nit.p,oz:nit.oz,d:todayStr()});saveStores();renderSaved()}
   save();pp.value="";preview();renderPrice()};
 $("clear").onclick=()=>{items=[];save();renderPrice()};
+// ---- saved stores and prices ----
+function escS(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
+function stName(id){try{return storeName(id)}catch(e){return ""}}
+let STORES=[],SAVED={},CURSTORE="";
+try{const x=JSON.parse(localStorage.getItem("fg-stores")||"[]");if(Array.isArray(x))STORES=x.filter(s=>s&&s.id&&s.name)}catch(e){}
+try{const x=JSON.parse(localStorage.getItem("fg-saved")||"{}");if(x&&typeof x==="object")SAVED=x}catch(e){}
+try{CURSTORE=localStorage.getItem("fg-curstore")||""}catch(e){}
+if(CURSTORE&&!STORES.some(s=>s.id===CURSTORE))CURSTORE="";
+function saveStores(){try{localStorage.setItem("fg-stores",JSON.stringify(STORES));localStorage.setItem("fg-saved",JSON.stringify(SAVED));localStorage.setItem("fg-curstore",CURSTORE)}catch(e){}}
+const storeName=id=>(STORES.find(s=>s.id===id)||{}).name||"";
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtDay=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}catch(e){return d}};
+const sameItem=(a,b)=>a.n===b.n&&a.t===b.t&&a.u===b.u&&(a.u!=="ct"||Math.abs((a.oz||0)-(b.oz||0))<0.05);
+function renderStores(){$("pstore").innerHTML=`<option value="">No store (don't save)</option>${STORES.map(s=>`<option value="${escS(s.id)}">${escS(s.name)}</option>`).join("")}<option value="__new">+ Add a store…</option>`;$("pstore").value=CURSTORE;renderSaved()}
+function renderSaved(){const list=CURSTORE?(SAVED[CURSTORE]||[]):[];
+  $("savedlist").hidden=!list.length;$("savedacts").hidden=!CURSTORE;$("savedall").hidden=!list.length;
+  $("savedhint").textContent=!STORES.length?"Add the stores you shop at, and every price you enter is saved there for your next trip.":!CURSTORE?"Pick a store above to see and save its prices.":list.length?`${list.length} saved price${list.length>1?"s":""} at ${storeName(CURSTORE)}. Tap Compare to add one to today's list, or enter a new price to update it.`:`No prices saved at ${storeName(CURSTORE)} yet. Prices you add now are saved here.`;
+  $("savedlist").innerHTML=list.map((it,i)=>{const k=cost100(it.n,it.u,it.p,it.oz),sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
+    return `<div class="row srow"><div class="name"><b>${it.n}</b><small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${sz} · $${isFinite(k)?k.toFixed(2):"–"} per 100 cal · saved ${fmtDay(it.d)}</small></div><div class="scores" style="align-items:center"><button class="btn ghost sbtn" data-c="${i}">Compare</button><button class="x" aria-label="Delete saved price for ${it.n}" data-r="${i}">×</button></div></div>`}).join("");
+  $("savedlist").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const it=SAVED[CURSTORE][+b.dataset.c];addCompare(it);b.textContent="Added"});
+  $("savedlist").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{SAVED[CURSTORE].splice(+b.dataset.r,1);saveStores();renderSaved()});
+  const del=$("storedel");del.textContent="Delete this store";delete del.dataset.c;}
+function addCompare(it){const k=cost100(it.n,it.u,it.p,it.oz);if(!isFinite(k))return;items=items.filter(i=>!i.ex&&!sameItem(i,it));items.push({n:it.n,t:it.t,u:it.u,p:it.p,oz:it.oz,k,id:++uid,store:CURSTORE||it.store});save();renderPrice()}
+$("savedall").onclick=()=>{(SAVED[CURSTORE]||[]).forEach(addCompare);renderSaved()};
+$("storedel").onclick=()=>{const b=$("storedel");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to delete ${storeName(CURSTORE)}`;return}
+  delete SAVED[CURSTORE];STORES=STORES.filter(s=>s.id!==CURSTORE);CURSTORE="";saveStores();renderStores()};
+$("pstore").onchange=()=>{const v=$("pstore").value;if(v==="__new"){$("storenew").hidden=false;$("pstorename").value="";$("pstorename").focus();return}$("storenew").hidden=true;CURSTORE=v;saveStores();renderSaved()};
+$("storecancel").onclick=()=>{$("storenew").hidden=true;$("pstore").value=CURSTORE};
+$("storeadd").onclick=()=>{const nm=$("pstorename").value.trim().slice(0,30);if(!nm){$("pstorename").focus();return}const id="s"+Date.now().toString(36);STORES.push({id,name:nm});CURSTORE=id;$("storenew").hidden=true;saveStores();renderStores()};
+$("pstorename").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("storeadd").click()}});
+renderStores();
 $("budget").addEventListener("input",()=>{try{localStorage.setItem("fg-w",$("budget").value)}catch(e){}renderPrice();preview()});
 try{const sw=localStorage.getItem("fg-w");if(sw)$("budget").value=sw}catch(e){}
 pf.value="Strawberries";pu.value="ct";syncUnit();renderPrice();
@@ -898,10 +951,11 @@ function quizWeights(a){
   fd.forEach(([k,l,r])=>{if(has("foods",k))l.forEach(([i,x])=>m([i],x,r))});
   if(has("supps","multi"))m([0,1,2,4,5,6,9,10,11,12,13,14,15,16,17,18],0.6,"Your multivitamin helps");
   const sp={c:[6],mg:[2],k:[3],ca:[9],fe:[16],zn:[17],bc:[5,11,12,13,14],folate:[4],vk:[1],ve:[0],va:[10]};
-  Object.entries(sp).forEach(([k,ids])=>{if(has("supps",k))m(ids,0.25,"Your supplement covers it")});
+  const SUP=new Set();Object.entries(sp).forEach(([k,ids])=>{if(has("supps",k))ids.forEach(i=>SUP.add(i))});
   const [am,al]=String(a.active||"").split(":"),alv=parseInt(al,10),act=isNaN(alv)?1:alv,Ex=am==="exercise"?act:0;
   if(act>0.5){const r=Ex>=3?"You train hard":act>=2?"You're very active":"You stay active";m([3,2],1+0.1*act,r);m([5],1+0.08*act,r);m([12,13,16],1+0.05*act,r)}
   const Sw=lv("sweat");if(Sw){const r=Sw>=4?"You sweat a lot every day":"You sweat often";m([3],[1,1.15,1.3,1.5,1.7][Sw],r);m([2],[1,1.1,1.25,1.4,1.55][Sw],r);m([9,17],[1,1,1.1,1.2,1.25][Sw],r)}
+  SUP.forEach(i=>{f[i]*=0.1;why[i].push([0.1,"Your supplement covers it"])});
   let w=QBASE.map((b,i)=>b*f[i]);const mx=Math.max(...w);
   w=w.map(x=>{const v=Math.round(x/mx*25*2)/2;return v<1?0:v});
   return {w,f,why};
