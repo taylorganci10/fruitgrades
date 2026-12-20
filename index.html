@@ -251,9 +251,7 @@ details[open] summary{margin-bottom:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bolt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:var(--gC-bg);color:var(--gC);vertical-align:-3px}
 .bolt.in{width:auto;height:auto;margin:0;background:none;color:inherit;vertical-align:-2px}
-.storebar{display:flex;flex-direction:column;gap:8px}
-.storebar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.storebar select,.storenew input{font:500 16px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:12px;padding:11px 12px;width:100%}
+.storenew input{font:500 16px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:12px;padding:11px 12px;width:100%}
 .storenew{display:flex;flex-direction:column;gap:8px}
 .saved{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 .saved h3{margin:0;font:800 16px var(--display)}
@@ -334,6 +332,48 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .st-danger{border:1px solid var(--gF);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .btn.danger{background:var(--gF);color:var(--surface)}
 .st-msg{font-size:14px;color:var(--accent);min-height:1em;margin:0}
+
+.sv{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px;line-height:0;border-radius:8px}
+.sv:hover,.sv.on{color:var(--accent)}
+.sv.on svg path{fill:currentColor}
+.savesheet{max-width:460px}
+.ss-opts{display:flex;flex-direction:column;gap:8px}
+.ss-opts button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font:600 16px var(--body);color:var(--ink);background:var(--track);border:0;border-radius:14px;min-height:52px;padding:0 16px;cursor:pointer}
+.ss-opts button small{color:var(--muted);font-weight:500;font-size:13px}
+.ss-opts button.done{box-shadow:inset 0 0 0 2px var(--accent)}
+.ss-new{display:flex;gap:8px}
+.ss-new input{flex:1;min-width:0;font:500 16px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:12px;padding:11px 12px}
+
+.grip{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 0;margin:-6px 0}
+.grip svg{color:var(--muted);opacity:.7}
+.prow.dragging{opacity:.35}
+.dghost{position:fixed;z-index:60;pointer-events:none;background:var(--surface);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);border:1px solid var(--line);opacity:.96;transition:none}
+body.isdrag{user-select:none;-webkit-user-select:none;cursor:grabbing}
+body.isdrag .gear{display:none}
+
+.lrows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.lrow+.lrow,.lrows>.ladd{border-top:1px solid var(--line)}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;padding:14px 16px;min-height:56px;cursor:pointer;transition:background .15s}
+.lhead .lname{font:700 16px var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lhead .lcount{font-size:13px;color:var(--muted);font-weight:600}
+.lhead .chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.lhead[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-top:4px}
+.lhead:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lhead.over,.lhead.flash{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.lhead.over .lname::after{content:"  Drop here";font:600 12px var(--body);color:var(--accent)}
+.ladd{display:block;width:100%;text-align:left;font:700 15px var(--body);color:var(--accent);background:transparent;border:0;padding:14px 16px;min-height:52px;cursor:pointer}
+.ladd.over{background:var(--accent-soft)}
+.lbody{padding:0 12px 14px;display:flex;flex-direction:column;gap:10px}
+.lbody .list{border-radius:12px}
+.lbody .hint{margin:0 4px}
+.lbody .actions{margin:0}
+
+.row.srow{grid-template-columns:16px minmax(0,1fr) auto}
+.srow .grip{padding:10px 0}
+.srow.dragging{opacity:.35}
+#plist.over{outline:2px dashed var(--accent);outline-offset:4px;border-radius:16px;background:var(--accent-soft)}
+.mv{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px;line-height:0;border-radius:8px}
+.mv:hover{color:var(--accent)}
 </style>
 
 <div class="wrap">
@@ -376,7 +416,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
     <p class="hint">Pick one or more nutrients, or Workout fuel, then tap Show fruits. Nutrients are measured per 100 calories. A lightning bolt in the lists marks the best workout fuel.</p>
     <div class="recchips" id="recchips" role="group" aria-label="Nutrients to find"></div>
     <p class="hint recneed" id="recneed" hidden></p>
-    <div class="actions"><button class="btn" id="recgo">Show fruits</button></div>
+    <div class="actions"><button class="btn" id="recgo">Show fruits</button><button class="btn ghost" id="recreset">Reset</button></div>
     <div class="recout" id="recout" aria-live="polite"></div>
     </div>
     </details>
@@ -457,10 +497,6 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
       <datalist id="ticks"><option value="0"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="40"></option><option value="50"></option><option value="60"></option><option value="70"></option></datalist>
       <span class="now">Price weight <b id="wlabel">30%</b></span>
     </div>
-    <div class="storebar">
-      <label for="pstore">Store<select id="pstore"></select></label>
-      <div class="storenew" id="storenew" hidden><input id="pstorename" type="text" maxlength="30" autocomplete="off" placeholder="Store name, like Kroger on Main St" aria-label="New store name"><div class="actions"><button class="btn" id="storeadd">Save store</button><button class="btn ghost" id="storecancel">Cancel</button></div></div>
-    </div>
     <div class="form">
       <label for="pf">Fruit<select id="pf"></select></label>
       <label for="po">Type<select id="po"><option value="o">Organic</option><option value="c">Conventional</option></select></label>
@@ -470,14 +506,15 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
     </div>
     <p class="preview" id="pv">Enter a price to see the cost per 100 calories.</p>
     <div class="actions"><button class="btn" id="add">Add to list</button><button class="btn ghost" id="clear">Clear list</button></div>
-    <p class="hint">$1.00 per 100 calories is neutral. Cheaper adds points, pricier takes them away. Best pick is at the top.</p>
+    <p class="hint">$1.00 per 100 calories is neutral. Cheaper adds points, pricier takes them away. Best pick is at the top. Drag a fruit by its dots to move it into one of My lists, or tap its bookmark to save a copy.</p>
     <div class="list" id="plist"></div>
     <section class="saved" id="savedbox">
-      <h3>Saved prices</h3>
-      <p class="hint" id="savedhint"></p>
-      <div class="list" id="savedlist" hidden></div>
-      <div class="actions" id="savedacts" hidden><button class="btn ghost" id="savedall">Compare all</button><button class="btn ghost" id="storedel">Delete this store</button></div>
+      <h3>My lists</h3>
+      <p class="hint" id="savedhint">Use lists to remember prices, like what each store charges, so you can compare them on your next trip. Tap a list to open it, and drag fruits by their dots to move them between lists.</p>
+      <div class="lrows" id="lrows"></div>
+      <div class="storenew" id="storenew" hidden><input id="pstorename" type="text" maxlength="30" autocomplete="off" placeholder="List name, like Kroger or Last week" aria-label="List name"><div class="actions"><button class="btn" id="storeadd">Save list</button><button class="btn ghost" id="storecancel">Cancel</button></div></div>
     </section>
+    <dialog class="sheet savesheet" id="savesheet" aria-labelledby="ssTitle"><div class="sheet-body" id="ssBody"></div></dialog>
     <details class="pfw">
       <summary>Change flavor weighting</summary>
       <div class="slider">
@@ -728,8 +765,10 @@ function renderPrice(){
   const before={};$("plist").querySelectorAll(".prow").forEach(e=>before[e.dataset.id]=e.getBoundingClientRect().top);
   $("plist").innerHTML=rows.length?rows.map((r,k)=>{const it=r.it;
     const sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
-    return `<div class="row prow" data-id="${it.id}"><span class="rank">${k+1}</span><div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal${it.store&&stName(it.store)?" · "+escS(stName(it.store)):""}</small></div><div class="scores" style="align-items:center">${chip("Final",r.s)}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
+    return `<div class="row prow" data-id="${it.id}">${it.ex?`<span class="rank">${k+1}</span>`:`<span class="rank grip" title="Drag onto a list">${k+1}<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="1.4"/><circle cx="7.5" cy="2.5" r="1.4"/><circle cx="2.5" cy="7" r="1.4"/><circle cx="7.5" cy="7" r="1.4"/><circle cx="2.5" cy="11.5" r="1.4"/><circle cx="7.5" cy="11.5" r="1.4"/></g></svg></span>`}<div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal${it.store&&stName(it.store)?" · "+escS(stName(it.store)):""}</small></div><div class="scores" style="align-items:center">${chip("Final",r.s)}${it.ex?"":`<button class="sv${savedAny(it)?" on":""}" aria-label="Save ${it.n} to a list" data-s="${it.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>`}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
   $("plist").querySelectorAll(".x").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);save();renderPrice()});
+  $("plist").querySelectorAll(".sv").forEach(b=>b.onclick=()=>openSave(+b.dataset.s));
+  try{renderSaved()}catch(e){}
   if(!calm.matches)$("plist").querySelectorAll(".prow").forEach(e=>{const t=before[e.dataset.id];if(t==null)return;const d=t-e.getBoundingClientRect().top;if(Math.abs(d)<1)return;
     e.style.position="relative";e.style.zIndex=d>0?2:1;
     e.animate([{transform:`translateY(${d}px)`,background:d>0?"var(--accent-soft)":"var(--surface)"},{transform:"none",background:"var(--surface)"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>{e.style.zIndex=""}});
@@ -753,39 +792,62 @@ $("add").onclick=()=>{const price=parseFloat(pp.value);
   items=items.filter(i=>!i.ex);
   const nit={n:pf.value,t:po.value,u:pu.value,p:price,oz:pu.value==="ct"?ozVal():undefined,k,id:++uid,store:CURSTORE||undefined};
   items=items.filter(i=>!sameItem(i,nit));items.push(nit);
-  if(CURSTORE){const L=SAVED[CURSTORE]=(SAVED[CURSTORE]||[]).filter(x=>!sameItem(x,nit));L.unshift({n:nit.n,t:nit.t,u:nit.u,p:nit.p,oz:nit.oz,d:todayStr()});saveStores();renderSaved()}
+  if(CURSTORE){putInList(CURSTORE,nit);saveStores();renderSaved()}
   save();pp.value="";preview();renderPrice()};
 $("clear").onclick=()=>{items=[];save();renderPrice()};
-// ---- saved stores and prices ----
+// ---- lists: Bought, Saved, and your own ----
 function escS(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
 function stName(id){try{return storeName(id)}catch(e){return ""}}
-let STORES=[],SAVED={},CURSTORE="";
-try{const x=JSON.parse(localStorage.getItem("fg-stores")||"[]");if(Array.isArray(x))STORES=x.filter(s=>s&&s.id&&s.name)}catch(e){}
+let STORES=[],SAVED={},CURSTORE="",VIEWL="saved",LNEW=null;
+try{const x=JSON.parse(localStorage.getItem("fg-lists")||"null");if(Array.isArray(x))STORES=x.filter(s=>s&&s.id&&s.name)}catch(e){}
+if(!STORES.length){STORES=[{id:"bought",name:"Bought"},{id:"saved",name:"Saved"}];try{const x=JSON.parse(localStorage.getItem("fg-stores")||"[]");if(Array.isArray(x))x.forEach(s=>{if(s&&s.id&&s.name)STORES.push({id:s.id,name:s.name})})}catch(e){}}
 try{const x=JSON.parse(localStorage.getItem("fg-saved")||"{}");if(x&&typeof x==="object")SAVED=x}catch(e){}
-try{CURSTORE=localStorage.getItem("fg-curstore")||""}catch(e){}
+CURSTORE="";try{localStorage.removeItem("fg-curstore")}catch(e){}
+try{VIEWL=localStorage.getItem("fg-viewlist")||(CURSTORE||"saved")}catch(e){}
 if(CURSTORE&&!STORES.some(s=>s.id===CURSTORE))CURSTORE="";
-function saveStores(){try{localStorage.setItem("fg-stores",JSON.stringify(STORES));localStorage.setItem("fg-saved",JSON.stringify(SAVED));localStorage.setItem("fg-curstore",CURSTORE)}catch(e){}}
+if(!STORES.some(s=>s.id===VIEWL))VIEWL=STORES[STORES.length>1?1:0].id;
+function saveStores(){try{localStorage.setItem("fg-lists",JSON.stringify(STORES));localStorage.setItem("fg-saved",JSON.stringify(SAVED));localStorage.setItem("fg-curstore",CURSTORE);localStorage.setItem("fg-viewlist",VIEWL);localStorage.removeItem("fg-stores")}catch(e){}}
 const storeName=id=>(STORES.find(s=>s.id===id)||{}).name||"";
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const fmtDay=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}catch(e){return d}};
 const sameItem=(a,b)=>a.n===b.n&&a.t===b.t&&a.u===b.u&&(a.u!=="ct"||Math.abs((a.oz||0)-(b.oz||0))<0.05);
-function renderStores(){$("pstore").innerHTML=`<option value="">No store (don't save)</option>${STORES.map(s=>`<option value="${escS(s.id)}">${escS(s.name)}</option>`).join("")}<option value="__new">+ Add a store…</option>`;$("pstore").value=CURSTORE;renderSaved()}
-function renderSaved(){const list=CURSTORE?(SAVED[CURSTORE]||[]):[];
-  $("savedlist").hidden=!list.length;$("savedacts").hidden=!CURSTORE;$("savedall").hidden=!list.length;
-  $("savedhint").textContent=!STORES.length?"Add the stores you shop at, and every price you enter is saved there for your next trip.":!CURSTORE?"Pick a store above to see and save its prices.":list.length?`${list.length} saved price${list.length>1?"s":""} at ${storeName(CURSTORE)}. Tap Compare to add one to today's list, or enter a new price to update it.`:`No prices saved at ${storeName(CURSTORE)} yet. Prices you add now are saved here.`;
-  $("savedlist").innerHTML=list.map((it,i)=>{const k=cost100(it.n,it.u,it.p,it.oz),sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
-    return `<div class="row srow"><div class="name"><b>${it.n}</b><small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${sz} · $${isFinite(k)?k.toFixed(2):"–"} per 100 cal · saved ${fmtDay(it.d)}</small></div><div class="scores" style="align-items:center"><button class="btn ghost sbtn" data-c="${i}">Compare</button><button class="x" aria-label="Delete saved price for ${it.n}" data-r="${i}">×</button></div></div>`}).join("");
-  $("savedlist").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const it=SAVED[CURSTORE][+b.dataset.c];addCompare(it);b.textContent="Added"});
-  $("savedlist").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{SAVED[CURSTORE].splice(+b.dataset.r,1);saveStores();renderSaved()});
-  const del=$("storedel");del.textContent="Delete this store";delete del.dataset.c;}
-function addCompare(it){const k=cost100(it.n,it.u,it.p,it.oz);if(!isFinite(k))return;items=items.filter(i=>!i.ex&&!sameItem(i,it));items.push({n:it.n,t:it.t,u:it.u,p:it.p,oz:it.oz,k,id:++uid,store:CURSTORE||it.store});save();renderPrice()}
-$("savedall").onclick=()=>{(SAVED[CURSTORE]||[]).forEach(addCompare);renderSaved()};
-$("storedel").onclick=()=>{const b=$("storedel");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to delete ${storeName(CURSTORE)}`;return}
-  delete SAVED[CURSTORE];STORES=STORES.filter(s=>s.id!==CURSTORE);CURSTORE="";saveStores();renderStores()};
-$("pstore").onchange=()=>{const v=$("pstore").value;if(v==="__new"){$("storenew").hidden=false;$("pstorename").value="";$("pstorename").focus();return}$("storenew").hidden=true;CURSTORE=v;saveStores();renderSaved()};
-$("storecancel").onclick=()=>{$("storenew").hidden=true;$("pstore").value=CURSTORE};
-$("storeadd").onclick=()=>{const nm=$("pstorename").value.trim().slice(0,30);if(!nm){$("pstorename").focus();return}const id="s"+Date.now().toString(36);STORES.push({id,name:nm});CURSTORE=id;$("storenew").hidden=true;saveStores();renderStores()};
+function putInList(id,it){const L=SAVED[id]=(SAVED[id]||[]).filter(x=>!sameItem(x,it));L.unshift({n:it.n,t:it.t,u:it.u,p:it.p,oz:it.oz,d:todayStr()})}
+function savedAny(it){try{return STORES.some(l=>inList(l.id,it))}catch(e){return false}}
+function inList(id,it){return (SAVED[id]||[]).some(x=>sameItem(x,it)&&x.p===it.p)}
+function makeList(nm){nm=String(nm||"").trim().slice(0,30);if(!nm)return "";const id="l"+Date.now().toString(36);STORES.push({id,name:nm});return id}
+function renderStores(){renderSaved()}
+function renderSaved(){
+  $("lrows").innerHTML=STORES.map(s=>{const L=SAVED[s.id]||[],op=LOPEN.has(s.id),isB=false,nm=escS(s.name);
+    return `<div class="lrow" data-l="${escS(s.id)}"><button type="button" class="lhead" data-l="${escS(s.id)}" aria-expanded="${op}"><span class="lname">${nm}</span><span class="lcount">${L.length} fruit${L.length===1?"":"s"}${CURSTORE===s.id?" · auto":""}</span><span class="chev" aria-hidden="true"></span></button>${op?`<div class="lbody">${L.length?`<div class="list">${L.map((it,i)=>{const k=cost100(it.n,it.u,it.p,it.oz),sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
+      return `<div class="row srow" data-sl="${escS(s.id)}" data-si="${i}"><span class="grip" title="Drag to move"><svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="1.4"/><circle cx="7.5" cy="2.5" r="1.4"/><circle cx="2.5" cy="7" r="1.4"/><circle cx="7.5" cy="7" r="1.4"/><circle cx="2.5" cy="11.5" r="1.4"/><circle cx="7.5" cy="11.5" r="1.4"/></g></svg></span><div class="name"><b>${it.n}</b><small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${sz} · $${isFinite(k)?k.toFixed(2):"–"} per 100 cal · ${isB?"bought":"saved"} ${fmtDay(it.d)}</small></div><div class="scores" style="align-items:center">${isFinite(k)?chip("Final",finalScore({n:it.n,t:it.t,k},w())):""}<button class="mv" data-c="${escS(s.id)}|${i}" aria-label="Move ${it.n} to today’s list" title="Move to today’s list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="x" aria-label="Remove ${it.n} from ${nm}" data-r="${escS(s.id)}|${i}">×</button></div></div>`}).join("")}</div>`:`<p class="hint">${isB?"Nothing yet. Drag a fruit here, or tap its bookmark and choose I bought this.":"Empty. Drag a fruit onto this row to move it here."}</p>`}
+      <div class="actions">${L.length?`<button class="btn ghost sbtn" data-all="${escS(s.id)}">Move all to today</button>`:""}${isB?"":`<button class="btn ghost sbtn" data-ren="${escS(s.id)}">Rename</button><button class="btn ghost sbtn" data-del="${escS(s.id)}">Delete list</button>`}</div></div>`:""}</div>`}).join("")+`<button type="button" class="ladd" id="lnew">+ New list</button>`;
+  const R=$("lrows"),sp=v=>{const j=v.lastIndexOf("|");return [v.slice(0,j),+v.slice(j+1)]};
+  R.querySelectorAll(".lhead").forEach(b=>b.onclick=()=>{const l=b.dataset.l;LOPEN.has(l)?LOPEN.delete(l):LOPEN.add(l);saveOpen();renderSaved()});
+  $("lnew").onclick=()=>openListInput("view");
+  R.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const [l,i]=sp(b.dataset.c);const it=SAVED[l][i];SAVED[l].splice(i,1);addCompare(it,l);saveStores();renderSaved();});
+  R.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const [l,i]=sp(b.dataset.r);SAVED[l].splice(i,1);saveStores();renderSaved();renderPrice()});
+  R.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const l=b.dataset.all,L=SAVED[l]||[];L.forEach(it=>addCompare(it,l));SAVED[l]=[];saveStores();renderSaved();});
+  R.querySelectorAll("[data-ren]").forEach(b=>b.onclick=()=>{VIEWL=b.dataset.ren;openListInput("rename")});
+  R.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=b.dataset.del;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to delete ${storeName(l)}`;return}
+    delete SAVED[l];STORES=STORES.filter(s=>s.id!==l);LOPEN.delete(l);if(CURSTORE===l)CURSTORE="";saveStores();saveOpen();renderStores();renderPrice()});}
+let LOPEN=new Set();try{const x=JSON.parse(localStorage.getItem("fg-openlists")||"[]");if(Array.isArray(x))LOPEN=new Set(x)}catch(e){}
+function saveOpen(){try{localStorage.setItem("fg-openlists",JSON.stringify([...LOPEN]))}catch(e){}}
+function openListInput(mode){LNEW=mode;$("storenew").hidden=false;$("pstorename").value=mode==="rename"?storeName(VIEWL):"";$("storeadd").textContent=mode==="rename"?"Save name":"Save list";$("pstorename").focus();$("pstorename").select()}
+function addCompare(it,l){const k=cost100(it.n,it.u,it.p,it.oz);if(!isFinite(k))return;items=items.filter(i=>!i.ex&&!sameItem(i,it));items.push({n:it.n,t:it.t,u:it.u,p:it.p,oz:it.oz,k,id:++uid,store:l||it.store});save();renderPrice()}
+$("storecancel").onclick=()=>{LNEW=null;DROPIT=null;$("storenew").hidden=true};
+$("storeadd").onclick=()=>{const nm=$("pstorename").value.trim().slice(0,30);if(!nm){$("pstorename").focus();return}
+  if(LNEW==="rename"){const s=STORES.find(s=>s.id===VIEWL);if(s)s.name=nm}else{const id=makeList(nm);VIEWL=id;LOPEN.add(id);saveOpen();if(LNEW==="auto")CURSTORE=id;if(LNEW==="drop"&&DROPIT){takeFrom(DROPIT.src,DROPIT.it);putInList(id,DROPIT.it);save();DROPIT=null}}
+  LNEW=null;$("storenew").hidden=true;saveStores();renderStores();renderPrice()};
 $("pstorename").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("storeadd").click()}});
+function openSave(id){const it=items.find(i=>i.id===id);if(!it)return;const d=$("savesheet");
+  const draw=()=>{$("ssBody").innerHTML=`<div class="sh-head"><div><h2 id="ssTitle">Save ${it.n}</h2><p class="hint">${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${it.u==="ct"?` (${fmtSize(it.oz)})`:""}</p></div><button class="sh-x" id="ssClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ss-opts">${STORES.map(s=>{const on=inList(s.id,it);return `<button type="button" data-l="${escS(s.id)}" class="${on?"done":""}" aria-pressed="${on}"><span>${escS(s.name)}</span><small>${on?"Saved · tap to remove":(SAVED[s.id]||[]).length+" saved"}</small></button>`}).join("")}</div>
+    <div class="ss-new"><input id="ssName" maxlength="30" autocomplete="off" placeholder="New list name" aria-label="New list name"><button class="btn" id="ssAdd">Add</button></div>`;
+    $("ssClose").onclick=()=>d.close();
+    $("ssBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(inList(l,it))SAVED[l]=(SAVED[l]||[]).filter(x=>!(sameItem(x,it)&&x.p===it.p));else putInList(l,it);saveStores();renderSaved();renderPrice();draw()});
+    const add=()=>{const l=makeList($("ssName").value);if(!l){$("ssName").focus();return}putInList(l,it);saveStores();renderStores();renderPrice();draw()};
+    $("ssAdd").onclick=add;$("ssName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add()}});};
+  draw();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
 renderStores();
 $("budget").addEventListener("input",()=>{try{localStorage.setItem("fg-w",$("budget").value)}catch(e){}renderPrice();preview()});
 try{const sw=localStorage.getItem("fg-w");if(sw)$("budget").value=sw}catch(e){}
@@ -917,7 +979,7 @@ function renderRec(keep){
   $("recneed").hidden=!NEED.set.size;if(NEED.set.size)$("recneed").textContent=`Outlined: ${NEED.name}\u2019s top needs from the quiz.`;
   $("recchips").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k==="fib"||b.dataset.k==="fuel"?b.dataset.k:+b.dataset.k;RECSEL=RECSEL.includes(k)?RECSEL.filter(x=>x!==k):[...RECSEL,k];try{localStorage.setItem("fg-rec",JSON.stringify(RECSEL))}catch(e){}renderRec()});
   $("recmore").onclick=()=>{RECMORE=!RECMORE;renderRec(true)};
-  $("recgo").disabled=!RECSEL.length;
+  $("recgo").disabled=!RECSEL.length;$("recreset").disabled=!RECSEL.length;
   if(keep)return;
   $("recout").innerHTML=`<p class="hint">${RECSEL.length?"Tap Show fruits to see your matches.":"Pick one or more nutrients, then tap Show fruits."}</p>`;
 }
@@ -939,6 +1001,7 @@ function showRec(){
   $("recout").querySelectorAll(".reccard").forEach(b=>b.onclick=()=>openSheet(b.dataset.n));
 }
 $("recgo").onclick=showRec;
+$("recreset").onclick=()=>{RECSEL=[];RECMORE=false;try{localStorage.setItem("fg-rec","[]")}catch(e){}renderRec();$("recchips").querySelector("button")?.focus()};
 try{if(localStorage.getItem("fg-recopen")==="1")$("recdet").open=true}catch(e){}
 $("recdet").addEventListener("toggle",()=>{try{localStorage.setItem("fg-recopen",$("recdet").open?"1":"0")}catch(e){}});
 renderRec();
@@ -977,6 +1040,7 @@ function quizWeights(a){
   SUP.forEach(i=>{f[i]*=0.1;why[i].push([0.1,"Your supplement covers it"])});
   let w=QBASE.map((b,i)=>b*f[i]);const mx=Math.max(...w);
   w=w.map(x=>{const v=Math.round(x/mx*25*2)/2;return v<1?0:v});
+  for(let k=0;k<2;k++){const S=w.reduce((a,b)=>a+b,0);w=w.map(v=>S&&v/S<0.03?0:v)}
   return {w,f,why};
 }
 let QANS={};try{const x=JSON.parse(localStorage.getItem("fg-quiz2")||"null");if(x&&typeof x==="object")QANS=x}catch(e){}
@@ -1072,7 +1136,7 @@ let THEME="system";try{THEME=localStorage.getItem("fg-theme")||"system"}catch(e)
 function fgKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith("fg-"))k.push(x)}}catch(e){}return k}
 function stCounts(){const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
   const sv=J("fg-saved","{}");let np=0;Object.values(sv||{}).forEach(a=>{if(Array.isArray(a))np+=a.length});
-  return [["Quiz profiles",(J("fg-qprofiles","[]")||[]).length],["Flavor ratings on this device",(J("fg-locflav","[]")||[]).length+(MYID&&DBP.some(p=>p.doc===MYID)?1:0)],["Stores",(J("fg-stores","[]")||[]).length],["Saved prices",np],["Price check list",(J("fg-items2","[]")||[]).length]]}
+  return [["Quiz profiles",(J("fg-qprofiles","[]")||[]).length],["Flavor ratings on this device",(J("fg-locflav","[]")||[]).length+(MYID&&DBP.some(p=>p.doc===MYID)?1:0)],["Lists",(J("fg-lists","[]")||[]).length],["Saved prices",np],["Price check list",(J("fg-items2","[]")||[]).length]]}
 let RESETARM=false;
 function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Settings</h2><p class="hint">Everything here is saved on this device only.</p></div><button class="sh-x" id="stClose" aria-label="Close settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <section class="st-sec"><h3>Appearance</h3><div class="st-seg" role="group" aria-label="Theme">${[["system","System"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<button data-t="${v}" aria-pressed="${THEME===v}">${l}</button>`).join("")}</div></section>
@@ -1101,6 +1165,43 @@ function renderSettings(){const b=$("stBody");b.innerHTML=settingsHTML();const d
   if($("stCancel"))$("stCancel").onclick=()=>{RESETARM=false;renderSettings()};}
 $("gearBtn").onclick=()=>{RESETARM=false;renderSettings();const d=$("settings");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}$("stBody").scrollTop=0};
 $("settings").addEventListener("close",()=>{RESETARM=false});
+
+// ---- drag fruits between today's list and your lists ----
+let DRAG=null,DROPIT=null;
+function srcItem(row){if(row.dataset.id){const it=items.find(i=>i.id===+row.dataset.id);return it&&!it.ex?{it,src:{k:"today",id:it.id}}:null}
+  const l=row.dataset.sl,i=+row.dataset.si,it=(SAVED[l]||[])[i];return it?{it,src:{k:"list",l}}:null}
+function takeFrom(src,it){if(src.k==="today")items=items.filter(i=>i.id!==src.id);else{const L=SAVED[src.l]||[],j=L.findIndex(x=>sameItem(x,it)&&x.p===it.p);if(j>=0)L.splice(j,1)}}
+function startDrag(e,row){const s=srcItem(row);if(!s)return;
+  const r=row.getBoundingClientRect(),g=row.cloneNode(true);g.classList.add("dghost");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";g.querySelectorAll("button").forEach(b=>b.remove());document.body.appendChild(g);
+  row.classList.add("dragging");document.body.classList.add("isdrag");
+  DRAG={it:s.it,src:s.src,row,g,x0:r.left,y0:r.top,dx:e.clientX-r.left,dy:e.pointerType==="mouse"?e.clientY-r.top:r.height+16,over:null,hl:null};
+  if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}
+  moveDrag(e);requestAnimationFrame(autoScroll)}
+function autoScroll(){if(!DRAG)return;const y=DRAG.py,h=innerHeight,E=110;let v=0;if(y>h-E)v=Math.min(1,(y-(h-E))/E);else if(y<E)v=-Math.min(1,(E-y)/E);
+  if(v){scrollBy(0,v*18);hitTest()}requestAnimationFrame(autoScroll)}
+function hitTest(){const el=document.elementFromPoint(DRAG.px,DRAG.py);let t=el&&el.closest("#lrows .lrow, #lrows .ladd, #plist");
+  if(t&&t.classList.contains("lrow")&&DRAG.src.k==="list"&&t.dataset.l===DRAG.src.l)t=null;
+  if(t&&t.id==="plist"&&DRAG.src.k==="today")t=null;
+  const hl=t?(t.classList.contains("lrow")?t.querySelector(".lhead"):t):null;
+  if(hl!==DRAG.hl){if(DRAG.hl)DRAG.hl.classList.remove("over");DRAG.hl=hl;if(hl)hl.classList.add("over")}DRAG.over=t}
+function moveDrag(e){if(!DRAG)return;DRAG.px=e.clientX;DRAG.py=e.clientY;DRAG.g.style.transform=`translate(${e.clientX-DRAG.dx-DRAG.x0}px,${e.clientY-DRAG.dy-DRAG.y0}px) rotate(-1.5deg)`;hitTest()}
+function endDrag(drop){if(!DRAG)return;const {it,src,row,g,over,hl}=DRAG;DRAG=null;g.remove();row.classList.remove("dragging");document.body.classList.remove("isdrag");if(hl)hl.classList.remove("over");
+  if(!drop||!over)return;
+  if(over.classList.contains("ladd")){DROPIT={it,src};openListInput("drop");$("storenew").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(over.id==="plist"){takeFrom(src,it);addCompare(it,src.l);saveStores();renderSaved();renderPrice();return}
+  const l=over.dataset.l;takeFrom(src,it);putInList(l,it);save();LOPEN.add(l);saveOpen();saveStores();renderSaved();renderPrice();
+  const c=document.querySelector(`#lrows .lhead[data-l="${CSS.escape(l)}"]`);if(c){c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),900)}
+  }
+let PEND=null;
+function onDown(sel){return e=>{const row=e.target.closest(sel);if(!row||e.button>0)return;
+  if(e.target.closest(".grip")){e.preventDefault();startDrag(e,row);return}
+  if(e.pointerType==="mouse"&&!e.target.closest("button"))PEND={row,x:e.clientX,y:e.clientY}}}
+$("plist").addEventListener("pointerdown",onDown(".prow"));
+$("lrows").addEventListener("pointerdown",onDown(".srow"));
+window.addEventListener("pointermove",e=>{if(PEND&&!DRAG&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)>6){const r=PEND.row;PEND=null;startDrag(e,r)}if(DRAG){e.preventDefault();moveDrag(e)}},{passive:false});
+window.addEventListener("pointerup",()=>{PEND=null;endDrag(true)});
+window.addEventListener("pointercancel",()=>{PEND=null;endDrag(false)});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")endDrag(false)});
 </script>
 
 </body>
