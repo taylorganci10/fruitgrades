@@ -374,13 +374,128 @@ body.isdrag .gear{display:none}
 #plist.over{outline:2px dashed var(--accent);outline-offset:4px;border-radius:16px;background:var(--accent-soft)}
 .mv{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px;line-height:0;border-radius:8px}
 .mv:hover{color:var(--accent)}
+
+.sh-rate{display:flex;flex-direction:column;gap:8px}
+.sh-rate .rt{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.sh-rate .rt button{font:700 15px var(--body);min-height:42px;border:0;border-radius:10px;background:var(--track);color:var(--ink);cursor:pointer;padding:0}
+.sh-rate .rt button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.sh-rate .rt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sh-rate .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.fbtns{display:flex;flex-wrap:wrap;gap:8px}
+
+#rater.done>*:not(#rmsg):not(#rshare){display:none}
+
+.slider .sl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.slider .sl-head b{font:800 16px var(--display)}
+.slider .sl-head .now{font-weight:700;color:var(--accent)}
+
+.boughtbox{margin-bottom:6px}
+.bb-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bb-day{font:800 12px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 4px 6px}
+.bb-day:first-child{margin-top:4px}
+.row.srow.bbrow{grid-template-columns:minmax(0,1fr) auto}
+.bbrow .name small{white-space:normal}
+.bb-empty{border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.boughtbox.over .bb-empty,.boughtbox.over #bblist{outline:2px dashed var(--accent);outline-offset:4px;border-radius:16px;background:var(--accent-soft)}
+.bpill{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:700 13px var(--body);color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;width:max-content}
+.bpill.done{background:var(--accent);color:var(--on-accent)}
+.bpill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bsheet .bs-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.bsheet label{display:flex;flex-direction:column;gap:6px;font:700 13px var(--body);color:var(--muted);flex:1;min-width:120px}
+.bsheet input{font:600 18px var(--body);color:var(--ink);background:var(--track);border:1px solid transparent;border-radius:12px;padding:11px 12px;min-width:0}
+.bs-step{display:flex;gap:6px}
+.bs-step button{width:44px;min-height:46px;border:0;border-radius:12px;background:var(--track);color:var(--ink);font:700 20px var(--body);cursor:pointer}
+.bs-who{display:flex;flex-wrap:wrap;gap:8px}
+.bs-who button{font:600 14px var(--body);min-height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--track);color:var(--ink);cursor:pointer}
+.bs-who button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.bs-total{font:700 15px var(--body);margin:0}
+.plusnote{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+
+header.hdr{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px}
+.htxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.whobar{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 1 auto;min-width:0;max-width:42%}
+header.hdr h1{white-space:nowrap}
+@media (max-width:420px){header.hdr h1{font-size:29px}}
+.whobar label{font:600 12px var(--body);color:var(--muted)}
+.whobar select{font:700 15px var(--display);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 28px 7px 14px;min-height:38px;max-width:100%;text-overflow:ellipsis}
+#whonote{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px;font-size:13px;color:var(--muted);padding:0 4px;margin-top:-6px;text-align:right}
+#whonote:empty{display:none}
+.linkbtn{background:none;border:0;padding:0;font:700 13px var(--body);color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.namechips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.namechips button{font:600 14px var(--body);min-height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--track);color:var(--ink);cursor:pointer}
+.namechips .lbl{font-size:13px;color:var(--muted);align-self:center}
+.pp-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pp-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 14px}
+.pp-row+.pp-row{border-top:1px solid var(--line)}
+.pp-row b{font:700 16px var(--display);display:block}
+.pp-row small{color:var(--muted);font-size:13px}
+.pp-act{display:flex;gap:6px;flex-wrap:wrap}
+.pp-act button{font:600 13px var(--body);min-height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--track);color:var(--ink);cursor:pointer}
+.pp-act button.warn{color:var(--gF)}
+.pp-edit{display:flex;flex-direction:column;gap:10px;background:var(--track);border-radius:14px;padding:12px}
+.pp-edit input{font:600 16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pp-edit .row2{display:flex;flex-wrap:wrap;gap:8px}
+.pp-edit .row2 button{font:600 14px var(--body);min-height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+
+.plusb{display:inline-flex;align-items:center;font:800 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#5b3a00;background:linear-gradient(135deg,#ffd76a,#f5b83d);border-radius:999px;padding:3px 8px;vertical-align:middle}
+.pluscard .pl-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pluscard .pl-list li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.pluscard .pl-list li i{font-style:normal;font-size:20px;line-height:1.2}
+.pluscard .pl-list li b{display:block;font:700 15px var(--display)}
+.pluscard .pl-list li span{color:var(--muted);font-size:14px}
+.pluscard .pl-hi{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:14px}
+.fam-ppl{display:flex;flex-direction:column;gap:8px}
+.fam-ppl label{display:flex;align-items:center;gap:12px;background:var(--track);border-radius:14px;padding:12px 14px;font:600 16px var(--body);cursor:pointer}
+.fam-ppl label small{color:var(--muted);font-weight:500;font-size:13px;margin-left:auto}
+.fam-ppl input{width:20px;height:20px;accent-color:var(--accent)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--track);border-radius:14px;padding:12px 14px}
+.sw b{font:700 15px var(--body);display:block}
+.sw span{color:var(--muted);font-size:13px}
+.sw input{width:44px;height:24px;accent-color:var(--accent);flex:0 0 auto}
+.famrat{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.famrat .lo{color:var(--gF);font-weight:700}
+
+.freshbox{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px}
+.fr-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fr-head b{font:800 15px var(--display)}
+.fr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fr-row .nm b{font:700 15px var(--display)}
+.fr-row .nm small{display:block;color:var(--muted);font-size:12.5px}
+.fr-pill{font:700 12px var(--body);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.fr-pill.r{background:var(--gF);color:var(--surface)}
+.fr-pill.a{background:#f5b83d;color:#3d2a00}
+.fr-pill.g{background:var(--accent-soft);color:var(--accent)}
+.fr-act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.fr-act button{font:600 13px var(--body);min-height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--track);color:var(--ink);cursor:pointer}
+.fr-tip{grid-column:1/-1;font-size:13px;color:var(--muted);background:var(--track);border-radius:10px;padding:8px 10px;margin:0}
+.fr-tease{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--track);border-radius:14px;padding:12px 14px;font-size:14px}
+.fr-tease button{font:700 13px var(--body);border:0;background:none;color:var(--accent);cursor:pointer;white-space:nowrap}
+.eatsoon{display:flex;align-items:center;gap:10px;background:#fff4d6;color:#4a3300;border-radius:14px;padding:10px 14px;font-size:14px;border:0;text-align:left;cursor:pointer;width:100%;font-family:inherit}
+[data-theme="dark"] .eatsoon{background:#3a2f12;color:#ffe7a6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eatsoon{background:#3a2f12;color:#ffe7a6}}
+.eatsoon b{font-weight:800}
+.bbrow .done-tag{display:inline-flex;align-items:center;margin-top:6px;font:700 12px var(--body);color:var(--muted);background:var(--track);border:0;border-radius:999px;min-height:28px;padding:0 10px;cursor:pointer;width:max-content}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--surface);border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px)}
+.toast button{background:none;border:0;color:var(--accent-soft);font:800 14px var(--body);cursor:pointer;padding:4px;text-decoration:underline;text-underline-offset:2px}
+
+.frdet{background:var(--track);border-radius:14px}
+.frdet summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer}
+.frdet summary::-webkit-details-marker{display:none}
+.frdet summary .rs-t{display:flex;flex-direction:column;gap:2px}
+.frdet summary b{font:800 15px var(--display)}
+.frdet[open] .rs-c{transform:rotate(-135deg);margin:4px 4px 0 0}
+.frdet .fr-urg{color:var(--gF);font-weight:700}
+.frdet .frin{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
 </style>
 
 <div class="wrap">
-  <header>
-    <span class="today" id="today">Shopping guide</span>
-    <h1>Fruit Grades</h1>
+  <header class="hdr">
+    <div class="htxt"><span class="today" id="today">Shopping guide</span>
+    <h1>Fruit Grades</h1></div>
+    <div class="whobar" id="whobar" hidden><label for="whosel">Viewing as</label><select id="whosel"></select></div>
   </header>
+  <div class="wn" id="whonote"></div>
+  <button type="button" class="eatsoon" id="eatsoon" hidden></button>
 
   <button class="vbtn hero" id="v-price" aria-pressed="false" data-v="price">
     <span class="hero-top"><span class="eyebrow">At the store</span><span class="hero-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16794a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
@@ -394,7 +509,7 @@ body.isdrag .gear{display:none}
       <button class="vbtn" id="v-health" aria-pressed="false" data-v="health">Health</button>
       <button class="vbtn" id="v-flavor" aria-pressed="false" data-v="flavor">Flavor</button>
     </div>
-    <span class="legend" id="legend">75% health, 25% flavor</span>
+    <span class="legend" id="legend">Health and taste</span>
   </div>
 
   <section class="card ratecta" id="ratecta" hidden>
@@ -407,6 +522,14 @@ body.isdrag .gear{display:none}
     <h2>Buy Score is locked</h2>
     <p class="hint">Buy Score blends health with your taste, so rate the fruits first. You only do this once; after that it stays unlocked on this device.</p>
     <div class="actions"><button class="btn" id="lockRate">Rate fruits</button></div>
+  </section>
+
+  <section class="card bbox" id="bbox" hidden>
+    <div class="slider">
+      <div class="sl-head"><b>What matters more to you?</b><span class="now" id="fwlabel">Mostly health</span></div>
+      <input type="range" id="fw" min="5" max="95" step="5" value="25" aria-label="Health or flavor">
+      <div class="ends"><span>Health</span><span>Flavor</span></div>
+    </div>
   </section>
 
   <section class="card recbox" id="recbox" hidden>
@@ -427,16 +550,6 @@ body.isdrag .gear{display:none}
   <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-body" id="sheetBody"></div></dialog>
 
 
-  <section class="card bbox" id="bbox" hidden>
-    <details id="fwdet">
-      <summary>Change flavor weighting</summary>
-      <div class="slider">
-        <div class="ends"><span>0%</span><span>100%</span></div>
-        <input type="range" id="fw" min="0" max="100" step="5" value="25" aria-label="Flavor weighting">
-        <span class="now">Flavor counts <b id="fwlabel">25%</b>, health <b id="hwlabel">75%</b></span>
-      </div>
-    </details>
-  </section>
 
   <section class="card wbox" id="wbox" hidden>
     <div class="whead"><h2>Nutrient weights</h2><div class="actions"><button class="btn ghost" id="wquiz">Take the quiz</button><button class="btn ghost" id="wreset">Reset to defaults</button></div></div>
@@ -466,13 +579,13 @@ body.isdrag .gear{display:none}
   </section>
 
   <section class="card fbox" id="fbox" hidden>
-    <div class="whead"><h2>Whose taste?</h2><button class="btn ghost" id="rateBtn">Rate fruits</button></div>
-    <p class="hint">Pick whose ratings drive the Flavor list, Buy Score and Price check on this device.</p>
+    <div class="whead"><h2>Whose taste?</h2><button class="btn ghost" id="rateBtn">Add a person</button></div>
+    <p class="hint">Pick whose ratings drive the Flavor list, Buy Score and Price check on this device. To change a rating, tap any fruit in a list and pick a new number.</p>
     <div class="presets" id="fprof" role="group" aria-label="Flavor profiles"></div>
     <button class="btn ghost" id="fremove" hidden>Remove this profile</button>
     <div id="rater" hidden>
       <div class="wgroup">Rate each fruit: 1 = dislike, 10 = love</div>
-      <label class="rname" for="rname">Your name<input id="rname" type="text" maxlength="30" autocomplete="off" placeholder="Your first name"></label>
+      <label class="rname" for="rname">Your name<input id="rname" type="text" maxlength="30" autocomplete="off" placeholder="Your first name"></label><div id="rnames"></div>
       <div class="rgrid" id="rgrid"></div>
       <div class="actions"><button class="btn" id="rsave">Save my ratings</button><button class="btn ghost" id="rcancel">Cancel</button></div>
       <p class="preview" id="rmsg"></p>
@@ -492,10 +605,9 @@ body.isdrag .gear{display:none}
 
   <section class="card pricebox" id="price" hidden>
     <div class="slider">
-      <div class="ends"><span>0%</span><span>70%</span></div>
-      <input type="range" id="budget" min="0" max="70" step="5" value="30" list="ticks" aria-label="How much price counts">
-      <datalist id="ticks"><option value="0"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="40"></option><option value="50"></option><option value="60"></option><option value="70"></option></datalist>
-      <span class="now">Price weight <b id="wlabel">30%</b></span>
+      <div class="sl-head"><b>Grade or price?</b><span class="now" id="wlabel">Grade and price</span></div>
+      <input type="range" id="budget" min="0" max="100" step="5" value="50" aria-label="Grade or price">
+      <div class="ends"><span>Grade first</span><span>Price first</span></div>
     </div>
     <div class="form">
       <label for="pf">Fruit<select id="pf"></select></label>
@@ -508,6 +620,14 @@ body.isdrag .gear{display:none}
     <div class="actions"><button class="btn" id="add">Add to list</button><button class="btn ghost" id="clear">Clear list</button></div>
     <p class="hint">$1.00 per 100 calories is neutral. Cheaper adds points, pricier takes them away. Best pick is at the top. Drag a fruit by its dots to move it into one of My lists, or tap its bookmark to save a copy.</p>
     <div class="list" id="plist"></div>
+    <section class="saved boughtbox" id="boughtbox">
+      <div class="bb-head"><h3>Bought</h3><span class="hint" id="bbsum"></span></div>
+      <p class="hint">Tap <b>Bought</b> on a fruit, or drag it here, each time you buy it. Your log builds up over the weeks, so you can see what you've been buying and what you paid.</p>
+      <div class="freshbox" id="freshbox"></div>
+      <div id="bblist"></div>
+      <button type="button" class="ladd" id="bbmore" hidden></button>
+      <div id="bbold" hidden></div>
+    </section>
     <section class="saved" id="savedbox">
       <h3>My lists</h3>
       <p class="hint" id="savedhint">Use lists to remember prices, like what each store charges, so you can compare them on your next trip. Tap a list to open it, and drag fruits by their dots to move them between lists.</p>
@@ -515,14 +635,6 @@ body.isdrag .gear{display:none}
       <div class="storenew" id="storenew" hidden><input id="pstorename" type="text" maxlength="30" autocomplete="off" placeholder="List name, like Kroger or Last week" aria-label="List name"><div class="actions"><button class="btn" id="storeadd">Save list</button><button class="btn ghost" id="storecancel">Cancel</button></div></div>
     </section>
     <dialog class="sheet savesheet" id="savesheet" aria-labelledby="ssTitle"><div class="sheet-body" id="ssBody"></div></dialog>
-    <details class="pfw">
-      <summary>Change flavor weighting</summary>
-      <div class="slider">
-        <div class="ends"><span>0%</span><span>100%</span></div>
-        <input type="range" id="fw2" min="0" max="100" step="5" value="25" aria-label="Flavor weighting">
-        <span class="now">Flavor counts <b id="fwlabel2">25%</b>, health <b id="hwlabel2">75%</b></span>
-      </div>
-    </details>
   </section>
 
   <section class="card">
@@ -543,7 +655,7 @@ body.isdrag .gear{display:none}
         <li><b>Nutrients per 100 calories</b>: weights start on the Typical American profile, which favors the nutrients most people fall short on: potassium, magnesium, calcium, vitamins A, C, E and K, and choline. Pick another diet profile or set your own. Change them with the sliders under the Health list.</li>
         <li><b>Pesticides</b>: EWG 2026 Dirty Dozen and Clean Fifteen. Organic scores 28–30. Raspberries, figs and dates are estimates.</li>
         <li><b>Flavor</b>: your own rating of each fruit from 1 (dislike) to 10 (love).</li>
-        <li><b>Buy Score</b>: 75% health, 25% flavor by default; change it under the Buy Score list. It unlocks once you save your own fruit ratings, and stays unlocked on that device. Flavor is centered so the average Buy Score equals the average Health score (organic and conventional each), so flavor reorders fruits without dragging scores down.</li>
+        <li><b>Buy Score</b>: mostly health with some flavor by default; change it with the slider at the top of the Buy Score tab. It unlocks once you save your own fruit ratings, and stays unlocked on that device. Flavor is centered so the average Buy Score equals the average Health score (organic and conventional each), so flavor reorders fruits without dragging scores down.</li>
         <li><b>Price</b>: cost per 100 calories of the part you eat, after peel, rind, core and pits. $1.00 is neutral (between typical Sam's Club and Kroger prices, Nov 2026) and leaves the Buy Score unchanged. Cheaper fruit gets a bonus and pricier fruit a penalty: each halving or doubling of the cost moves the score by 25 points times the slider setting (0% to 70%). At 0% price is ignored. At 70%, a fruit at $0.50 gains about 18 points and one at $4.00 loses 35.</li>
         <li><b>Blood sugar</b>: an optional glycemic slider. Fruit at the median glycemic load per 100 calories gets 0 points; the rest gain or lose up to 10 points as the slider moves toward low GI or quick energy. Neutral by default.</li>
         <li><b>Fullness</b>: an optional slider for weight goals. Fruit at the median fullness (food volume and fiber per 100 calories) gets 0 points; the rest gain or lose up to 10 points as the slider moves toward filling (losing weight) or calorie-dense (gaining weight).</li>
@@ -556,6 +668,7 @@ body.isdrag .gear{display:none}
 
 
   <button class="gear" id="gearBtn" aria-label="Settings" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <dialog class="sheet" id="plussheet" aria-labelledby="plTitle"><div class="sheet-body" id="plBody"></div></dialog>
   <dialog class="sheet" id="settings" aria-labelledby="stTitle"><div class="sheet-body" id="stBody"></div></dialog>
   <div class="ob" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
     <div class="ob-in" id="obIn"></div>
@@ -581,7 +694,7 @@ try{const s=JSON.parse(localStorage.getItem("fg-weights")||"null");if(Array.isAr
 // name, buyOrg, buyConv, healthOrg, healthConv, flavor
 let F=[];const B={};
 const FMEAN=Object.values(FIB).reduce((a,b)=>a+b,0)/Object.keys(FIB).length, FBASE=20*(1-FMEAN/FIBMAX);
-let FWT=.25;try{const s=localStorage.getItem("fg-fw");if(s!==null&&!isNaN(+s))FWT=Math.max(0,Math.min(1,+s))}catch(e){}
+let FWT=.25;try{const s=localStorage.getItem("fg-fw");if(s!==null&&!isNaN(+s))FWT=Math.max(.05,Math.min(.95,+s))}catch(e){}
 let FLAVSET=false;try{FLAVSET=localStorage.getItem("fg-flavset")==="1"}catch(e){}
 function markFlavSet(){FLAVSET=true;try{localStorage.setItem("fg-flavset","1")}catch(e){}}
 let GT=0;try{const s=localStorage.getItem("fg-gi");if(s!==null&&!isNaN(+s))GT=Math.max(-1,Math.min(1,+s))}catch(e){}
@@ -676,6 +789,7 @@ function sheetHTML(n){
     <div class="sh-g"><small>Flavor</small><b class="sh-big">${fl==null?"–":fl+"/10"}</b></div>
     <div class="sh-g"><small>Fullness</small><b class="sh-big">${fu}/10</b></div>
   </div>
+  ${rateHTML(n)}
   <section class="sh-sec"><h3>Basics</h3><div class="sh-tbl"><span></span><b>Per 100 g</b><b>Per 100 cal</b>${basics.map(r=>`<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join("")}</div></section>
   <section class="sh-sec"><h3>Sugars</h3>
     <div class="sugbar" role="img" aria-label="Glucose ${f1(fG)} g, fructose ${f1(fF)} g per 100 g"><i class="sg" style="width:${fG/tot*100}%"></i><i class="sf" style="width:${fF/tot*100}%"></i></div>
@@ -701,7 +815,7 @@ function nutriHTML(n){const v=ND[n],S=W.reduce((x,y)=>x+y,0);
   return `<h3>% daily value per 100 calories · most weighted first</h3>${rows||'<p class="nnote">No nutrients are weighted. Raise a slider below.</p>'}${off?`<p class="nnote">${off} more nutrients aren't counted. Raise their sliders below to include them.</p>`:""}<h3>Fiber · ${FT>0?"penalized":FT<0?"favored":"neutral"}</h3><div class="nrow"><span class="nl">Fiber</span><div class="nbar"><i class="lv${FT>0?4-lvl(f/FIBMAX):FT<0?lvl(f/FIBMAX):2}" style="width:${Math.max(2,f/FIBMAX*100).toFixed(0)}%"></i></div><span class="nv">${pct(f/28*100)}</span></div><p class="nnote">A full bar matches the richest fruit on the list. Green means a lot, red means very little. The small percent beside each name is its share of the nutrient score. Daily values are FDA adult values; nutrients with no daily value show the amount instead. Approximate USDA figures.</p>`}
 const g=s=>s>=90?"A":s>=80?"B":s>=70?"C":s>=60?"D":"F";
 let CURV="buy",ACTNAME="";
-const legendFor=v=>({buy:`${Math.round((1-FWT)*100)}% health, ${Math.round(FWT*100)}% flavor${ACTNAME?` (${ACTNAME}'s taste)`:""}`,health:"Tap any fruit for its full stat sheet",flavor:ACTNAME?`${ACTNAME}'s taste, 1 to 10`:"Rate the fruits to see your list",price:"Health, flavor and cost per calorie"})[v];
+const legendFor=v=>({buy:ACTNAME==="the family"?"Health and the family's taste":ACTNAME?`Health and ${ACTNAME}'s taste`:"Health and taste",health:"Tap any fruit for its full stat sheet",flavor:ACTNAME==="the family"?"Family blend, 1 to 10":ACTNAME?`${ACTNAME}'s taste, 1 to 10`:"Rate the fruits to see your list",price:"Health, flavor and cost per calorie"})[v];
 const list=document.getElementById("list");
 function chip(label,s){return `<div class="chip g-${g(s)}"><small>${label}</small><strong>${s} ${g(s)}</strong></div>`}
 function render(v){
@@ -723,7 +837,8 @@ function render(v){
   list.innerHTML=rows.map((r,i)=>{
     if(v==="flavor"){
       const dots=Array.from({length:10},(_,k)=>`<span class="${k<r.fl?"on":""}"></span>`).join("");
-      return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog"><span class="rank">${i+1}</span><div class="name"><b>${r.n}${boltHTML(r.n)}</b></div><div class="scores" style="align-items:center;gap:10px"><div class="dots" aria-hidden="true">${dots}</div><span class="flavnum">${r.fl}</span></div></button>`;
+      let fr="";if(ACTIVE==="fam"){try{fr=`<span class="famrat">${famMembers().filter(p=>p.taste).map(p=>{const v=p.taste.r[r.n]??5;return `<span class="${v<=3?"lo":""}">${esc(p.name)} ${v}</span>`}).join(" · ")}</span>`}catch(e){}}
+      return `<button class="row rowbtn" data-n="${r.n}" aria-haspopup="dialog"><span class="rank">${i+1}</span><div class="name"><b>${r.n}${boltHTML(r.n)}</b>${fr}</div><div class="scores" style="align-items:center;gap:10px"><div class="dots" aria-hidden="true">${dots}</div><span class="flavnum">${Number.isInteger(r.fl)?r.fl:r.fl.toFixed(1)}</span></div></button>`;
     }
     const gap=r.o-r.c;
     const tag=gap>=8?`<span class="tag">Buy organic</span>`:``;
@@ -756,18 +871,20 @@ if(!Array.isArray(items))items=[{n:"Banana",t:"c",u:"lb",p:.65,ex:1},{n:"Strawbe
 let uid=0;items.forEach(i=>{i.k=cost100(i.n,i.u,i.p,i.oz);i.id=++uid});
 const calm=matchMedia("(prefers-reduced-motion: reduce)");
 function save(){try{localStorage.setItem("fg-items2",JSON.stringify(items))}catch(e){}}
-function w(){return +$("budget").value/100}
+const posToW=x=>x<=50?5+x/50*25:30+(x-50)/50*40,wToPos=v=>v<=30?Math.max(0,(v-5)/25*50):Math.min(100,50+(v-30)/40*50);
+function w(){return posToW(+$("budget").value)/100}
 const uname={lb:"/lb",ct:"container",ea:"each"};
 function renderPrice(){
-  $("wlabel").textContent=$("budget").value+"%";
+  {const x=+$("budget").value,t=x<20?"Mostly grade":x<40?"Leaning grade":x<=60?"Grade and price":x<=80?"Leaning price":"Mostly price";$("wlabel").textContent=t;$("budget").setAttribute("aria-valuetext",t)}
   const W=w();
   const rows=items.map((it,i)=>({it,i,s:finalScore(it,W)})).sort((a,b)=>b.s-a.s);
   const before={};$("plist").querySelectorAll(".prow").forEach(e=>before[e.dataset.id]=e.getBoundingClientRect().top);
   $("plist").innerHTML=rows.length?rows.map((r,k)=>{const it=r.it;
     const sz=it.u==="ct"?` (${fmtSize(it.oz)})`:"";
-    return `<div class="row prow" data-id="${it.id}">${it.ex?`<span class="rank">${k+1}</span>`:`<span class="rank grip" title="Drag onto a list">${k+1}<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="1.4"/><circle cx="7.5" cy="2.5" r="1.4"/><circle cx="2.5" cy="7" r="1.4"/><circle cx="7.5" cy="7" r="1.4"/><circle cx="2.5" cy="11.5" r="1.4"/><circle cx="7.5" cy="11.5" r="1.4"/></g></svg></span>`}<div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal${it.store&&stName(it.store)?" · "+escS(stName(it.store)):""}</small></div><div class="scores" style="align-items:center">${chip("Final",r.s)}${it.ex?"":`<button class="sv${savedAny(it)?" on":""}" aria-label="Save ${it.n} to a list" data-s="${it.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>`}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
+    return `<div class="row prow" data-id="${it.id}">${it.ex?`<span class="rank">${k+1}</span>`:`<span class="rank grip" title="Drag onto a list">${k+1}<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="1.4"/><circle cx="7.5" cy="2.5" r="1.4"/><circle cx="2.5" cy="7" r="1.4"/><circle cx="7.5" cy="7" r="1.4"/><circle cx="2.5" cy="11.5" r="1.4"/><circle cx="7.5" cy="11.5" r="1.4"/></g></svg></span>`}<div class="name"><b>${it.n}</b>${it.ex?'<span class="ex">example</span>':""}<small>${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}${cut(it.n,it.u)?" (edible portion)":""}${sz} · $${it.k.toFixed(2)} per 100 cal${it.store&&stName(it.store)?" · "+escS(stName(it.store)):""}</small>${it.ex?"":(()=>{let bt=false;try{bt=boughtToday(it)}catch(e){}return `<button type="button" class="bpill${bt?" done":""}" data-b="${it.id}">${bt?"✓ Bought today":"＋ Bought"}</button>`})()}</div><div class="scores" style="align-items:center">${chip("Final",r.s)}${it.ex?"":`<button class="sv${savedAny(it)?" on":""}" aria-label="Save ${it.n} to a list" data-s="${it.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>`}<button class="x" aria-label="Remove ${it.n}" data-i="${r.i}">×</button></div></div>`}).join(""):`<div class="row"><span></span><div class="name"><small style="color:var(--muted)">Nothing added yet. Enter a fruit and its shelf price above.</small></div></div>`;
   $("plist").querySelectorAll(".x").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);save();renderPrice()});
   $("plist").querySelectorAll(".sv").forEach(b=>b.onclick=()=>openSave(+b.dataset.s));
+  $("plist").querySelectorAll(".bpill").forEach(b=>b.onclick=()=>{const it=items.find(i=>i.id===+b.dataset.b);if(it)openBought(it,null)});
   try{renderSaved()}catch(e){}
   if(!calm.matches)$("plist").querySelectorAll(".prow").forEach(e=>{const t=before[e.dataset.id];if(t==null)return;const d=t-e.getBoundingClientRect().top;if(Math.abs(d)<1)return;
     e.style.position="relative";e.style.zIndex=d>0?2:1;
@@ -800,7 +917,7 @@ function escS(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 function stName(id){try{return storeName(id)}catch(e){return ""}}
 let STORES=[],SAVED={},CURSTORE="",VIEWL="saved",LNEW=null;
 try{const x=JSON.parse(localStorage.getItem("fg-lists")||"null");if(Array.isArray(x))STORES=x.filter(s=>s&&s.id&&s.name)}catch(e){}
-if(!STORES.length){STORES=[{id:"bought",name:"Bought"},{id:"saved",name:"Saved"}];try{const x=JSON.parse(localStorage.getItem("fg-stores")||"[]");if(Array.isArray(x))x.forEach(s=>{if(s&&s.id&&s.name)STORES.push({id:s.id,name:s.name})})}catch(e){}}
+if(!STORES.length){STORES=[{id:"saved",name:"Saved"}];try{const x=JSON.parse(localStorage.getItem("fg-stores")||"[]");if(Array.isArray(x))x.forEach(s=>{if(s&&s.id&&s.name)STORES.push({id:s.id,name:s.name})})}catch(e){}}
 try{const x=JSON.parse(localStorage.getItem("fg-saved")||"{}");if(x&&typeof x==="object")SAVED=x}catch(e){}
 CURSTORE="";try{localStorage.removeItem("fg-curstore")}catch(e){}
 try{VIEWL=localStorage.getItem("fg-viewlist")||(CURSTORE||"saved")}catch(e){}
@@ -849,8 +966,61 @@ function openSave(id){const it=items.find(i=>i.id===id);if(!it)return;const d=$(
     $("ssAdd").onclick=add;$("ssName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add()}});};
   draw();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
 renderStores();
-$("budget").addEventListener("input",()=>{try{localStorage.setItem("fg-w",$("budget").value)}catch(e){}renderPrice();preview()});
-try{const sw=localStorage.getItem("fg-w");if(sw)$("budget").value=sw}catch(e){}
+
+// ---- Bought log ----
+let BOUGHT=[];try{const x=JSON.parse(localStorage.getItem("fg-bought")||"[]");if(Array.isArray(x))BOUGHT=x}catch(e){}
+const FREEDAYS=30,SHOWDAYS=14;
+(function migrate(){try{const L=SAVED.bought;if(Array.isArray(L)&&L.length){L.forEach(it=>BOUGHT.push({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:it.n,t:it.t,u:it.u,p:it.p,oz:it.oz,q:null,who:[],d:it.d||todayStr()}))}
+  if(SAVED.bought||STORES.some(s=>s.id==="bought")){delete SAVED.bought;STORES=STORES.filter(s=>s.id!=="bought");if(!STORES.length)STORES=[{id:"saved",name:"Saved"}];saveStores();saveBought()}}catch(e){}})();
+function saveBought(){try{localStorage.setItem("fg-bought",JSON.stringify(BOUGHT))}catch(e){}}
+const dayDiff=d=>{const a=new Date(d+"T12:00:00"),b=new Date(todayStr()+"T12:00:00");return Math.round((b-a)/864e5)};
+const dayLabel=d=>{const x=dayDiff(d);const f=new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});return x===0?"Today · "+f:x===1?"Yesterday · "+f:f};
+const qUnit=(u,q)=>u==="lb"?"lb":u==="ct"?(q===1?"container":"containers"):"";
+function boughtToday(it){return BOUGHT.some(b=>b.d===todayStr()&&b.n===it.n&&b.t===it.t&&b.p===it.p)}
+function bRow(b){const k=cost100(b.n,b.u,b.p,b.oz),q=b.q,tot=q!=null?q*b.p:null,sz=b.u==="ct"?` (${fmtSize(b.oz)})`:"";
+  const amt=q==null?"amount not set":`${q}${b.u==="lb"?" lb":b.u==="ct"?" × "+fmtSize(b.oz):""}`.replace(/^1 × /,"1 × ");
+  let who="";try{who=b.who&&b.who.length?" · for "+b.who.map(x=>escS(String(x))).join(", "):""}catch(e){}
+  return `<div class="row srow bbrow"><div class="name"><b>${b.n}</b><small>${b.t==="o"?"Organic":"Conventional"} · ${amt} · $${b.p.toFixed(2)} ${uname[b.u]}${sz}${tot!=null?` · $${tot.toFixed(2)} total`:""}${who}</small>${b.done?`<button type="button" class="done-tag" data-bu="${escS(b.id)}" aria-label="Undo ${b.done.how==="toss"?"tossed":"eaten"} for ${b.n}">${b.done.how==="toss"?"Tossed":"Eaten"} · Undo</button>`:""}</div><div class="scores" style="align-items:center">${isFinite(k)?chip("Final",finalScore({n:b.n,t:b.t,k},w())):""}<button class="x" aria-label="Remove ${b.n} from Bought" data-bx="${escS(b.id)}">×</button></div></div>`}
+let BBOPEN=false;
+function renderBought(){const R=[...BOUGHT].sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0));
+  const recent=R.filter(b=>dayDiff(b.d)<SHOWDAYS),older=R.filter(b=>dayDiff(b.d)>=SHOWDAYS),olderFree=older.filter(b=>isPlus()||dayDiff(b.d)<FREEDAYS),locked=older.length-olderFree.length;
+  const groups=list=>{const g={};list.forEach(b=>(g[b.d]=g[b.d]||[]).push(b));return Object.keys(g).sort().reverse().map(d=>`<div class="bb-day">${dayLabel(d)}</div><div class="list">${g[d].map(bRow).join("")}</div>`).join("")};
+  $("bblist").innerHTML=recent.length?groups(recent):`<div class="bb-empty">Nothing logged in the last 2 weeks. Tap <b>Bought</b> on a fruit in today's list when you buy it.</div>`;
+  const wk=R.filter(b=>dayDiff(b.d)<7);$("bbsum").textContent=wk.length?`${wk.length} this week`:"";
+  const m=$("bbmore");m.hidden=!older.length;m.textContent=BBOPEN?"Hide earlier purchases":`See earlier purchases (${olderFree.length})`;
+  $("bbold").hidden=!BBOPEN||!older.length;$("bbold").innerHTML=BBOPEN?(groups(olderFree)+(locked?`<p class="plusnote">${locked} older purchase${locked===1?"":"s"} saved. Full history comes with Fruit Grades Plus.</p>`:"")):"";
+  document.querySelectorAll("#boughtbox [data-bx]").forEach(x=>x.onclick=()=>{BOUGHT=BOUGHT.filter(b=>b.id!==x.dataset.bx);saveBought();renderBought();renderPrice()});
+  document.querySelectorAll("#boughtbox [data-bu]").forEach(x=>x.onclick=()=>{const b=BOUGHT.find(y=>y.id===x.dataset.bu);if(b){delete b.done;saveBought();renderBought()}});
+  try{renderFresh()}catch(e){}}
+$("bbmore").onclick=()=>{BBOPEN=!BBOPEN;renderBought()};
+let BWHO=null;try{BWHO=JSON.parse(localStorage.getItem("fg-bwho")||"null")}catch(e){}
+function peopleList(){try{return people().map(p=>p.name)}catch(e){return []}}
+function openBought(it,src){const d=$("savesheet"),PEOPLE=peopleList();let q=1,who=Array.isArray(BWHO)?BWHO.filter(n=>PEOPLE.includes(n)):[],day=todayStr();
+  const draw=()=>{const tot=q*it.p,ql=it.u==="lb"?"Pounds":it.u==="ct"?`Containers (${fmtSize(it.oz)})`:"How many";
+    $("ssBody").innerHTML=`<div class="sh-head"><div><h2 id="ssTitle">Bought ${it.n}</h2><p class="hint">${it.t==="o"?"Organic":"Conventional"} · $${it.p.toFixed(2)} ${uname[it.u]}</p></div><button class="sh-x" id="ssClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="bsheet" style="display:flex;flex-direction:column;gap:16px">
+      <div class="bs-row"><label for="bsQ">${ql}<input id="bsQ" type="number" inputmode="decimal" min="0" step="${it.u==="lb"?0.25:1}" value="${q}"></label><div class="bs-step"><button type="button" id="bsM" aria-label="Less">−</button><button type="button" id="bsP" aria-label="More">+</button></div></div>
+      <label for="bsD">Date<input id="bsD" type="date" value="${day}" max="${todayStr()}"></label>
+      ${PEOPLE.length>=2?`<div><p class="hint" style="margin:0 0 8px">Who's eating it?</p><div class="bs-who" role="group" aria-label="Who's eating it"><button type="button" data-w="" aria-pressed="${!who.length}">Everyone</button>${PEOPLE.map(n=>`<button type="button" data-w="${escS(n)}" aria-pressed="${who.includes(n)}">${escS(n)}</button>`).join("")}</div></div>`:""}
+      <p class="bs-total" id="bsT">${isFinite(tot)&&q>0?`About $${tot.toFixed(2)} total`:""}</p>
+      <div class="actions"><button class="btn" id="bsSave">Add to Bought</button><button class="btn ghost" id="bsCancel">Cancel</button></div></div>`;
+    $("ssClose").onclick=$("bsCancel").onclick=()=>d.close();
+    const st=it.u==="lb"?0.25:1,setQ=v=>{q=Math.max(0,Math.round(v/st)*st);$("bsQ").value=q;$("bsT").textContent=q>0?`About $${(q*it.p).toFixed(2)} total`:""};
+    $("bsM").onclick=()=>setQ(q-st);$("bsP").onclick=()=>setQ(q+st);$("bsQ").oninput=()=>{q=+$("bsQ").value||0;$("bsT").textContent=q>0?`About $${(q*it.p).toFixed(2)} total`:""};
+    $("bsD").onchange=()=>{day=$("bsD").value||todayStr()};
+    $("ssBody").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const v=b.dataset.w;if(!v)who=[];else who=who.includes(v)?who.filter(x=>x!==v):[...who,v];
+      $("ssBody").querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w?String(who.includes(x.dataset.w)):String(!who.length)))});
+    $("bsSave").onclick=()=>{if(!(q>0)){$("bsQ").focus();return}
+      BOUGHT.push({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:it.n,t:it.t,u:it.u,p:it.p,oz:it.oz,q,who,d:day,ts:Date.now()});saveBought();
+      BWHO=who;try{localStorage.setItem("fg-bwho",JSON.stringify(who))}catch(e){}
+      if(src)try{takeFrom(src,it);save();saveStores()}catch(e){}
+      d.close();renderBought();renderSaved();renderPrice();
+      const bb=$("boughtbox");bb.classList.add("over");setTimeout(()=>bb.classList.remove("over"),700)};
+    setTimeout(()=>{$("bsQ").focus();$("bsQ").select()},50)};
+  draw();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
+renderBought();
+$("budget").addEventListener("input",()=>{try{localStorage.setItem("fg-w",posToW(+$("budget").value))}catch(e){}renderPrice();preview()});
+try{const sw=localStorage.getItem("fg-w");if(sw&&!isNaN(+sw))$("budget").value=Math.round(wToPos(+sw)/5)*5}catch(e){}
 pf.value="Strawberries";pu.value="ct";syncUnit();renderPrice();
 function buildWeights(){const g=$("wgrid"),S=W.reduce((a,b)=>a+b,0);
   g.innerHTML=NM.map((m,i)=>`${i===0?'<div class="wgroup">Main weights</div>':i===10?'<div class="wgroup">More nutrients (off by default)</div>':""}<div class="wrow${W[i]>0?" on":""}"><label for="w${i}">${m[0]}</label><span class="ws" id="ws${i}">${S?Math.round(W[i]/S*100):0}%</span><input type="range" id="w${i}" min="0" max="25" step="0.5" value="${W[i]}" data-i="${i}"></div>`).join("");
@@ -873,7 +1043,7 @@ if(!QPROFS.length){try{const w=JSON.parse(localStorage.getItem("fg-quizw")||"nul
 function saveQProfs(){try{localStorage.setItem("fg-qprofiles",JSON.stringify(QPROFS))}catch(e){}}
 let QWP=QPROFS.length?QPROFS[0].w:null;
 function PLIST(){return QPROFS.map(q=>[q.name,q.w,`Personalized from ${q.name}'s quiz answers.`,q.gi,q.sat]).concat(PRESETS)}
-function rebuildPresets(){const box=$("presets");box.textContent="";PLIST().forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.textContent=p[0];if(i<QPROFS.length)b.classList.add("mine");b.onclick=()=>{const L=PLIST()[i];W=L[1].slice();if(typeof L[3]==="number"&&typeof setGT==="function")setGT(L[3]);if(typeof L[4]==="number"&&typeof setST==="function")setST(L[4]);buildWeights();onWeights()};box.appendChild(b)});}
+function rebuildPresets(){const box=$("presets");box.textContent="";PLIST().forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.textContent=p[0];if(i<QPROFS.length)b.classList.add("mine");b.onclick=()=>{if(i<QPROFS.length&&typeof selectPerson==="function"){try{selectPerson(QPROFS[i].name);return}catch(e){}}const L=PLIST()[i];W=L[1].slice();if(typeof L[3]==="number"&&typeof setGT==="function")setGT(L[3]);if(typeof L[4]==="number"&&typeof setST==="function")setST(L[4]);buildWeights();onWeights()};box.appendChild(b)});}
 rebuildPresets();
 function fibLabel(){const v=Object.keys(FIB).map(fibBonus),lo=Math.round(Math.min(...v)),hi=Math.round(Math.max(...v));
   const a=Math.abs(FT),k=a<=.35?"Slightly ":a<=.7?"":"Strongly ",t=FT===0?"Fiber is neutral":`${k}${FT>0?"penalizing":"favoring"} fiber`;
@@ -899,11 +1069,12 @@ let DBP=[],LOCP=[],DBX=null,MYID=null,OWNER=false;
 try{const x=JSON.parse(localStorage.getItem("fg-locflav")||"[]");if(Array.isArray(x))LOCP=x.map(p=>({name:String(p.name||"Someone").slice(0,30),r:cleanR(p.r)}))}catch(e){}
 let ACTIVE="";try{ACTIVE=localStorage.getItem("fg-flavp")||""}catch(e){}
 function allProfs(){return [...DBP.map(p=>({id:"db:"+p.doc,name:p.name,r:p.r,doc:p.doc})),...LOCP.map((p,i)=>({id:"loc:"+i,name:p.name,r:p.r,local:true}))]}
-function applyProfile(){const ps=allProfs(),p=ps.find(x=>x.id===ACTIVE)||ps.find(x=>x.local||x.doc===MYID)||ps[0];if(p){FLAV=p.r;ACTNAME=p.name}else{FLAV=MEFLAV;ACTNAME=""}computeScores()}
-function refreshAll(){applyProfile();renderProfiles();render(CURV);renderPrice()}
+function applyProfile(){const ps=allProfs();if(ACTIVE==="fam"){let ok=false;try{ok=famActive()}catch(e){}if(ok){FLAV=famFlav();ACTNAME="the family";computeScores();return}ACTIVE=""}if(String(ACTIVE).startsWith("none:")){FLAV={};ACTNAME=ACTIVE.slice(5);computeScores();return}const p=ps.find(x=>x.id===ACTIVE)||ps.find(x=>x.local||x.doc===MYID)||ps[0];if(p){FLAV=p.r;ACTNAME=p.name}else{FLAV=MEFLAV;ACTNAME=""}computeScores()}
+function refreshAll(){applyProfile();renderProfiles();render(CURV);renderPrice();try{renderWho()}catch(e){}}
 function renderProfiles(){const ps=allProfs();
   $("fprof").innerHTML=ps.length?"":`<span class="hint">No ratings yet. Tap Rate fruits to add yours.</span>`;if(ps.length)$("fprof").innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===ACTIVE}">${esc(p.name)}${p.local?" (this device)":""}</button>`).join("");
-  $("fprof").querySelectorAll("button").forEach(b=>b.onclick=()=>{ACTIVE=b.dataset.id;markFlavSet();try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}refreshAll()});
+  $("fprof").querySelectorAll("button").forEach(b=>b.onclick=()=>{ACTIVE=b.dataset.id;markFlavSet();try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}const p=allProfs().find(x=>x.id===ACTIVE);try{if(p)selectPerson(p.name);else refreshAll()}catch(e){refreshAll()}});
+  try{editBtnSync()}catch(e){}
   const a=ps.find(p=>p.id===ACTIVE);$("fremove").hidden=!a||(a.doc&&!OWNER&&a.doc!==MYID);}
 $("fremove").onclick=async()=>{const a=allProfs().find(p=>p.id===ACTIVE);if(!a)return;
   if(a.local){LOCP.splice(+a.id.slice(4),1);try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}}
@@ -916,20 +1087,23 @@ function parseCode(t){const m=t.match(/^\s*([^:\n]{1,30}):([\s\S]*)$/);if(!m)ret
   return n>=10?{name:m[1].trim(),r:cleanR(r)}:null}
 function buildRater(){$("rgrid").innerHTML=FRUITS.map((f,i)=>`<div class="rrow"><label for="rt${i}">${f}</label><b id="rv${i}">5</b><input type="range" id="rt${i}" min="1" max="10" step="1" value="5" data-i="${i}"></div>`).join("");
   $("rgrid").querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{$("rv"+el.dataset.i).textContent=el.value}))}
-$("rateBtn").onclick=()=>{$("rater").hidden=false;$("rshare").hidden=true;$("rmsg").textContent="";$("rname").focus()};
-$("rcancel").onclick=()=>{$("rater").hidden=true};
+$("rateBtn").onclick=()=>{EDIT=null;$("rsave").textContent="Save my ratings";$("rname").value="";FRUITS.forEach((f,i)=>{$("rt"+i).value=5;$("rv"+i).textContent=5});$("rater").classList.remove("done");$("rater").hidden=false;try{const ns=namesWithout("taste");$("rnames").innerHTML=nameChips(ns);wireNameChips($("rnames"),$("rname"))}catch(e){}$("rshare").hidden=true;$("rmsg").textContent="";$("rname").focus()};
+$("rcancel").onclick=()=>{$("rater").hidden=true;EDIT=null;$("rsave").textContent="Save my ratings"};
 $("rsave").onclick=async()=>{const name=$("rname").value.trim().slice(0,30);
   if(!name){$("rmsg").textContent="Add your name first.";$("rname").focus();return}
   const r={};FRUITS.forEach((f,i)=>r[f]=+$("rt"+i).value);
+  if(EDIT){const p=EDIT;EDIT=null;p.r=cleanR(r);p.name=name;if(p.local){const j=+p.id.slice(4);if(LOCP[j])LOCP[j]={name,r:p.r}}else{const d=DBP.find(x=>x.doc===p.doc);if(d){d.r=p.r;d.name=name}}
+    await persistProf(p);ACTIVE=p.id;try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}$("rsave").textContent="Save my ratings";$("rmsg").textContent="Changes saved.";refreshAll();return}
   let saved=false;
   if(DBX&&MYID){try{await DBX.doc("flavors/"+MYID).set({name,ratings:r,updated:Date.now()});saved=true;ACTIVE="db:"+MYID}catch(e){}}
-  if(!saved){const j=LOCP.findIndex(p=>p.name===name);const p={name,r:cleanR(r)};if(j>=0)LOCP[j]=p;else LOCP.push(p);
+  if(!saved){const j=LOCP.findIndex(p=>p.name.trim().toLowerCase()===name.toLowerCase());const p={name,r:cleanR(r)};if(j>=0)LOCP[j]=p;else LOCP.push(p);
     try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}ACTIVE="loc:"+(j>=0?j:LOCP.length-1);
-    $("rcode").value=codeFor(name,cleanR(r));$("rshare").hidden=false;}
+    if(window.claude){$("rcode").value=codeFor(name,cleanR(r));$("rshare").hidden=false}}
   try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}
   markFlavSet();try{localStorage.setItem("fg-rated","1")}catch(e){}
   $("rmsg").textContent=saved?`Saved. ${name} is now a choice for everyone who opens this page.`:`Saved on this device. Send the text below so it can be added for everyone.`;
-  refreshAll()};
+  if(saved||!window.claude){$("rater").hidden=true;$("rmsg").textContent=""}else{$("rater").classList.add("done")}
+  try{setPersonOnly(name);selectPerson(name)}catch(e){refreshAll()}};
 $("rcopy").onclick=async()=>{const t=$("rcode");try{await navigator.clipboard.writeText(t.value);$("rcopy").textContent="Copied"}catch(e){t.focus();t.select();$("rcopy").textContent="Text selected, copy it"}};
 $("iadd").onclick=async()=>{const p=parseCode($("icode").value);
   if(!p){$("imsg").textContent="Couldn't read that. It should look like: Name: Apple 8, Banana 6, ...";return}
@@ -940,15 +1114,15 @@ $("iadd").onclick=async()=>{const p=parseCode($("icode").value);
   $("imsg").textContent=ok?`Added ${p.name} for everyone.`:`Added ${p.name} on this device only.`;$("icode").value="";refreshAll()};
 let SHEETN=null;
 function FLAVSETOK(){return hasRated()}
-function openSheet(n){SHEETN=n;const d=document.getElementById("sheet");document.getElementById("sheetBody").innerHTML=sheetHTML(n);document.getElementById("sheetClose").onclick=()=>d.close();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}document.getElementById("sheetBody").scrollTop=0}
+function openSheet(n){SHEETN=n;const d=document.getElementById("sheet");document.getElementById("sheetBody").innerHTML=sheetHTML(n);document.getElementById("sheetClose").onclick=()=>d.close();wireRate(n);if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}document.getElementById("sheetBody").scrollTop=0}
 document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")e.target.close()});
 document.getElementById("sheet").addEventListener("close",()=>{SHEETN=null});
 function hasRated(){try{if(localStorage.getItem("fg-rated")==="1")return true}catch(e){}return LOCP.length>0||(!!MYID&&DBP.some(p=>p.doc===MYID))}
-function openRater(){render("flavor");$("rater").hidden=false;$("rshare").hidden=true;$("rmsg").textContent="";setTimeout(()=>{$("rater").scrollIntoView({behavior:"smooth",block:"start"});$("rname").focus({preventScroll:true})},50)}
+function openRater(){render("flavor");$("rater").classList.remove("done");$("rater").hidden=false;try{const ns=namesWithout("taste");$("rnames").innerHTML=nameChips(ns);wireNameChips($("rnames"),$("rname"))}catch(e){}$("rshare").hidden=true;$("rmsg").textContent="";setTimeout(()=>{$("rater").scrollIntoView({behavior:"smooth",block:"start"});$("rname").focus({preventScroll:true})},50)}
 $("ctaRate").onclick=openRater;$("lockRate").onclick=openRater;
-function fwLabels(){["","2"].forEach(x=>{$("fw"+x).value=Math.round(FWT*100);$("fwlabel"+x).textContent=Math.round(FWT*100)+"%";$("hwlabel"+x).textContent=Math.round((1-FWT)*100)+"%"})}
+function fwLabels(){const v=Math.round(FWT*100),t=v<=20?"Mostly health":v<=40?"Leaning health":v<60?"Balanced":v<80?"Leaning flavor":"Mostly flavor";$("fw").value=v;$("fwlabel").textContent=t;$("fw").setAttribute("aria-valuetext",t)}
 fwLabels();
-["fw","fw2"].forEach(id=>$(id).addEventListener("input",()=>{FWT=+$(id).value/100;try{localStorage.setItem("fg-fw",FWT)}catch(e){}fwLabels();computeScores();render(CURV);renderPrice()}));
+["fw"].forEach(id=>$(id).addEventListener("input",()=>{FWT=+$(id).value/100;try{localStorage.setItem("fg-fw",FWT)}catch(e){}fwLabels();computeScores();render(CURV);renderPrice()}));
 buildRater();applyProfile();renderProfiles();
 (async()=>{if(!window.claude||!claude.use){$("importBox").hidden=false;return}
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
@@ -1039,8 +1213,8 @@ function quizWeights(a){
   const Sw=lv("sweat");if(Sw){const r=Sw>=4?"You sweat a lot every day":"You sweat often";m([3],[1,1.15,1.3,1.5,1.7][Sw],r);m([2],[1,1.1,1.25,1.4,1.55][Sw],r);m([9,17],[1,1,1.1,1.2,1.25][Sw],r)}
   SUP.forEach(i=>{f[i]*=0.1;why[i].push([0.1,"Your supplement covers it"])});
   let w=QBASE.map((b,i)=>b*f[i]);const mx=Math.max(...w);
-  w=w.map(x=>{const v=Math.round(x/mx*25*2)/2;return v<1?0:v});
-  for(let k=0;k<2;k++){const S=w.reduce((a,b)=>a+b,0);w=w.map(v=>S&&v/S<0.03?0:v)}
+  w=w.map((x,i)=>{const v=Math.round(x/mx*25*2)/2;return SUP.has(i)?Math.max(0.5,v):v<1?0:v});
+  for(let k=0;k<2;k++){const S=w.reduce((a,b)=>a+b,0);w=w.map((v,i)=>S&&v/S<0.03&&!SUP.has(i)?0:v)}
   return {w,f,why};
 }
 let QANS={};try{const x=JSON.parse(localStorage.getItem("fg-quiz2")||"null");if(x&&typeof x==="object")QANS=x}catch(e){}
@@ -1074,9 +1248,11 @@ function obWho(){obShow();OB().innerHTML=`
   <div class="ob-top"><span class="ob-step">Quiz</span><span style="flex:1"></span><button class="ob-link" id="obExit">Close</button></div>
   <div><h2 id="obTitle">Who's taking the quiz?</h2><p style="margin-top:6px">Update an existing profile's answers, or make a new profile for someone else.</p></div>
   <div class="ob-choice">${QPROFS.map((q,i)=>`<div class="ob-prof"><button class="ob-card" data-e="${i}"><span class="tagline">Saved profile</span><b></b><span>Edit these answers and update this profile.</span></button><button class="ob-link" data-d="${i}">Remove</button></div>`).join("")}
+    ${(()=>{try{return namesWithout("quiz").map(n=>`<button class="ob-card" data-qf="${esc(n)}"><span class="tagline">Has flavor ratings</span><b>${esc(n)}</b><span>Take the quiz for ${esc(n)}, so their health grades match them too.</span></button>`).join("")}catch(e){return ""}})()}
     <button class="ob-card main" id="obNew"><b>Add a new profile</b><span>Start a fresh quiz for yourself or someone else. Existing profiles stay as they are.</span></button></div>`;
   OB().querySelectorAll("[data-e]").forEach(b=>{b.querySelector("b").textContent=QPROFS[+b.dataset.e].name;b.onclick=()=>startQuiz(+b.dataset.e)});
   OB().querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to remove ${QPROFS[i].name}`;return}QPROFS.splice(i,1);saveQProfs();QWP=QPROFS.length?QPROFS[0].w:null;rebuildPresets();markPreset();QPROFS.length?obWho():obClose()});
+  OB().querySelectorAll("[data-qf]").forEach(b=>b.onclick=()=>quizFor(b.dataset.qf));
   $("obNew").onclick=()=>startQuiz(-1);$("obExit").onclick=()=>obClose();}
 function obQ(i){obShow();const q=QUIZ[i],cur=QANS[q.id],last=i===QUIZ.length-1;
   let body="";
@@ -1098,7 +1274,7 @@ function obQ(i){obShow();const q=QUIZ[i],cur=QANS[q.id],last=i===QUIZ.length-1;
     let c=Array.isArray(QANS[q.id])?QANS[q.id]:[];c=v==="__none"?[]:c.includes(v)?c.filter(x=>x!==v):[...c,v];QANS[q.id]=c;saveQ();obQ(i)});
   $("obExit").onclick=()=>obClose("health");
   if($("obBack"))$("obBack").onclick=()=>obQ(i-1);
-  const nm=$("obName");if(nm){nm.focus();nm.addEventListener("keydown",e=>{if(e.key==="Enter")$("obNext").click()})}
+  const nm=$("obName");if(nm){try{const others=namesWithout("quiz").filter(n=>nk(n)!==nk(nm.value));if(others.length){nm.insertAdjacentHTML("afterend",nameChips(others));wireNameChips(nm.parentNode.parentNode,nm)}}catch(e){}nm.focus();nm.addEventListener("keydown",e=>{if(e.key==="Enter")$("obNext").click()})}
   $("obNext").onclick=()=>{if(q.type==="many"&&!Array.isArray(QANS[q.id]))QANS[q.id]=[];if(nm)QANS.name=nm.value.trim().slice(0,30);saveQ();last?obResult():obQ(i+1)};}
 function saveQ(){try{localStorage.setItem("fg-quiz2",JSON.stringify(QANS))}catch(e){}}
 function quizGI(a){if(a.sugar==="diabetes")return [1,"you're managing blood sugar"];if(a.sugar==="ir")return [.8,"you're managing insulin resistance or PCOS"];
@@ -1116,15 +1292,16 @@ function obResult(){obShow();const r=quizWeights(QANS),S=r.w.reduce((a,b)=>a+b,0
   ${cov.length?`<p class="ob-cov"><b>Already covered by your diet:</b> ${cov.join(", ")}. These count for less.</p>`:""}
   <p class="ob-cov"><b>Blood sugar:</b> ${qg>0?`favoring lower-GI fruit${qg>=.8?" strongly":""}, since ${qgw}.`:qg<0?`slightly favoring quick-energy fruit, since ${qgw}.`:"neutral. Glycemic index doesn't change your grades."}</p>
   <p class="ob-cov"><b>Fullness:</b> ${qs>0?`favoring filling fruit, since ${qsw}.`:qs<0?`favoring calorie-dense fruit${qs>-.5?" slightly":""}, since ${qsw}.`:"neutral."}</p>
-  <p class="ob-cov">Price weight set to ${pw}%, since ${pw>=35?"you'll buy a lot of fruit, so cost adds up":pw<=25?"you'll buy only a little fruit":"you'll eat fruit daily"}. You can change any of this later.</p>
+  <p class="ob-cov">Price check set to ${pw>=45?"lean toward price":pw<=20?"mostly grade":"weigh grade and price"}, since ${pw>=35?"you'll buy a lot of fruit, so cost adds up":pw<=25?"you'll buy only a little fruit":"you'll eat fruit daily"}. You can change any of this later.</p>
   <p class="ob-note">A general guide, not medical advice.</p>
   <div class="ob-nav"><button class="btn ghost" id="obRedo">Retake</button><button class="btn" id="obDone">See my grades</button></div>`;
   $("obRedo").onclick=()=>obQ(0);
   $("obDone").onclick=()=>{QW=r.w.slice();try{localStorage.setItem("fg-quizw",JSON.stringify(QW))}catch(e){}
     const prof={id:CURQ>=0?QPROFS[CURQ].id:"q"+Date.now().toString(36),name:(QANS.name||"").trim()||"My quiz",ans:JSON.parse(JSON.stringify(QANS)),w:r.w.slice(),gi:qg,sat:qs};
-    if(CURQ>=0)QPROFS[CURQ]=prof;else QPROFS.push(prof);saveQProfs();CURQ=QPROFS.indexOf(prof);
-    W=r.w.slice();setGT(qg);setST(qs);rebuildPresets();buildWeights();onWeights();$("budget").value=pw;$("budget").dispatchEvent(new Event("input"));obClose("health")};}
-$("wquiz").onclick=()=>QPROFS.length?obWho():startQuiz(-1);
+    if(CURQ<0){const j=QPROFS.findIndex(q=>q.name.trim().toLowerCase()===prof.name.toLowerCase());if(j>=0){prof.id=QPROFS[j].id;CURQ=j}}
+    if(CURQ>=0)QPROFS[CURQ]=prof;else QPROFS.push(prof);saveQProfs();CURQ=QPROFS.indexOf(prof);try{setPersonOnly(prof.name)}catch(e){}
+    W=r.w.slice();setGT(qg);setST(qs);rebuildPresets();buildWeights();onWeights();$("budget").value=Math.round(wToPos(pw)/5)*5;$("budget").dispatchEvent(new Event("input"));try{selectPerson(prof.name,false)}catch(e){}obClose("health")};}
+$("wquiz").onclick=()=>{let any=QPROFS.length;try{any=people().length}catch(e){}any?obWho():startQuiz(-1)};
 
 buildWeights();markPreset();
 render(start);
@@ -1136,18 +1313,23 @@ let THEME="system";try{THEME=localStorage.getItem("fg-theme")||"system"}catch(e)
 function fgKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith("fg-"))k.push(x)}}catch(e){}return k}
 function stCounts(){const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
   const sv=J("fg-saved","{}");let np=0;Object.values(sv||{}).forEach(a=>{if(Array.isArray(a))np+=a.length});
-  return [["Quiz profiles",(J("fg-qprofiles","[]")||[]).length],["Flavor ratings on this device",(J("fg-locflav","[]")||[]).length+(MYID&&DBP.some(p=>p.doc===MYID)?1:0)],["Lists",(J("fg-lists","[]")||[]).length],["Saved prices",np],["Price check list",(J("fg-items2","[]")||[]).length]]}
+  return [["Quiz profiles",(J("fg-qprofiles","[]")||[]).length],["Flavor ratings on this device",(J("fg-locflav","[]")||[]).length+(MYID&&DBP.some(p=>p.doc===MYID)?1:0)],["Purchases logged",(J("fg-bought","[]")||[]).length],["Lists",(J("fg-lists","[]")||[]).length],["Saved prices",np],["Price check list",(J("fg-items2","[]")||[]).length]]}
 let RESETARM=false;
 function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Settings</h2><p class="hint">Everything here is saved on this device only.</p></div><button class="sh-x" id="stClose" aria-label="Close settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <section class="st-sec"><h3>Appearance</h3><div class="st-seg" role="group" aria-label="Theme">${[["system","System"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<button data-t="${v}" aria-pressed="${THEME===v}">${l}</button>`).join("")}</div></section>
   <section class="st-sec"><h3>Your profile</h3><div class="st-row"><button class="btn ghost" id="stQuiz">Take the quiz</button><button class="btn ghost" id="stWelcome">Show welcome screen</button></div></section>
+  <section class="st-sec"><h3>Fruit Grades <span class="plusb">Plus</span></h3><p class="hint" style="margin:0">Family blend, fresh tracker, nutrient check, shelf tag scan, sync and full history.</p>
+    <div class="st-row"><button class="btn ghost" id="stPlus">See what's in Plus</button></div>
+    <label class="sw"><div><b>Plus preview</b><span>For testing: turns on Plus features on this device.</span></div><input type="checkbox" id="stPrev" ${isPlus()?"checked":""}></label></section>
+  ${peopleSec()}
   <section class="st-sec"><h3>Your data</h3><ul class="st-list">${stCounts().map(([a,b])=>`<li>${a}</li><b>${b}</b>`).join("")}</ul>
     ${window.claude?"":`<p class="hint" style="margin:0">Moving to a new phone or browser? Save a backup here and load it there.</p>
     <div class="st-row"><button class="btn ghost" id="stExport">Save backup</button><button class="btn ghost" id="stImport">Load backup</button><input type="file" id="stFile" accept=".json,application/json" hidden></div>`}<p class="st-msg" id="stMsg" role="status"></p></section>
   <section class="st-sec st-danger"><h3 style="color:var(--gF)">Reset</h3><p class="hint" style="margin:0">Erases your quiz profiles, flavor ratings, stores, saved prices, sliders and settings on this device${MYID&&DBP.some(p=>p.doc===MYID)?", and removes your shared flavor ratings":""}. The site starts over like your first visit. This can't be undone.</p>
     <button class="btn danger" id="stReset">${RESETARM?"Tap again to erase everything":"Reset all data"}</button>${RESETARM?`<button class="btn ghost" id="stCancel">Cancel</button>`:""}</section>
   <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient data from USDA, pesticide data from EWG 2026</p>`}
-function renderSettings(){const b=$("stBody");b.innerHTML=settingsHTML();const d=$("settings");
+function renderSettings(){const b=$("stBody"),st=b.scrollTop;b.innerHTML=settingsHTML();b.scrollTop=st;const d=$("settings");try{wirePeople()}catch(e){}
+  $("stPlus").onclick=()=>{d.close();openPlus()};$("stPrev").onchange=()=>{try{localStorage.setItem("fg-pluspreview",$("stPrev").checked?"1":"0")}catch(e){}if(!$("stPrev").checked&&ACTIVE==="fam"){ACTIVE="";}refreshAll();renderBought()};
   $("stClose").onclick=()=>d.close();
   b.querySelectorAll(".st-seg button").forEach(x=>x.onclick=()=>{THEME=x.dataset.t;try{localStorage.setItem("fg-theme",THEME)}catch(e){}applyTheme(THEME);renderSettings()});
   $("stQuiz").onclick=()=>{d.close();QPROFS.length?obWho():startQuiz(-1)};
@@ -1179,7 +1361,7 @@ function startDrag(e,row){const s=srcItem(row);if(!s)return;
   moveDrag(e);requestAnimationFrame(autoScroll)}
 function autoScroll(){if(!DRAG)return;const y=DRAG.py,h=innerHeight,E=110;let v=0;if(y>h-E)v=Math.min(1,(y-(h-E))/E);else if(y<E)v=-Math.min(1,(E-y)/E);
   if(v){scrollBy(0,v*18);hitTest()}requestAnimationFrame(autoScroll)}
-function hitTest(){const el=document.elementFromPoint(DRAG.px,DRAG.py);let t=el&&el.closest("#lrows .lrow, #lrows .ladd, #plist");
+function hitTest(){const el=document.elementFromPoint(DRAG.px,DRAG.py);let t=el&&el.closest("#lrows .lrow, #lrows .ladd, #plist, #boughtbox");
   if(t&&t.classList.contains("lrow")&&DRAG.src.k==="list"&&t.dataset.l===DRAG.src.l)t=null;
   if(t&&t.id==="plist"&&DRAG.src.k==="today")t=null;
   const hl=t?(t.classList.contains("lrow")?t.querySelector(".lhead"):t):null;
@@ -1187,6 +1369,7 @@ function hitTest(){const el=document.elementFromPoint(DRAG.px,DRAG.py);let t=el&
 function moveDrag(e){if(!DRAG)return;DRAG.px=e.clientX;DRAG.py=e.clientY;DRAG.g.style.transform=`translate(${e.clientX-DRAG.dx-DRAG.x0}px,${e.clientY-DRAG.dy-DRAG.y0}px) rotate(-1.5deg)`;hitTest()}
 function endDrag(drop){if(!DRAG)return;const {it,src,row,g,over,hl}=DRAG;DRAG=null;g.remove();row.classList.remove("dragging");document.body.classList.remove("isdrag");if(hl)hl.classList.remove("over");
   if(!drop||!over)return;
+  if(over.id==="boughtbox"){openBought(it,src);return}
   if(over.classList.contains("ladd")){DROPIT={it,src};openListInput("drop");$("storenew").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(over.id==="plist"){takeFrom(src,it);addCompare(it,src.l);saveStores();renderSaved();renderPrice();return}
   const l=over.dataset.l;takeFrom(src,it);putInList(l,it);save();LOPEN.add(l);saveOpen();saveStores();renderSaved();renderPrice();
@@ -1202,6 +1385,165 @@ window.addEventListener("pointermove",e=>{if(PEND&&!DRAG&&Math.hypot(e.clientX-P
 window.addEventListener("pointerup",()=>{PEND=null;endDrag(true)});
 window.addEventListener("pointercancel",()=>{PEND=null;endDrag(false)});
 window.addEventListener("keydown",e=>{if(e.key==="Escape")endDrag(false)});
+
+// ---- edit flavor ratings ----
+let EDIT=null;
+function myProf(){const ps=allProfs(),p=ps.find(x=>x.id===ACTIVE)||ps.find(x=>x.local||x.doc===MYID);if(!p)return null;return (p.local||(p.doc&&(p.doc===MYID||OWNER)))?p:null}
+async function persistProf(p){if(p.local){const j=+p.id.slice(4);if(LOCP[j]){LOCP[j].r=p.r;try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}}}
+  else if(p.doc&&DBX){const d=DBP.find(x=>x.doc===p.doc);if(d)d.r=p.r;try{await DBX.doc("flavors/"+p.doc).set({name:p.name,ratings:p.r,updated:Date.now()})}catch(e){}}}
+function setRating(n,v){const p=myProf();if(!p)return;p.r={...p.r,[n]:v};if(p.local){const j=+p.id.slice(4);if(LOCP[j])LOCP[j].r=p.r}else{const d=DBP.find(x=>x.doc===p.doc);if(d)d.r=p.r}
+  persistProf(p);ACTIVE=p.id;try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}refreshAll();
+  if(SHEETN===n){const b=$("sheetBody"),t=b.scrollTop;b.innerHTML=sheetHTML(n);$("sheetClose").onclick=()=>$("sheet").close();wireRate(n);b.scrollTop=t}}
+function rateHTML(n){const p=myProf();
+  if(!p)return `<section class="sh-sec sh-rate"><h3>Your flavor rating</h3><p class="hint">Rate the fruits once to set your taste, then change any rating here.</p><div class="actions"><button class="btn ghost" id="shRateAll">Rate fruits</button></div></section>`;
+  const cur=p.r[n];return `<section class="sh-sec sh-rate"><h3>${esc(p.name)}\u2019s flavor rating</h3><div class="rt" role="group" aria-label="Rate ${n} from 1 to 10">${Array.from({length:10},(_,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${cur===i+1}">${i+1}</button>`).join("")}</div><div class="ends"><span>Dislike</span><span>Love</span></div></section>`}
+function wireRate(n){const b=$("sheetBody");b.querySelectorAll(".sh-rate [data-v]").forEach(x=>x.onclick=()=>setRating(n,+x.dataset.v));const a=$("shRateAll");if(a)a.onclick=()=>{$("sheet").close();openRater()}}
+function openEdit(){const p=myProf();if(!p){openRater();return}EDIT=p;render("flavor");$("rater").classList.remove("done");$("rater").hidden=false;try{const ns=namesWithout("taste");$("rnames").innerHTML=nameChips(ns);wireNameChips($("rnames"),$("rname"))}catch(e){}$("rshare").hidden=true;$("rmsg").textContent="";$("rname").value=p.name;
+  FRUITS.forEach((f,i)=>{const v=p.r[f]||5;$("rt"+i).value=v;$("rv"+i).textContent=v});$("rsave").textContent="Save changes";
+  setTimeout(()=>{$("rater").scrollIntoView({behavior:"smooth",block:"start"})},50)}
+function editBtnSync(){$("rateBtn").textContent=allProfs().length?"Add a person":"Rate fruits";const p=myProf(),b=$("editBtn");if(!b)return;b.hidden=!p;if(p)b.textContent=`Edit ${p.name}\u2019s ratings`}
+editBtnSync();
+try{renderBought()}catch(e){}
+
+let TOASTT=null;function toast(msg,undo){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.innerHTML=`<span>${msg}</span>${undo?`<button type="button" id="toastUndo">Undo</button>`:""}`;t.hidden=false;clearTimeout(TOASTT);
+  if(undo)$("toastUndo").onclick=()=>{undo();t.hidden=true};TOASTT=setTimeout(()=>{t.hidden=true},6000)}
+
+// ---- Fresh tracker (Plus) ----
+// days a fresh, whole fruit usually lasts after purchase, stored the best way, plus a storage tip
+const SHELF={Apple:[28,"Keep apples in the fridge crisper. They give off ethylene, so keep them away from other produce."],Banana:[5,"Keep on the counter, away from other fruit. Once ripe, the fridge buys a few more days. The peel darkens but the fruit is fine."],Blackberries:[3,"Fridge, unwashed, in a single layer. Rinse right before eating."],Blueberries:[8,"Fridge, unwashed. Toss any soft ones so they don't spread mold."],Cantaloupe:[7,"Ripen on the counter, then fridge. Once cut, wrap it and eat within 3 to 4 days."],Cherries:[6,"Fridge, unwashed, stems on."],Dates:[60,"Airtight container in the fridge. They keep for months."],Figs:[3,"Fridge in a single layer. They bruise easily, so eat soon."],"Golden kiwi":[14,"Ripen on the counter until slightly soft, then fridge."],Grapefruit:[21,"Fridge for the longest life. Counter is fine for about a week."],Grapes:[10,"Fridge, unwashed, in the bag they came in."],Honeydew:[7,"Ripen on the counter, then fridge. Once cut, eat within 3 to 4 days."],Kiwi:[14,"Ripen on the counter until slightly soft, then fridge."],Mango:[6,"Ripen on the counter until it gives a little, then fridge."],Orange:[21,"Fridge for the longest life. Counter is fine for about a week."],Papaya:[5,"Ripen on the counter until mostly yellow, then fridge."],Peach:[5,"Ripen on the counter, stem side down, then fridge."],Pear:[6,"Ripen on the counter. Check the neck: if it gives, it's ready. Then fridge."],Pineapple:[4,"Counter for a day or two, or fridge. Once cut, eat within 3 days."],Pomegranate:[30,"Fridge, whole. Seeds keep about 5 days once out."],Raspberries:[3,"Fridge, unwashed, in a single layer. The most fragile berry, so eat first."],Strawberries:[4,"Fridge, unwashed, caps on. Rinse right before eating."],Watermelon:[10,"Whole on the counter. Once cut, wrap and fridge for 3 to 4 days."]};
+function eatLeft(b){const L=(SHELF[b.n]||[5])[0];return L-dayDiff(b.d)}
+function freshPill(x){return x<0?["r","Past its best"]:x===0?["r","Best by today"]:x===1?["a","Best by tomorrow"]:x<=3?["a",`Good for ${x} more days`]:["g",`Good for ${x} days`]}
+function freshItems(){return BOUGHT.filter(b=>!b.done&&eatLeft(b)>=-3).sort((a,b)=>eatLeft(a)-eatLeft(b))}
+let FRTIP=null,FROPEN=false;try{FROPEN=localStorage.getItem("fg-fropen")==="1"}catch(e){}
+function renderFresh(){const box=$("freshbox");if(!box)return;
+  if(!isPlus()){const n=BOUGHT.filter(b=>!b.done&&eatLeft(b)>=0&&eatLeft(b)<=2).length;
+    box.innerHTML=BOUGHT.length?`<div class="fr-tease"><span>${n?`<b>${n} fruit${n===1?"":"s"}</b> may go bad soon.`:"See how long each fruit stays fresh, with storage tips."}</span><button type="button" id="frPlus">Fresh tracker ✦ Plus</button></div>`:"";
+    const b=$("frPlus");if(b)b.onclick=()=>openPlus("Fresh tracker");renderEatSoon();return}
+  const L=freshItems();
+  const urg=L.filter(b=>eatLeft(b)<=1).length;
+  box.innerHTML=`<details class="frdet" id="frdet"${FROPEN?" open":""}><summary><span class="rs-t"><b>Freshness <span class="plusb">Plus</span></b><span class="hint">${L.length?`${L.length} on hand${urg?` · <span class="fr-urg">${urg} going bad soon</span>`:""}`:"Nothing on hand"}</span></span><span class="rs-c" aria-hidden="true"></span></summary><div class="frin">`+(L.length?L.map(b=>{const x=eatLeft(b),[c,t]=freshPill(x);const tip=FRTIP===b.id?`<p class="fr-tip">${(SHELF[b.n]||[0,"Store in the fridge and eat within a few days."])[1]}</p>`:"";
+    return `<div class="fr-row"><div class="nm"><b>${b.n}</b><small>${b.q!=null?b.q+(b.u==="lb"?" lb":b.u==="ct"?" × "+fmtSize(b.oz):"")+" · ":""}bought ${fmtDay(b.d)}</small></div><span class="fr-pill ${c}">${t}</span>${tip}<div class="fr-act"><button type="button" data-fa="${b.id}">✓ Ate it</button><button type="button" data-ft="${b.id}">Tossed</button><button type="button" data-fi="${b.id}">${FRTIP===b.id?"Hide tip":"Storage tip"}</button></div></div>`}).join(""):`<p class="hint" style="margin:0">Nothing on hand. Fruit you log as bought shows up here with how long it should last.</p>`)
+    +`<p class="hint" style="margin:0;font-size:12.5px">Estimates for fresh, whole fruit stored the best way. Trust your eyes and nose.</p></div></details>`;
+  $("frdet").addEventListener("toggle",()=>{FROPEN=$("frdet").open;try{localStorage.setItem("fg-fropen",FROPEN?"1":"0")}catch(e){}});
+  const mark=(id,how)=>{const b=BOUGHT.find(x=>x.id===id);if(b){b.done={how,d:todayStr()};saveBought();renderBought();toast(`${b.n} marked ${how==="toss"?"tossed":"eaten"}.`,()=>{delete b.done;saveBought();renderBought()})}};
+  box.querySelectorAll("[data-fa]").forEach(x=>x.onclick=()=>mark(x.dataset.fa,"ate"));
+  box.querySelectorAll("[data-ft]").forEach(x=>x.onclick=()=>mark(x.dataset.ft,"toss"));
+  box.querySelectorAll("[data-fi]").forEach(x=>x.onclick=()=>{FRTIP=FRTIP===x.dataset.fi?null:x.dataset.fi;renderFresh()});
+  renderEatSoon()}
+function renderEatSoon(){const e=$("eatsoon");if(!e)return;if(!isPlus()){e.hidden=true;return}
+  const L=freshItems().filter(b=>eatLeft(b)<=1&&eatLeft(b)>=0);if(!L.length){e.hidden=true;return}
+  const names=[...new Map(L.map(b=>[b.n,b])).values()].slice(0,3).map(b=>`<b>${b.n}</b> ${eatLeft(b)===0?"by today":"by tomorrow"}`);
+  e.hidden=false;e.innerHTML=`<span aria-hidden="true">🥝</span><span>Going bad soon: ${names.join(", ")}${L.length>3?" and more":""}</span>`}
+$("eatsoon").onclick=()=>{render("price");FROPEN=true;renderFresh();setTimeout(()=>{const f=$("freshbox");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},60)};
+
+// ---- Fruit Grades Plus: flag, preview, upgrade card ----
+const WAITLIST="";// set to a link or mailto: when the waitlist is ready
+function isPlus(){try{return localStorage.getItem("fg-pluspreview")==="1"}catch(e){return false}}
+const PLUSFEATS=[["👨‍👩‍👧","Family blend","One Buy Score for everyone you shop for, from all their tastes and nutrient needs."],["🥝","Fresh tracker","See how long everything you bought stays fresh, with a heads-up before it goes bad."],["🧪","Nutrient check","Spots nutrients you may be getting too little of, based on what you buy."],["📷","Shelf tag scan","Point your camera at a price tag to fill in Price check."],["☁️","Sync","Your people, lists and purchases on every device."],["🗓️","Full history","Every purchase you've logged, not just the last 30 days."]];
+function openPlus(feat){const d=$("plussheet"),f=PLUSFEATS.find(x=>x[1]===feat);
+  $("plBody").innerHTML=`<div class="sh-head"><div><h2 id="plTitle">Fruit Grades <span class="plusb">Plus</span></h2><p class="hint">Extra tools for shoppers who use Fruit Grades every week.</p></div><button class="sh-x" id="plClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pluscard" style="display:flex;flex-direction:column;gap:16px">${f?`<div class="pl-hi"><b>${f[1]}</b> is part of Plus. ${f[2]}</div>`:""}
+  <ul class="pl-list">${PLUSFEATS.map(x=>`<li><i aria-hidden="true">${x[0]}</i><div><b>${x[1]}</b><span>${x[2]}</span></div></li>`).join("")}</ul>
+  <p class="hint" style="margin:0">All grades, stat sheets, Price check and your lists stay free.</p>
+  <div class="actions">${WAITLIST?`<a class="btn" href="${WAITLIST}" target="_blank" rel="noopener">Join the waitlist</a>`:`<button class="btn" disabled>Coming soon</button>`}<button class="btn ghost" id="plNo">Not now</button></div></div>`;
+  $("plClose").onclick=$("plNo").onclick=()=>d.close();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
+// ---- Family blend (Plus) ----
+let FAM={on:false,m:[],happy:true};try{const x=JSON.parse(localStorage.getItem("fg-family")||"null");if(x&&Array.isArray(x.m))FAM={on:!!x.on,m:x.m,happy:x.happy!==false}}catch(e){}
+function saveFam(){try{localStorage.setItem("fg-family",JSON.stringify(FAM))}catch(e){}}
+function famMembers(){const ps=people();return FAM.m.map(n=>ps.find(p=>nk(p.name)===nk(n))).filter(Boolean)}
+function famActive(){return FAM.on&&isPlus()&&famMembers().length>=2}
+function famFlav(){const M=famMembers().filter(p=>p.taste);if(!M.length)return {};const o={};
+  FRUITS.forEach(f=>{const v=M.map(p=>{const r=p.taste.r[f]??5;return FAM.happy&&r<5?5-2*(5-r):r});o[f]=Math.max(1,Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10)});return o}
+function famWeights(){const Q=famMembers().filter(p=>p.qi>=0).map(p=>QPROFS[p.qi]);if(!Q.length)return null;
+  const acc=NM.map(()=>0);Q.forEach(q=>{const S=q.w.reduce((a,b)=>a+b,0)||1;q.w.forEach((x,i)=>acc[i]+=x/S)});const mx=Math.max(...acc)||1;
+  const w=acc.map(x=>{const v=Math.round(x/mx*25*2)/2;return v<1?0:v}),avg=k=>{const v=Q.map(q=>q[k]).filter(x=>typeof x==="number");return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  return {w,gi:avg("gi"),sat:avg("sat")}}
+function applyFamily(){if(!famActive())return;const cv=CURV,fw=famWeights();
+  if(fw){W=fw.w.slice();if(fw.gi!=null)setGT(fw.gi);if(fw.sat!=null)setST(fw.sat);buildWeights();onWeights()}
+  ACTIVE="fam";try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}refreshAll();if(CURV!==cv)render(cv)}
+function famLabel(){return famMembers().map(p=>p.name).join(", ")}
+function openFamily(){if(!isPlus()){openPlus("Family blend");return}const d=$("plussheet"),ps=people();let sel=new Set(FAM.m.map(nk)),happy=FAM.happy;
+  $("plBody").innerHTML=`<div class="sh-head"><div><h2 id="plTitle">Family blend <span class="plusb">Plus</span></h2><p class="hint">Pick who's eating. Buy Score blends their tastes and their quiz needs into one list.</p></div><button class="sh-x" id="plClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div style="display:flex;flex-direction:column;gap:14px">${ps.length<2?`<p class="hint">Add at least two people first, by taking the quiz or rating fruits for each person.</p>`:`<div class="fam-ppl">${ps.map(p=>`<label><input type="checkbox" value="${esc(p.name)}" ${sel.has(nk(p.name))?"checked":""}>${esc(p.name)}<small>${[p.taste?"ratings":"",p.qi>=0?"quiz":""].filter(Boolean).join(" + ")||"nothing yet"}</small></label>`).join("")}</div>
+  <label class="sw"><div><b>Keep everyone happy</b><span>Ratings under 5 count double, so a fruit someone dislikes sinks even if others love it.</span></div><input type="checkbox" id="famHappy" ${happy?"checked":""}></label>`}
+  <p class="hint" id="famMsg" style="margin:0"></p>
+  <div class="actions">${ps.length>=2?`<button class="btn" id="famGo">Use family blend</button>`:""}${FAM.on?`<button class="btn ghost" id="famOff">Turn off</button>`:""}<button class="btn ghost" id="famNo">Cancel</button></div></div>`;
+  $("plClose").onclick=$("famNo").onclick=()=>d.close();
+  if($("famOff"))$("famOff").onclick=()=>{FAM.on=false;saveFam();d.close();selectPerson(PERSON||((people()[0]||{}).name))};
+  if($("famGo"))$("famGo").onclick=()=>{const m=[...$("plBody").querySelectorAll(".fam-ppl input:checked")].map(x=>x.value);if(m.length<2){$("famMsg").textContent="Pick at least two people.";return}
+    FAM={on:true,m,happy:$("famHappy").checked};saveFam();d.close();applyFamily()};
+  if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
+
+// ---- people: one person holds a quiz and flavor ratings, linked by name ----
+const nk=n=>String(n||"").trim().toLowerCase();
+let PERSON="";try{PERSON=localStorage.getItem("fg-person")||""}catch(e){}
+function saveLOCP(){try{localStorage.setItem("fg-locflav",JSON.stringify(LOCP))}catch(e){}}
+(function dedupe(){let ch=false;const s1=new Set();for(let i=QPROFS.length-1;i>=0;i--){const k=nk(QPROFS[i].name);if(s1.has(k)){QPROFS.splice(i,1);ch=true}else s1.add(k)}if(ch){saveQProfs();rebuildPresets()}
+  const s2=new Set();let c2=false;for(let i=LOCP.length-1;i>=0;i--){const k=nk(LOCP[i].name);if(s2.has(k)){LOCP.splice(i,1);c2=true}else s2.add(k)}if(c2)saveLOCP()})();
+let BARE=[];try{const x=JSON.parse(localStorage.getItem("fg-people")||"[]");if(Array.isArray(x))BARE=x.filter(n=>typeof n==="string"&&n.trim())}catch(e){}
+function saveBare(){try{localStorage.setItem("fg-people",JSON.stringify(BARE))}catch(e){}}
+function people(){const map=new Map(),get=n=>{const k=nk(n);if(!map.has(k))map.set(k,{name:String(n).trim(),qi:-1,taste:null});return map.get(k)};BARE.forEach(n=>get(n));
+  QPROFS.forEach((q,i)=>{if(nk(q.name))get(q.name).qi=i});
+  allProfs().forEach(p=>{if(!nk(p.name))return;const o=get(p.name);if(!o.taste||p.local||p.doc===MYID)o.taste=p});
+  return [...map.values()].map(o=>({...o,canEdit:!o.taste||!!o.taste.local||o.taste.doc===MYID||OWNER}))}
+function findPerson(n){return people().find(p=>nk(p.name)===nk(n))}
+function setPersonOnly(n){PERSON=n||"";try{localStorage.setItem("fg-person",PERSON)}catch(e){}}
+function selectPerson(n,applyQuiz=true){const P=findPerson(n);if(!P)return;if(applyQuiz&&FAM.on){FAM.on=false;saveFam()}setPersonOnly(P.name);const cv=CURV;
+  if(applyQuiz&&P.qi>=0){const q=QPROFS[P.qi];W=q.w.slice();if(typeof q.gi==="number")setGT(q.gi);if(typeof q.sat==="number")setST(q.sat);buildWeights();onWeights()}
+  ACTIVE=P.taste?P.taste.id:"none:"+P.name;try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}if(P.taste&&(P.taste.local||P.taste.doc===MYID))markFlavSet();
+  refreshAll();if(CURV!==cv)render(cv)}
+function renderWho(){const bar=$("whobar");if(!bar)return;const ps=people();bar.hidden=!ps.length;if(!ps.length)return;
+  if(!findPerson(PERSON)){const a=allProfs().find(x=>x.id===ACTIVE);setPersonOnly(a?a.name:ps[0].name)}
+  const P=findPerson(PERSON);
+  $("whosel").innerHTML=ps.map(p=>`<option value="${esc(p.name)}"${nk(p.name)===nk(PERSON)&&!(()=>{try{return famActive()}catch(e){return false}})()?" selected":""}>${esc(p.name)}</option>`).join("")+(ps.length>=2?`<option value="__fam"${(()=>{try{return famActive()}catch(e){return false}})()?" selected":""}>${(()=>{try{return famActive()?"Family: "+esc(famLabel()):"Family blend ✦ Plus"}catch(e){return "Family blend ✦ Plus"}})()}</option>`:"")+`<option value="__m">Manage people…</option>`;
+  let fa=false;try{fa=famActive()}catch(e){}if(fa){$("whonote").innerHTML=`<span>Blending ${esc(famLabel())}${FAM.happy?" · keeping everyone happy":""}. <button class="linkbtn" id="famEdit">Change</button></span>`;$("famEdit").onclick=openFamily;return}
+  const notes=[];if(P&&P.qi<0)notes.push(`No quiz yet. <button class="linkbtn" id="whoQuiz">Take the quiz for ${esc(P.name)}</button>`);
+  if(P&&!P.taste)notes.push(`No flavor ratings yet. <button class="linkbtn" id="whoRate">Rate fruits</button>`);
+  $("whonote").innerHTML=notes.map(n=>`<span>${n}</span>`).join("");
+  const q=$("whoQuiz");if(q)q.onclick=()=>quizFor(P.name);const r=$("whoRate");if(r)r.onclick=()=>rateFor(P.name)}
+$("whosel").onchange=()=>{const v=$("whosel").value;if(v==="__m"){renderWho();openPeople();return}if(v==="__fam"){renderWho();openFamily();return}if(FAM.on){FAM.on=false;saveFam()}selectPerson(v)};
+function quizFor(n){startQuiz(-1);QANS.name=n;saveQ()}
+function rateFor(n){openRater();setTimeout(()=>{$("rname").value=n},60)}
+function namesWithout(kind){return people().filter(p=>kind==="quiz"?p.qi<0:!p.taste).map(p=>p.name)}
+function nameChips(names,target){return names.length?`<div class="namechips"><span class="lbl">Or pick:</span>${names.map(n=>`<button type="button" data-nm="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}
+function wireNameChips(root,input){root.querySelectorAll("[data-nm]").forEach(b=>b.onclick=()=>{input.value=b.dataset.nm;input.focus()})}
+// rename, merge, delete
+async function renamePerson(a,b){b=String(b||"").trim().slice(0,30);if(!b||nk(a)===nk(b)&&a===b)return;
+  if(nk(a)!==nk(b)&&findPerson(b)){await mergePerson(a,findPerson(b).name);return}
+  QPROFS.forEach(q=>{if(nk(q.name)===nk(a)){q.name=b;if(q.ans)q.ans.name=b}});saveQProfs();rebuildPresets();
+  LOCP.forEach(p=>{if(nk(p.name)===nk(a))p.name=b});saveLOCP();
+  for(const d of DBP.filter(d=>nk(d.name)===nk(a)&&(d.doc===MYID||OWNER))){d.name=b;try{await DBX.doc("flavors/"+d.doc).set({name:b,ratings:d.r,updated:Date.now()})}catch(e){}}
+  BOUGHT.forEach(x=>{if(Array.isArray(x.who))x.who=x.who.map(w=>nk(w)===nk(a)?b:w)});saveBought();BARE=BARE.map(n=>nk(n)===nk(a)?b:n);saveBare();
+  if(nk(PERSON)===nk(a))setPersonOnly(b);selectPerson(PERSON,false);renderBought()}
+async function mergePerson(a,b){const qa=QPROFS.findIndex(q=>nk(q.name)===nk(a)),qb=QPROFS.findIndex(q=>nk(q.name)===nk(b));
+  if(qa>=0){if(qb>=0)QPROFS.splice(qa,1);else{QPROFS[qa].name=b;if(QPROFS[qa].ans)QPROFS[qa].ans.name=b}}saveQProfs();rebuildPresets();
+  const B=findPerson(b),bHas=!!(B&&B.taste);
+  const la=LOCP.findIndex(p=>nk(p.name)===nk(a));if(la>=0){if(bHas&&!(B.taste.local&&nk(LOCP[la].name)===nk(B.taste.name)&&B.taste.id==="loc:"+la))LOCP.splice(la,1);else LOCP[la].name=b}saveLOCP();
+  for(const d of DBP.filter(d=>nk(d.name)===nk(a)&&(d.doc===MYID||OWNER))){if(bHas){try{await DBX.doc("flavors/"+d.doc).delete()}catch(e){}}else{d.name=b;try{await DBX.doc("flavors/"+d.doc).set({name:b,ratings:d.r,updated:Date.now()})}catch(e){}}}
+  BOUGHT.forEach(x=>{if(Array.isArray(x.who)){x.who=[...new Set(x.who.map(w=>nk(w)===nk(a)?b:w))]}});saveBought();BARE=BARE.filter(n=>nk(n)!==nk(a));saveBare();
+  if(nk(PERSON)===nk(a)||!findPerson(PERSON))setPersonOnly(b);selectPerson(PERSON,false);renderBought()}
+async function deletePerson(n){for(let i=QPROFS.length-1;i>=0;i--)if(nk(QPROFS[i].name)===nk(n))QPROFS.splice(i,1);saveQProfs();rebuildPresets();
+  LOCP=LOCP.filter(p=>nk(p.name)!==nk(n));saveLOCP();
+  for(const d of DBP.filter(d=>nk(d.name)===nk(n)&&(d.doc===MYID||OWNER))){try{await DBX.doc("flavors/"+d.doc).delete()}catch(e){}}
+  BOUGHT.forEach(x=>{if(Array.isArray(x.who))x.who=x.who.filter(w=>nk(w)!==nk(n))});saveBought();BARE=BARE.filter(b=>nk(b)!==nk(n));saveBare();
+  if(nk(PERSON)===nk(n)){const ps=people();setPersonOnly(ps[0]?ps[0].name:"")}ACTIVE="";if(PERSON)selectPerson(PERSON,false);else refreshAll();renderBought()}
+function openPeople(){$("gearBtn").click();setTimeout(()=>{const e=$("ppSec");if(e)e.scrollIntoView({block:"start"})},80)}
+function peopleSec(){const ps=people();if(!ps.length)return `<section class="st-sec" id="ppSec"><h3>People</h3><p class="hint" style="margin:0">Add everyone you shop for. Each person keeps their quiz and flavor ratings together.</p><div id="ppEdit"></div><div class="st-row"><button class="btn ghost" id="ppAdd">+ Add person</button></div></section>`;
+  return `<section class="st-sec" id="ppSec"><h3>People</h3><p class="hint" style="margin:0">Each person keeps their quiz and flavor ratings together. If the same person shows up twice under different names, merge them.</p>
+  <div class="pp-list">${ps.map((p,i)=>`<div class="pp-row"><div><b>${esc(p.name)}</b><small>Quiz ${p.qi>=0?"✓":"–"} · Ratings ${p.taste?"✓":"–"}${p.canEdit?"":" · shared"}</small></div>${p.canEdit?`<div class="pp-act">${p.qi<0?`<button type="button" data-pq="${i}">Take quiz</button>`:""}${p.taste?"":`<button type="button" data-pt="${i}">Rate fruits</button>`}<button type="button" data-pr="${i}">Rename</button>${ps.length>1?`<button type="button" data-pm="${i}">Merge</button>`:""}<button type="button" class="warn" data-pd="${i}">Delete</button></div>`:""}</div>`).join("")}</div><div id="ppEdit"></div><div class="st-row"><button class="btn ghost" id="ppAdd">+ Add person</button></div></section>`}
+function wirePeople(){const ps=people(),E=$("ppEdit");if(!E)return;
+  const A=$("ppAdd");if(A)A.onclick=()=>{E.innerHTML=`<div class="pp-edit"><label class="hint" for="ppNew">Name</label><input id="ppNew" maxlength="30" autocomplete="off" placeholder="Their name or a nickname"><div class="row2"><button type="button" id="ppOk">Add person</button><button type="button" id="ppNo">Cancel</button></div></div>`;A.hidden=true;
+    $("ppNew").focus();$("ppNo").onclick=()=>{E.innerHTML="";A.hidden=false};const ok=()=>{const n=$("ppNew").value.trim().slice(0,30);if(!n){$("ppNew").focus();return}if(!findPerson(n)){BARE.push(n);saveBare()}renderSettings();try{renderWho()}catch(e){}};$("ppOk").onclick=ok;$("ppNew").onkeydown=e=>{if(e.key==="Enter")ok()}};
+  document.querySelectorAll("#ppSec [data-pq]").forEach(b=>b.onclick=()=>{const n=ps[+b.dataset.pq].name;$("settings").close();quizFor(n)});
+  document.querySelectorAll("#ppSec [data-pt]").forEach(b=>b.onclick=()=>{const n=ps[+b.dataset.pt].name;$("settings").close();rateFor(n)});
+  document.querySelectorAll("#ppSec [data-pr]").forEach(b=>b.onclick=()=>{const p=ps[+b.dataset.pr];E.innerHTML=`<div class="pp-edit"><label class="hint" for="ppName">New name for ${esc(p.name)}</label><input id="ppName" maxlength="30" value="${esc(p.name)}"><div class="row2"><button type="button" id="ppOk">Save name</button><button type="button" id="ppNo">Cancel</button></div></div>`;
+    $("ppName").focus();$("ppName").select();$("ppNo").onclick=()=>{E.innerHTML=""};const ok=async()=>{await renamePerson(p.name,$("ppName").value);renderSettings()};$("ppOk").onclick=ok;$("ppName").onkeydown=e=>{if(e.key==="Enter")ok()}});
+  document.querySelectorAll("#ppSec [data-pm]").forEach(b=>b.onclick=()=>{const p=ps[+b.dataset.pm];E.innerHTML=`<div class="pp-edit"><span class="hint">Merge ${esc(p.name)} into…</span><div class="row2">${ps.filter(x=>x!==p).map(x=>`<button type="button" data-into="${esc(x.name)}">${esc(x.name)}</button>`).join("")}<button type="button" id="ppNo">Cancel</button></div><span class="hint">${esc(p.name)}'s quiz and ratings fill in anything the other person is missing. If both have one, the other person's is kept.</span></div>`;
+    $("ppNo").onclick=()=>{E.innerHTML=""};E.querySelectorAll("[data-into]").forEach(x=>x.onclick=async()=>{await mergePerson(p.name,x.dataset.into);renderSettings()})});
+  document.querySelectorAll("#ppSec [data-pd]").forEach(b=>b.onclick=async()=>{const p=ps[+b.dataset.pd];if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to delete ${p.name}`;return}await deletePerson(p.name);renderSettings()})}
+(function initPerson(){if(famActive()){ACTIVE="fam";refreshAll();return}const P=findPerson(PERSON);if(P){if(P.taste){ACTIVE=P.taste.id}else ACTIVE="none:"+P.name;refreshAll()}else renderWho()})();
+try{renderBought()}catch(e){}
 </script>
 
 </body>
