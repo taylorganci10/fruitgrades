@@ -486,6 +486,41 @@ header.hdr h1{white-space:nowrap}
 .frdet[open] .rs-c{transform:rotate(-135deg);margin:4px 4px 0 0}
 .frdet .fr-urg{color:var(--gF);font-weight:700}
 .frdet .frin{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+.nu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.nu-row b{font:700 15px var(--display)}
+.nu-row .nu-why{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
+.nu-row .nu-why b{font:700 13px var(--body);color:var(--ink)}
+.nu-focus{font:700 10.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-left:6px}
+.nu-good{font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0}
+.nu-good b{color:var(--accent)}
+.nu-ppl{display:flex;flex-wrap:wrap;gap:6px}
+.scanrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.scanbtn{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--body);color:var(--ink);background:var(--track);border:0;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.scanbtn svg{flex:none}
+.scanmsg{background:var(--accent-soft);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
+.scanmsg b{font-weight:800}
+.scanmsg .alts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.scanmsg .alts button{font:700 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer}
+.scansheet .sheet-body{display:flex;flex-direction:column;gap:12px}
+.scanview{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:62vh;width:100%}
+.scanview video{width:100%;height:100%;object-fit:cover;display:block}
+.scanframe{position:absolute;left:8%;right:8%;top:30%;bottom:30%;border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);transition:border-color .2s}
+.scanframe.hit{border-color:#43c27f}
+.scanstat{font:600 14px var(--body);color:var(--ink);margin:0;min-height:20px}
+.scanfound{display:flex;flex-wrap:wrap;gap:6px}
+.scanfound span{font:700 12.5px var(--body);background:var(--track);border-radius:999px;padding:4px 10px}
+.scanfound span.ok{background:var(--accent-soft);color:var(--accent)}
+.nu-ppl button{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;min-height:34px;padding:0 13px;cursor:pointer}
+.nu-ppl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.nu-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
+.nu-bar button,.linkbtn2{font:700 13px var(--body);border:0;background:none;color:var(--accent);cursor:pointer;padding:4px 0;white-space:nowrap}
+.ci{display:flex;flex-direction:column;gap:10px}
+.ci-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ci-row .ci-n b{font:700 14.5px var(--display)}
+.ci-row .ci-n small{display:block;color:var(--muted);font-size:12.5px}
+.ci-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--track);border-radius:12px;padding:3px}
+.ci-opts button{font:600 12.5px var(--body);color:var(--ink);background:none;border:0;border-radius:9px;min-height:34px;padding:0 4px;cursor:pointer}
+.ci-opts button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:800}
 </style>
 
 <div class="wrap">
@@ -609,6 +644,9 @@ header.hdr h1{white-space:nowrap}
       <input type="range" id="budget" min="0" max="100" step="5" value="50" aria-label="Grade or price">
       <div class="ends"><span>Grade first</span><span>Price first</span></div>
     </div>
+    <div class="scanrow"><button type="button" class="scanbtn" id="scanBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Scan shelf tag <span class="plusb">Plus</span></button></div>
+    <div class="scanmsg" id="scanmsg" hidden></div>
+    <dialog class="sheet scansheet" id="scansheet" aria-labelledby="scTitle"><div class="sheet-body" id="scBody"></div></dialog>
     <div class="form">
       <label for="pf">Fruit<select id="pf"></select></label>
       <label for="po">Type<select id="po"><option value="o">Organic</option><option value="c">Conventional</option></select></label>
@@ -624,6 +662,7 @@ header.hdr h1{white-space:nowrap}
       <div class="bb-head"><h3>Bought</h3><span class="hint" id="bbsum"></span></div>
       <p class="hint">Tap <b>Bought</b> on a fruit, or drag it here, each time you buy it. Your log builds up over the weeks, so you can see what you've been buying and what you paid.</p>
       <div class="freshbox" id="freshbox"></div>
+      <div class="freshbox" id="nutbox"></div>
       <div id="bblist"></div>
       <button type="button" class="ladd" id="bbmore" hidden></button>
       <div id="bbold" hidden></div>
@@ -991,7 +1030,7 @@ function renderBought(){const R=[...BOUGHT].sort((a,b)=>b.d.localeCompare(a.d)||
   $("bbold").hidden=!BBOPEN||!older.length;$("bbold").innerHTML=BBOPEN?(groups(olderFree)+(locked?`<p class="plusnote">${locked} older purchase${locked===1?"":"s"} saved. Full history comes with Fruit Grades Plus.</p>`:"")):"";
   document.querySelectorAll("#boughtbox [data-bx]").forEach(x=>x.onclick=()=>{BOUGHT=BOUGHT.filter(b=>b.id!==x.dataset.bx);saveBought();renderBought();renderPrice()});
   document.querySelectorAll("#boughtbox [data-bu]").forEach(x=>x.onclick=()=>{const b=BOUGHT.find(y=>y.id===x.dataset.bu);if(b){delete b.done;saveBought();renderBought()}});
-  try{renderFresh()}catch(e){}}
+  try{renderFresh()}catch(e){}try{renderNut()}catch(e){}}
 $("bbmore").onclick=()=>{BBOPEN=!BBOPEN;renderBought()};
 let BWHO=null;try{BWHO=JSON.parse(localStorage.getItem("fg-bwho")||"null")}catch(e){}
 function peopleList(){try{return people().map(p=>p.name)}catch(e){return []}}
@@ -1070,7 +1109,7 @@ try{const x=JSON.parse(localStorage.getItem("fg-locflav")||"[]");if(Array.isArra
 let ACTIVE="";try{ACTIVE=localStorage.getItem("fg-flavp")||""}catch(e){}
 function allProfs(){return [...DBP.map(p=>({id:"db:"+p.doc,name:p.name,r:p.r,doc:p.doc})),...LOCP.map((p,i)=>({id:"loc:"+i,name:p.name,r:p.r,local:true}))]}
 function applyProfile(){const ps=allProfs();if(ACTIVE==="fam"){let ok=false;try{ok=famActive()}catch(e){}if(ok){FLAV=famFlav();ACTNAME="the family";computeScores();return}ACTIVE=""}if(String(ACTIVE).startsWith("none:")){FLAV={};ACTNAME=ACTIVE.slice(5);computeScores();return}const p=ps.find(x=>x.id===ACTIVE)||ps.find(x=>x.local||x.doc===MYID)||ps[0];if(p){FLAV=p.r;ACTNAME=p.name}else{FLAV=MEFLAV;ACTNAME=""}computeScores()}
-function refreshAll(){applyProfile();renderProfiles();render(CURV);renderPrice();try{renderWho()}catch(e){}}
+function refreshAll(){applyProfile();renderProfiles();render(CURV);renderPrice();try{renderWho()}catch(e){}try{renderNut()}catch(e){}}
 function renderProfiles(){const ps=allProfs();
   $("fprof").innerHTML=ps.length?"":`<span class="hint">No ratings yet. Tap Rate fruits to add yours.</span>`;if(ps.length)$("fprof").innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===ACTIVE}">${esc(p.name)}${p.local?" (this device)":""}</button>`).join("");
   $("fprof").querySelectorAll("button").forEach(b=>b.onclick=()=>{ACTIVE=b.dataset.id;markFlavSet();try{localStorage.setItem("fg-flavp",ACTIVE)}catch(e){}const p=allProfs().find(x=>x.id===ACTIVE);try{if(p)selectPerson(p.name);else refreshAll()}catch(e){refreshAll()}});
@@ -1440,7 +1479,7 @@ $("eatsoon").onclick=()=>{render("price");FROPEN=true;renderFresh();setTimeout((
 // ---- Fruit Grades Plus: flag, preview, upgrade card ----
 const WAITLIST="";// set to a link or mailto: when the waitlist is ready
 function isPlus(){try{return localStorage.getItem("fg-pluspreview")==="1"}catch(e){return false}}
-const PLUSFEATS=[["👨‍👩‍👧","Family blend","One Buy Score for everyone you shop for, from all their tastes and nutrient needs."],["🥝","Fresh tracker","See how long everything you bought stays fresh, with a heads-up before it goes bad."],["🧪","Nutrient check","Spots nutrients you may be getting too little of, based on what you buy."],["📷","Shelf tag scan","Point your camera at a price tag to fill in Price check."],["☁️","Sync","Your people, lists and purchases on every device."],["🗓️","Full history","Every purchase you've logged, not just the last 30 days."]];
+const PLUSFEATS=[["👨‍👩‍👧","Family blend","One Buy Score for everyone you shop for, from all their tastes and nutrient needs."],["🥝","Fresh tracker","See how long everything you bought stays fresh, with a heads-up before it goes bad."],["🧪","Nutrient check","Spots nutrients you may be getting too little of, from what you buy and a quick weekly check-in."],["📷","Shelf tag scan","Point your camera at a shelf tag and Price check fills itself in."],["☁️","Sync","Your people, lists and purchases on every device."],["🗓️","Full history","Every purchase you've logged, not just the last 30 days."]];
 function openPlus(feat){const d=$("plussheet"),f=PLUSFEATS.find(x=>x[1]===feat);
   $("plBody").innerHTML=`<div class="sh-head"><div><h2 id="plTitle">Fruit Grades <span class="plusb">Plus</span></h2><p class="hint">Extra tools for shoppers who use Fruit Grades every week.</p></div><button class="sh-x" id="plClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="pluscard" style="display:flex;flex-direction:column;gap:16px">${f?`<div class="pl-hi"><b>${f[1]}</b> is part of Plus. ${f[2]}</div>`:""}
@@ -1542,6 +1581,188 @@ function wirePeople(){const ps=people(),E=$("ppEdit");if(!E)return;
   document.querySelectorAll("#ppSec [data-pm]").forEach(b=>b.onclick=()=>{const p=ps[+b.dataset.pm];E.innerHTML=`<div class="pp-edit"><span class="hint">Merge ${esc(p.name)} into…</span><div class="row2">${ps.filter(x=>x!==p).map(x=>`<button type="button" data-into="${esc(x.name)}">${esc(x.name)}</button>`).join("")}<button type="button" id="ppNo">Cancel</button></div><span class="hint">${esc(p.name)}'s quiz and ratings fill in anything the other person is missing. If both have one, the other person's is kept.</span></div>`;
     $("ppNo").onclick=()=>{E.innerHTML=""};E.querySelectorAll("[data-into]").forEach(x=>x.onclick=async()=>{await mergePerson(p.name,x.dataset.into);renderSettings()})});
   document.querySelectorAll("#ppSec [data-pd]").forEach(b=>b.onclick=async()=>{const p=ps[+b.dataset.pd];if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=`Tap again to delete ${p.name}`;return}await deletePerson(p.name);renderSettings()})}
+// ---- Nutrient check (Plus) ----
+// nutrients fruit barely supplies, tracked from the check-in: [name, unit, daily value]
+var NX=[["Vitamin B12","µg",2.4],["Vitamin D","µg",20],["Omega-3 (EPA + DHA)","mg",250],["Fiber","g",28]];
+// weekly check-in foods: id, name, serving, per-serving nutrients in NM order, then B12, D, omega-3, fiber (approximate USDA values)
+var NUTF=[
+ ["dairy","Milk, yogurt or cheese","A cup of milk or yogurt, or 1.5 oz cheese",[0.1,1,27,350,12,0.1,0,0,0,300,110,0.1,0.4,0.2,0.8,0.02,0.1,1.1,240,40,0,0],[1.1,2.5,0,0]],
+ ["fish","Fatty fish","Salmon, sardines, trout or tuna, 3 oz",[1,0.5,26,360,5,0.2,0,0,0.01,10,12,0.6,0.4,7,1.4,0.05,0.3,0.4,250,80,0,0],[2.6,11,1500,0]],
+ ["meat","Meat or poultry","Beef, pork, chicken or turkey, 3 oz",[0.3,2,22,300,6,0.1,0,0,0.01,10,5,0.5,0.2,7,1,0.07,1.5,3.5,200,75,0,0],[1.2,0.1,20,0]],
+ ["eggs","Eggs","2 eggs",[1,0.3,12,140,48,0.04,0,0,0.03,56,160,0.17,0.46,0.1,1.5,0.07,1.7,1.3,200,294,0,500],[0.9,2.2,60,0]],
+ ["beans","Beans or lentils","Half a cup, cooked",[0.1,3,40,360,130,0.15,1,100,0.4,30,0,0.1,0.06,0.6,0.3,0.2,2.5,1,150,30,0,0],[0,0,0,7]],
+ ["greens","Leafy greens","Spinach, kale, chard: 2 cups raw or half a cup cooked",[1.9,400,80,420,130,0.05,10,50,0.9,120,470,0.2,0.2,0.4,0.1,0.15,3,0.7,50,18,0,10000],[0,0,0,2.5]],
+ ["veg","Other vegetables","Broccoli, carrots, peppers, tomatoes, about a cup",[0.8,40,20,300,45,0.06,45,60,0.2,35,250,0.2,0.06,0.8,0.4,0.06,0.6,0.3,50,12,1500,800],[0,0,0,3]],
+ ["potatoes","Potatoes","A medium potato or sweet potato, with skin",[0,3,48,900,30,0.1,20,50,0.3,25,0,0.6,0.07,2.4,0.6,0.2,1.8,0.6,120,25,0,0],[0,0,0,4]],
+ ["nuts","Nuts or seeds","A small handful, about 1 oz",[3.5,1,75,200,15,0.15,0,60,0.8,40,0,0.1,0.1,1.5,0.3,0.4,1.2,1.3,150,15,0,0],[0,0,0,3]],
+ ["grains","Whole grains","Oats, brown rice, whole wheat bread: one serving",[0.3,1,45,100,15,0.15,0,30,0.9,15,0,0.1,0.05,1.5,0.4,0.1,1,0.9,110,10,0,0],[0,0,0,3]],
+ ["cereal","Fortified cereal","One bowl",[0.5,1,30,120,200,0.5,3,0,0.6,100,150,0.6,0.5,6,0.5,0.1,8,3,100,10,0,0],[1.5,1,0,3]]];
+var NFREQ=[["None",0],["1 to 2",1.5],["3 to 5",4],["Most days",6.5]];
+// share of a day's need that everyday foods not asked about usually cover (bread, oils, mixed dishes, drinks), by index as above
+var NBASE=[0.35,0.15,0.25,0.2,0.35,0.5,0.15,0,0.3,0.2,0.15,0.25,0.3,0.35,0.25,0.3,0.35,0.2,0.3,0.15,0,0,0.15,0.05,0,0.2];
+var NUTI=[];NM.forEach((m,i)=>{if(DV[i])NUTI.push(i)});for(let j=0;j<NX.length;j++)NUTI.push(22+j);
+const nuName=i=>i<22?NM[i][0]:NX[i-22][0];
+const nuDV=i=>i<22?DV[i]:NX[i-22][2];
+var CHECKIN={};try{const x=JSON.parse(localStorage.getItem("fg-checkin")||"{}");if(x&&typeof x==="object")CHECKIN=x}catch(e){}
+function saveCheckin(){try{localStorage.setItem("fg-checkin",JSON.stringify(CHECKIN))}catch(e){}}
+var NUTP=null,NUTOPEN=false,NUTEDIT=false,NUTALL=false;try{NUTOPEN=localStorage.getItem("fg-nutopen")==="1"}catch(e){}
+const nuKey=n=>n?nk(n):"_";
+function nuLast(n){const L=CHECKIN[nuKey(n)];return Array.isArray(L)&&L.length?L[L.length-1]:null}
+function nuPerson(){const ps=people();if(!ps.length)return "";if(NUTP&&findPerson(NUTP))return findPerson(NUTP).name;let fa=false;try{fa=famActive()}catch(e){}
+  const P=!fa&&findPerson(PERSON);return P?P.name:ps[0].name}
+// fruit eaten per week from Bought (last 2 weeks, tossed fruit left out, shared fruit split evenly)
+function nuFruit(pn){const ps=people(),N=Math.max(1,ps.length),tot=NUTI.map(()=>0),acc=new Array(26).fill(0),by={};let kc=0;
+  const R=BOUGHT.filter(b=>b.q>0&&!(b.done&&b.done.how==="toss")&&dayDiff(b.d)>=0&&dayDiff(b.d)<14);
+  const first=BOUGHT.length?Math.max(...BOUGHT.map(b=>dayDiff(b.d))):0,days=Math.min(14,Math.max(7,first+1));
+  R.forEach(b=>{const m=M[b.n],v=ND[b.n];if(!m||!v)return;const who=(b.who||[]).filter(Boolean);let sh;
+    if(!pn)sh=1;else if(!who.length)sh=1/N;else if(who.some(w=>nk(w)===nk(pn)))sh=1/who.length;else return;
+    const k=grams(b.n,b.u,b.oz)*b.q*(cut(b.n,b.u)?1:m[1])*m[0]/100*sh;if(!(k>0))return;kc+=k;by[b.n]=(by[b.n]||0)+k;
+    v.forEach((x,i)=>acc[i]+=x*k/100);acc[25]+=(FIB[b.n]||0)*k/100});
+  const f=7/days;return {acc:acc.map(x=>x*f),kcal:kc*f,days,by,n:R.length}}
+function nuFoods(a){const acc=new Array(26).fill(0);NUTF.forEach(([id,,,v,x])=>{const s=NFREQ[a&&a[id]!=null?a[id]:0][1];v.forEach((y,i)=>acc[i]+=y*s);x.forEach((y,j)=>acc[22+j]+=y*s)});return acc}
+function nuSupps(pn){const P=pn&&findPerson(pn),q=P&&P.qi>=0?QPROFS[P.qi]:null,S=new Set(),s=q&&q.ans&&Array.isArray(q.ans.supps)?q.ans.supps:[];
+  const sp={c:[6],mg:[2],k:[3],ca:[9],fe:[16],zn:[17],bc:[5,11,12,13,14,22],folate:[4],vk:[1],ve:[0],va:[10],multi:[0,1,4,5,6,10,11,12,13,14,15,16,17,22,23]};
+  s.forEach(k=>(sp[k]||[]).forEach(i=>S.add(i)));return {S,q}}
+function nuStatus(f){return f>=0.8?["g","Good"]:f>=0.5?["a","Getting there"]:["r","Low"]}
+function nuFruitPicks(i){const val=n=>i===25?(FIB[n]||0):i<22?ND[n][i]:0;if(i>=22&&i!==25)return [];
+  const names=Object.keys(ND),mx=Math.max(...names.map(val));if(!(mx>0))return [];
+  // only nutrients fruit really helps with: best fruit gives 10%+ of a day's need per 100 calories
+  if(mx/nuDV(i)<0.1)return [];
+  return names.filter(n=>val(n)>=0.45*mx).sort((a,b)=>Math.max(B[b].o,B[b].c)-Math.max(B[a].o,B[a].c)).slice(0,3)}
+function nuFoodPicks(i,a){return NUTF.map(f=>[f,(i<22?f[3][i]:f[4][i-22])/nuDV(i)]).filter(([f,x])=>x>=0.08&&!(a&&a[f[0]]===3)).sort((p,q)=>q[1]-p[1]).slice(0,2).map(([f])=>f[1].split(" or ")[0].split(",")[0])}
+function nuCheckinHTML(pn,last){const a=(NUTEDIT&&typeof NUTEDIT==="object")?NUTEDIT:Object.assign({},last?last.a:{});NUTEDIT=a;
+  return `<div class="ci"><p class="hint" style="margin:0">In the last week, how many times did ${pn?esc(pn):"you"} eat each of these? Fruit comes from Bought, so it isn't asked here.</p>
+  ${NUTF.map(([id,nm,sv])=>`<div class="ci-row"><div class="ci-n"><b>${nm}</b><small>${sv}</small></div><div class="ci-opts" role="group" aria-label="${nm}">${NFREQ.map((o,j)=>`<button type="button" data-ci="${id}" data-cv="${j}" aria-pressed="${(a[id]??-1)===j}">${o[0]}</button>`).join("")}</div></div>`).join("")}
+  <p class="hint" id="ciMsg" style="margin:0"></p>
+  <div class="actions"><button class="btn" id="ciSave">Save check-in</button>${last?`<button class="btn ghost" id="ciCancel">Cancel</button>`:""}</div></div>`}
+function renderNut(){const box=$("nutbox");if(!box)return;
+  if(!isPlus()){box.innerHTML=BOUGHT.length?`<div class="fr-tease"><span>See which nutrients you may be low on, from what you buy.</span><button type="button" id="nuPlus">Nutrient check ✦ Plus</button></div>`:"";
+    const b=$("nuPlus");if(b)b.onclick=()=>openPlus("Nutrient check");return}
+  const pn=nuPerson(),last=nuLast(pn),age=last?dayDiff(last.d):null,ps=people();
+  let sub,body="";
+  const pplHTML=ps.length>=2?`<div class="nu-ppl" role="group" aria-label="Whose nutrients">${ps.map(p=>`<button type="button" data-np="${esc(p.name)}" aria-pressed="${nk(p.name)===nk(pn)}">${esc(p.name)}</button>`).join("")}</div>`:"";
+  if(!last||NUTEDIT){sub=last?"Updating check-in":"Start with a 30-second check-in";body=nuCheckinHTML(pn,last)}
+  else{const fr=nuFruit(pn),fo=nuFoods(last.a),{S,q}=nuSupps(pn);
+    const focus=new Set(q?q.w.map((x,i)=>i).filter(i=>q.w[i]>0).sort((a,b)=>q.w[b]-q.w[a]).slice(0,5):[]);
+    const rows=NUTI.map(i=>{const wk=fr.acc[i]+fo[i]+NBASE[i]*nuDV(i)*7,f=wk/(nuDV(i)*7);return {i,f,sup:S.has(i),st:S.has(i)?["g","Good"]:nuStatus(f)}});
+    const ord={r:0,a:1,g:2},gaps=rows.filter(r=>r.st[0]!=="g").sort((a,b)=>ord[a.st[0]]-ord[b.st[0]]||(focus.has(b.i)-focus.has(a.i))||a.f-b.f),good=rows.filter(r=>r.st[0]==="g");
+    const low=gaps.filter(r=>r.st[0]==="r");
+    sub=(low.length?`<span class="fr-urg">Low on ${low.length}</span> · ${low.slice(0,2).map(r=>nuName(r.i)).join(", ")}${low.length>2?"…":""}`:gaps.length?`${gaps.length} getting there`:"Looking good")+(age>=7?" · check-in due":"");
+    const shown=NUTALL?gaps:gaps.slice(0,5);
+    body=`<div class="nu-bar"><span class="hint">${age>=7?`Last check-in was ${age} days ago.`:age===0?"Checked in today.":`Checked in ${age===1?"yesterday":age+" days ago"}.`}</span><button type="button" id="nuUpd">${age>=7?"Do this week's check-in":"Update check-in"}</button></div>`
+      +(gaps.length?shown.map(r=>{const fp=nuFruitPicks(r.i),fd=nuFoodPicks(r.i,last.a);
+        const why=fp.length?`<b>Fruit that helps:</b> ${fp.join(", ")}${fd.length?`. Also ${fd.join(", ").toLowerCase()}.`:"."}`:`Fruit doesn't help much here.${fd.length?` <b>Foods that do:</b> ${fd.join(", ").toLowerCase()}.`:""}${r.i===23?" Sunlight also makes vitamin D, so this one may read lower than it is.":""}`;
+        return `<div class="nu-row"><span><b>${nuName(r.i)}</b>${focus.has(r.i)?`<span class="nu-focus">Your focus</span>`:""}</span><span class="fr-pill ${r.st[0]}">${r.st[1]}</span><p class="nu-why">${why}</p></div>`}).join("")
+        +(gaps.length>5?`<button type="button" class="linkbtn2" id="nuAll">${NUTALL?"Show fewer":`Show ${gaps.length-5} more`}</button>`:"")
+      :`<p class="hint" style="margin:0">Nothing looks low this week.</p>`)
+      +(good.length?`<p class="nu-good"><b>Good:</b> ${good.map(r=>nuName(r.i)+(r.sup?" (supplement)":"")).join(", ")}</p>`:"")
+      +`<p class="hint" style="margin:0;font-size:12.5px">Estimated from ${fr.n?`${fr.n} purchase${fr.n===1?"":"s"} in Bought${fr.days<14?" (more accurate after 2 weeks of logging)":""}`:"your check-in (no fruit logged in the last 2 weeks)"}${fr.n?", your check-in":""} and typical amounts of everyday foods like bread and oils.${ps.length>=2?" Fruit marked for everyone is split evenly.":""} Not medical advice. Low means low intake, not a deficiency.</p>`}
+  box.innerHTML=`<details class="frdet" id="nudet"${NUTOPEN?" open":""}><summary><span class="rs-t"><b>Nutrient check <span class="plusb">Plus</span></b><span class="hint">${ps.length>=2?esc(pn)+" · ":""}${sub}</span></span><span class="rs-c" aria-hidden="true"></span></summary><div class="frin">${pplHTML}${body}</div></details>`;
+  $("nudet").addEventListener("toggle",()=>{NUTOPEN=$("nudet").open;try{localStorage.setItem("fg-nutopen",NUTOPEN?"1":"0")}catch(e){}});
+  box.querySelectorAll("[data-np]").forEach(b=>b.onclick=()=>{NUTP=b.dataset.np;NUTEDIT=false;renderNut()});
+  const u=$("nuUpd");if(u)u.onclick=()=>{NUTEDIT=true;renderNut()};
+  const al=$("nuAll");if(al)al.onclick=()=>{NUTALL=!NUTALL;renderNut()};
+  box.querySelectorAll("[data-ci]").forEach(b=>b.onclick=()=>{const id=b.dataset.ci,v=+b.dataset.cv;if(NUTEDIT===true)NUTEDIT={};NUTEDIT[id]=v;
+    box.querySelectorAll(`[data-ci="${id}"]`).forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.cv===v)))});
+  const c=$("ciCancel");if(c)c.onclick=()=>{NUTEDIT=false;renderNut()};
+  const s=$("ciSave");if(s)s.onclick=()=>{const a=NUTEDIT||{},miss=NUTF.filter(f=>a[f[0]]==null);
+    if(miss.length){$("ciMsg").textContent=`Pick an answer for ${miss.length===1?miss[0][1].toLowerCase():miss.length+" more foods"}. None is fine.`;return}
+    const k=nuKey(pn),L=Array.isArray(CHECKIN[k])?CHECKIN[k]:[];if(L.length&&L[L.length-1].d===todayStr())L.pop();L.push({d:todayStr(),a:Object.assign({},a)});CHECKIN[k]=L.slice(-26);saveCheckin();NUTEDIT=false;renderNut()}}
+// ---- Shelf tag scan (Plus) ----
+// live camera: barcodes (UPC or PLU) say which fruit, the tag's printed text gives the price
+var SCANLIB=window.FG_SCANLIB||{tess:"https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js",bc:"https://cdn.jsdelivr.net/npm/barcode-detector@3.2.5/dist/iife/ponyfill.js",zxing:"https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.8/dist/reader/zxing_reader.wasm",tessOpts:{}};
+// PLU codes for loose fruit (a 9 in front means organic)
+var PLU={Apple:[3283,4131,4133,4135,4017,4016,4021,4130,4128,4129,4132,4139,4173,4182,3603,3621],Banana:[4011,4186,4237],Blackberries:[4239],Blueberries:[4240],Cantaloupe:[4050,4319],Cherries:[4045,4258],Dates:[4862],Figs:[4085],"Golden kiwi":[3279],Grapefruit:[4280,4282,4288,4294,4491],Grapes:[4022,4023,4056,4499],Honeydew:[4034],Kiwi:[4030],Mango:[4051,4959,4311,4584,4312],Orange:[3107,4012,4013,3108,3110,4388],Papaya:[4394,3112],Peach:[4038,4044,4400,4401,4402],Pear:[4409,4416,4025,4413,4026,4410,4411],Pineapple:[4430,4029],Pomegranate:[3127,4445],Raspberries:[4244],Strawberries:[4323],Watermelon:[4031,4032,3421,4340]};
+var PLUMAP={};Object.entries(PLU).forEach(([f,L])=>L.forEach(c=>PLUMAP[c]=f));
+// words on tags, checked in this order so grapefruit wins over grape and pineapple over apple
+var SCANWORDS=[["Grapefruit",/GRAPE\s?FRUIT/],["Pineapple",/PINE\s?APPLE/],["Golden kiwi",/(GOLD(EN)?\s?KIWI|SUN\s?GOLD)/],["Kiwi",/KIWI/],["Strawberries",/STRAW\s?B/],["Blueberries",/BLUE\s?B/],["Raspberries",/RASP\s?B/],["Blackberries",/BLACK\s?B/],["Cantaloupe",/CANTAL|MUSKMELON/],["Honeydew",/HONEY\s?DEW/],["Watermelon",/WATER\s?MEL/],["Pomegranate",/POMEGRAN/],["Grapes",/GRAPES?\b/],["Mango",/MANGO/],["Papaya",/PAPAYA/],["Banana",/BANANA/],["Cherries",/CHERR|RAINIER|BING\b/],["Dates",/MEDJOOL|\bDATES\b/],["Figs",/\bFIGS?\b/],["Peach",/PEACH/],["Pear",/\bPEARS?\b|ANJOU|BARTLETT|BOSC/],["Orange",/ORANGE|NAVEL|CARA\s?CARA|VALENCIA|MANDARIN|CLEMENTINE/],["Apple",/APPLE|HONEYCRISP|\bGALA\b|\bFUJI\b|GRANNY|PINK\s?LADY|COSMIC\s?CRISP|JAZZ/]];
+var SCANMAP={};try{const x=JSON.parse(localStorage.getItem("fg-scanmap")||"{}");if(x&&typeof x==="object")SCANMAP=x}catch(e){}
+function saveScanMap(){try{localStorage.setItem("fg-scanmap",JSON.stringify(SCANMAP))}catch(e){}}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("load "+src));document.head.appendChild(s)})}
+var SC=null,TESS=null,BCD=null;
+async function getBarcodeDetector(){if(BCD)return BCD;const F=["ean_13","ean_8","upc_a","upc_e","code_128","itf","databar","databar_expanded"];
+  try{if("BarcodeDetector" in window){const ok=await window.BarcodeDetector.getSupportedFormats();if(ok.includes("ean_13")&&ok.includes("upc_a")){BCD=new window.BarcodeDetector({formats:F.filter(f=>ok.includes(f))});return BCD}}}catch(e){}
+  await loadScript(SCANLIB.bc);try{BarcodeDetectionAPI.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith(".wasm")?SCANLIB.zxing:pre+p}})}catch(e){}BCD=new BarcodeDetectionAPI.BarcodeDetector({formats:F});return BCD}
+async function getTess(){if(TESS)return TESS;if(!window.Tesseract)await loadScript(SCANLIB.tess);
+  TESS=await Tesseract.createWorker("eng",1,SCANLIB.tessOpts||{});
+  try{await TESS.setParameters({tessedit_pageseg_mode:"11",tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$.,/-@%¢ "})}catch(e){}return TESS}
+// which fruit a barcode is: PLU inside it, something this phone learned, or a product lookup
+function pluFrom(code){const s=String(code).replace(/^0+/,"");const m=s.match(/^(9?)([34]\d{3})\d?$/);if(m&&PLUMAP[+m[2]])return {n:PLUMAP[+m[2]],t:m[1]?"o":"c"};return null}
+async function lookupCode(code){if(SCANMAP[code])return SCANMAP[code];const p=pluFrom(code);if(p)return p;
+  try{const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,generic_name,quantity,labels_tags,categories_tags`);if(!r.ok)return null;const j=await r.json();const P=j&&j.product;if(!P)return null;
+    const txt=[P.product_name,P.generic_name,(P.categories_tags||[]).join(" ")].join(" ").toUpperCase();const f=SCANWORDS.find(([,re])=>re.test(txt));if(!f)return null;
+    const o={n:f[0],t:/ORGANIC/.test(txt)||(P.labels_tags||[]).some(l=>/organic/.test(l))?"o":null};const oz=sizeOz(String(P.quantity||"").toUpperCase());if(oz){o.oz=oz;o.u="ct"}return o}catch(e){return null}}
+function sizeOz(t){let m=t.match(/(\d+(?:\.\d+)?)\s*OZ/);if(m)return +m[1];m=t.match(/(\d+(?:\.\d+)?)\s*(LB|LBS)\b(?!\s*(\/|PER))/);if(m&&!/(PER|\/)\s*LB/.test(t))return +m[1]*16;m=t.match(/(\d+(?:\.\d+)?)\s*G\b/);if(m)return Math.round(+m[1]/28.35*10)/10;return null}
+// read a tag's text: fruit, organic, unit, size and every price, biggest print first
+function parseTag(words){const text=words.map(w=>w.text).join(" ").toUpperCase().replace(/\bI[B8]S?\b/g,"LB").replace(/\b0Z\b/g,"OZ"),o={prices:[]};
+  const f=SCANWORDS.find(([,re])=>re.test(text));if(f)o.n=f[0];
+  const pl=text.match(/\b(9?)([34]\d{3})\b/g);if(pl)for(const c of pl){const p=pluFrom(c);if(p){o.n=o.n||p.n;if(p.t==="o")o.t="o";break}}
+  if(/ORGANIC|\bORG\b/.test(text))o.t="o";
+  if(/(\/|PER)\s*LB\b|\$\s*[\d.]+\s*(\/\s*)?LB\b/.test(text))o.u="lb";else if(/\bEA(CH)?\b|\/\s*EA/.test(text))o.u="ea";
+  const oz=sizeOz(text);if(oz&&o.u!=="lb"){o.oz=oz;o.u="ct"}
+  const multi=text.match(/(\d+)\s*(\/|FOR)\s*\$?\s*(\d+(?:\.\d{2})?)/);
+  const U=words.map(w=>String(w.text).toUpperCase());
+  words.forEach((w,i)=>{const t=w.text.replace(/[,]/g,".");let m=t.match(/^\$?(\d{1,3})\.(\d{2})$/),v=null;
+    // skip small "unit price $0.31 per oz" figures
+    const nx=(U[i+1]||"")+" "+(U[i+2]||""),pv=(U[i-1]||"")+" "+(U[i-2]||"");if(/UNIT|PRICE\s*$/.test(pv)&&/UNIT/.test(pv)||/^(PER\s*)?\/?\s*(OZ|OUNCE|CT|COUNT|100)/.test(nx))return;
+    if(m)v=+(m[1]+"."+m[2]);
+    else if((m=t.match(/^\$(\d{3,4})$/)))v=+m[1]/100;// big tags print cents raised, which reads as 499
+    else if((m=t.match(/^\$(\d{1,2})$/)))v=+m[1];
+    if(v&&v>0.09&&v<100)o.prices.push({v,h:w.h,unit:false})});
+  if(multi&&+multi[1]>1&&+multi[1]<11){const v=Math.round(+multi[3]/+multi[1]*100)/100;if(v>0.09)o.prices.push({v,h:999,multi:multi[1]+" for $"+(+multi[3]).toFixed(2)})}
+  o.prices.sort((a,b)=>b.h-a.h);const seen=new Set();o.prices=o.prices.filter(p=>{const k=p.v.toFixed(2);if(seen.has(k))return false;seen.add(k);return true});return o}
+function scanFrame(video,crop){const vw=video.videoWidth,vh=video.videoHeight;if(!vw)return null;const c=document.createElement("canvas");
+  if(crop){const sx=vw*0.04,sy=vh*0.22,sw=vw*0.92,sh=vh*0.56,sc=Math.min(1,1280/sw);c.width=Math.round(sw*sc);c.height=Math.round(sh*sc);const g=c.getContext("2d",{willReadFrequently:true});g.filter="grayscale(1) contrast(1.4)";g.drawImage(video,sx,sy,sw,sh,0,0,c.width,c.height)}
+  else{c.width=vw;c.height=vh;c.getContext("2d",{willReadFrequently:true}).drawImage(video,0,0)}return c}
+function wordsOf(data){const out=[];const walk=b=>(b||[]).forEach(bl=>(bl.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>out.push({text:w.text,h:w.bbox.y1-w.bbox.y0,c:w.confidence})))));
+  walk(data.blocks);if(!out.length&&data.words)data.words.forEach(w=>out.push({text:w.text,h:w.bbox.y1-w.bbox.y0,c:w.confidence}));return out}
+async function readWords(w,c){const h=document.createElement("canvas");h.width=Math.round(c.width/3);h.height=Math.round(c.height/3);h.getContext("2d").drawImage(c,0,0,h.width,h.height);
+  const a=(await w.recognize(c,{}, {blocks:true,text:true})).data,b=(await w.recognize(h,{}, {blocks:true,text:true})).data;
+  return [...wordsOf(a),...wordsOf(b).map(x=>({...x,h:x.h*3}))].filter(x=>x.text&&x.c>30)}
+function stopScan(){if(!SC)return;SC.stop=true;try{SC.stream.getTracks().forEach(t=>t.stop())}catch(e){}clearTimeout(SC.to);SC=null}
+async function openScan(){if(!isPlus()){openPlus("Shelf tag scan");return}const d=$("scansheet");
+  $("scBody").innerHTML=`<div class="sh-head"><div><h2 id="scTitle">Scan shelf tag</h2><p class="hint">Hold the whole tag inside the box. It reads by itself.</p></div><button class="sh-x" id="scClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="scanview"><video id="scVid" playsinline muted autoplay></video><div class="scanframe" id="scFrame"></div></div>
+  <p class="scanstat" id="scStat" aria-live="polite">Starting the camera…</p><div class="scanfound" id="scFound"></div>
+  <div class="actions"><button class="btn ghost" id="scUse" hidden>Use what it found</button><button class="btn ghost" id="scCancel">Cancel</button></div>`;
+  const close=()=>{stopScan();d.close()};$("scClose").onclick=$("scCancel").onclick=close;d.onclose=()=>stopScan();
+  if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  catch(e){$("scStat").textContent=e&&e.name==="NotFoundError"?"No camera found on this device.":window.self!==window.top?"The camera isn't available in this preview. Scanning works on fruitgrades.com.":"Camera access was blocked. Allow the camera for this site in your browser settings, then try again.";return}
+  const v=$("scVid");v.srcObject=stream;try{await v.play()}catch(e){}
+  SC={stream,stop:false,found:{},reads:{},t0:Date.now()};const me=SC;
+  try{const tr=stream.getVideoTracks()[0],cap=tr.getCapabilities&&tr.getCapabilities();if(cap&&cap.focusMode&&cap.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}
+  $("scStat").textContent="Loading the reader… the first scan takes a few seconds.";
+  const show=()=>{const F=me.found,L=[];L.push(`<span class="${F.n?"ok":""}">${F.n?(F.t==="o"?"Organic ":"")+F.n:"Fruit…"}</span>`);L.push(`<span class="${F.price?"ok":""}">${F.price?"$"+F.price.toFixed(2):"Price…"}</span>`);if(F.u)L.push(`<span class="ok">${F.u==="lb"?"Per lb":F.u==="ea"?"Each":"Container"+(F.oz?" · "+fmtSize(F.oz):"")}</span>`);$("scFound").innerHTML=L.join("");$("scUse").hidden=!(F.n||F.price)};
+  $("scUse").onclick=()=>finishScan(me,true);
+  // barcode loop: fast, a few times a second
+  (async()=>{let det=null;try{det=await getBarcodeDetector()}catch(e){}if(!det)return;
+    while(!me.stop){try{const c=scanFrame(v,false);if(c){const r=await det.detect(c);for(const b of r||[]){const code=b.rawValue;if(!code||me.code===code)continue;me.code=code;const info=await lookupCode(code);if(me.stop)return;
+      if(info){Object.entries(info).forEach(([k,x])=>{if(x!=null&&me.found[k]==null)me.found[k]=x});me.fromCode=info}if(navigator.vibrate)navigator.vibrate(30);show();check(me)}}}catch(e){}await new Promise(r=>setTimeout(r,250))}})();
+  // text loop: reads the printed tag about once a second
+  (async()=>{let w;try{w=await getTess()}catch(e){if(!me.stop)$("scStat").textContent="The tag reader couldn't load. Check your connection, or type the price instead.";return}
+    if(me.stop)return;$("scStat").textContent="Looking for the tag…";
+    while(!me.stop){try{const c=scanFrame(v,true);if(c){const ws=await readWords(w,c);if(me.stop)return;const o=parseTag(ws);
+      ["n","t","u","oz"].forEach(k=>{if(o[k]!=null&&(me.found[k]==null||(k!=="n"&&!me.fromCode)))me.found[k]=o[k]});
+      if(o.prices.length){me.alts=o.prices;const p=o.prices[0].v.toFixed(2);me.reads[p]=(me.reads[p]||0)+1;if(me.reads[p]>=2||o.prices[0].multi){me.found.price=+p;me.multi=o.prices[0].multi}}
+      $("scFrame").classList.toggle("hit",!!(o.n||o.prices.length));
+      $("scStat").textContent=me.found.n&&!me.found.price?`Found ${me.found.n}. Reading the price…`:!me.found.n&&me.found.price?"Got the price. Which fruit is it? Keep the name or barcode in view.":"Looking for the tag…";show();check(me)}}catch(e){}
+      await new Promise(r=>setTimeout(r,150))}})();
+  me.to=setTimeout(()=>{if(SC===me&&!me.stop){$("scStat").textContent=me.found.n||me.found.price?"Couldn't read everything. Use what it found and fill in the rest.":"Having trouble. Try more light, hold steady, or move closer.";$("scUse").hidden=!(me.found.n||me.found.price)}},20000)}
+function check(me){if(me.found.n&&me.found.price)finishScan(me,false)}
+function finishScan(me,partial){if(me.done)return;me.done=true;const F=me.found;if(navigator.vibrate)navigator.vibrate([40,60,40]);
+  if(me.code&&F.n&&!me.fromCode){SCANMAP[me.code]={n:F.n,t:F.t||"c",u:F.u,oz:F.oz};saveScanMap()}
+  stopScan();$("scansheet").close();
+  if(F.n&&M[F.n]){pf.value=F.n;pu.value=M[F.n][2];pz.value="";pzl.value=""}
+  po.value=F.t||"c";if(F.u){pu.value=F.u;if(F.u==="ct"&&F.oz)setOz(F.oz)}
+  if(F.price)pp.value=F.price.toFixed(2);syncUnit();
+  const alts=(me.alts||[]).filter(p=>Math.abs(p.v-(F.price||0))>0.005).slice(0,3);
+  const m=$("scanmsg");m.hidden=false;
+  m.innerHTML=`<span>Scanned: <b>${F.n?(po.value==="o"?"Organic ":"")+esc(F.n):"fruit not found"}</b>${F.price?` · <b>$${F.price.toFixed(2)}</b>`:" · price not found"} ${uname[pu.value]||""}${pu.value==="ct"&&F.oz?" · "+fmtSize(F.oz):""}${me.multi?` (${esc(me.multi)})`:""}. ${partial||!F.n||!F.price?"Fill in what's missing, then":"Check it, then"} tap <b>Add to list</b>.</span>${alts.length?`<span class="alts">Wrong price? Tap the right one: ${alts.map(p=>`<button type="button" data-sp="${p.v}">$${p.v.toFixed(2)}</button>`).join("")}</span>`:""}`;
+  m.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{pp.value=(+b.dataset.sp).toFixed(2);preview();m.querySelectorAll("[data-sp]").forEach(x=>x.remove())});
+  if(!F.price)setTimeout(()=>pp.focus(),80);m.scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("scanBtn").onclick=openScan;
+$("add").addEventListener("click",()=>{const m=$("scanmsg");if(m)m.hidden=true});
 (function initPerson(){if(famActive()){ACTIVE="fam";refreshAll();return}const P=findPerson(PERSON);if(P){if(P.taste){ACTIVE=P.taste.id}else ACTIVE="none:"+P.name;refreshAll()}else renderWho()})();
 try{renderBought()}catch(e){}
 </script>
