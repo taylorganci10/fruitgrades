@@ -1362,7 +1362,7 @@ function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Setti
   ${acctHTML()}
   <section class="st-sec"><h3>Fruit Grades <span class="plusb">Plus</span></h3><p class="hint" style="margin:0">Family blend, fresh tracker, nutrient check, shelf tag scan, sync and full history.</p>
     <div class="st-row"><button class="btn ghost" id="stPlus">See what's in Plus</button></div>
-    <label class="sw"><div><b>Plus preview</b><span>For testing: turns on Plus features on this device.</span></div><input type="checkbox" id="stPrev" ${isPlus()?"checked":""}></label></section>
+    ${payStatus()}${prevOK()?`<label class="sw"><div><b>Plus preview</b><span>For testing: turns on Plus features on this device.</span></div><input type="checkbox" id="stPrev" ${lsGet("fg-pluspreview")==="1"?"checked":""}></label>`:""}</section>
   ${peopleSec()}
   <section class="st-sec"><h3>Your data</h3><ul class="st-list">${stCounts().map(([a,b])=>`<li>${a}</li><b>${b}</b>`).join("")}</ul>
     ${window.claude?"":`<p class="hint" style="margin:0">Moving to a new phone or browser? Save a backup here and load it there.</p>
@@ -1371,7 +1371,7 @@ function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Setti
     <button class="btn danger" id="stReset">${RESETARM?"Tap again to erase everything":"Reset all data"}</button>${RESETARM?`<button class="btn ghost" id="stCancel">Cancel</button>`:""}</section>
   <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient data from USDA, pesticide data from EWG 2026</p>`}
 function renderSettings(){const b=$("stBody"),st=b.scrollTop;b.innerHTML=settingsHTML();b.scrollTop=st;const d=$("settings");try{wirePeople()}catch(e){}try{wireAcct()}catch(e){}
-  $("stPlus").onclick=()=>{d.close();openPlus()};$("stPrev").onchange=()=>{try{localStorage.setItem("fg-pluspreview",$("stPrev").checked?"1":"0")}catch(e){}if(!$("stPrev").checked&&ACTIVE==="fam"){ACTIVE="";}refreshAll();renderBought();SYNCST="";redrawAcct();syncNow()};
+  $("stPlus").onclick=()=>{d.close();openPlus()};if($("stManage"))$("stManage").onclick=()=>goPortal($("stManage"));if($("stPrev"))$("stPrev").onchange=()=>{try{localStorage.setItem("fg-pluspreview",$("stPrev").checked?"1":"0")}catch(e){}if(!$("stPrev").checked&&ACTIVE==="fam"){ACTIVE="";}refreshAll();renderBought();SYNCST="";redrawAcct();syncNow()};
   $("stClose").onclick=()=>d.close();
   b.querySelectorAll(".st-seg button").forEach(x=>x.onclick=()=>{THEME=x.dataset.t;try{localStorage.setItem("fg-theme",THEME)}catch(e){}applyTheme(THEME);renderSettings()});
   $("stQuiz").onclick=()=>{d.close();QPROFS.length?obWho():startQuiz(-1)};
@@ -1481,16 +1481,16 @@ function renderEatSoon(){const e=$("eatsoon");if(!e)return;if(!isPlus()){e.hidde
 $("eatsoon").onclick=()=>{render("price");FROPEN=true;renderFresh();setTimeout(()=>{const f=$("freshbox");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 
 // ---- Fruit Grades Plus: flag, preview, upgrade card ----
-const WAITLIST="";// set to a link or mailto: when the waitlist is ready
-function isPlus(){try{return localStorage.getItem("fg-pluspreview")==="1"||(typeof paidPlus==="function"&&paidPlus())}catch(e){return false}}
+function prevOK(){try{return localStorage.getItem("fgx-mode")!=="live"||localStorage.getItem("fgx-prev")==="1"}catch(e){return true}}// the free preview ends once real payments are on
+function isPlus(){try{return prevOK()&&localStorage.getItem("fg-pluspreview")==="1"||(typeof paidPlus==="function"&&paidPlus())}catch(e){return false}}
 const PLUSFEATS=[["👨‍👩‍👧","Family blend","One Buy Score for everyone you shop for, from all their tastes and nutrient needs."],["🥝","Fresh tracker","See how long everything you bought stays fresh, with a heads-up before it goes bad."],["🧪","Nutrient check","Spots nutrients you may be getting too little of, from what you buy and a quick weekly check-in."],["📷","Shelf tag scan","Point your camera at a shelf tag and Price check fills itself in."],["☁️","Sync","Your people, lists and purchases on every device."],["🗓️","Full history","Every purchase you've logged, not just the last 30 days."]];
 function openPlus(feat){const d=$("plussheet"),f=PLUSFEATS.find(x=>x[1]===feat);
   $("plBody").innerHTML=`<div class="sh-head"><div><h2 id="plTitle">Fruit Grades <span class="plusb">Plus</span></h2><p class="hint">Extra tools for shoppers who use Fruit Grades every week.</p></div><button class="sh-x" id="plClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="pluscard" style="display:flex;flex-direction:column;gap:16px">${f?`<div class="pl-hi"><b>${f[1]}</b> is part of Plus. ${f[2]}</div>`:""}
   <ul class="pl-list">${PLUSFEATS.map(x=>`<li><i aria-hidden="true">${x[0]}</i><div><b>${x[1]}</b><span>${x[2]}</span></div></li>`).join("")}</ul>
   <p class="hint" style="margin:0">All grades, stat sheets, Price check and your lists stay free.</p>
-  <div class="actions">${WAITLIST?`<a class="btn" href="${WAITLIST}" target="_blank" rel="noopener">Join the waitlist</a>`:`<button class="btn" disabled>Coming soon</button>`}<button class="btn ghost" id="plNo">Not now</button></div></div>`;
-  $("plClose").onclick=$("plNo").onclick=()=>d.close();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
+  <div class="actions">${payBtns()}<button class="btn ghost" id="plNo">Not now</button></div>${payNote()}</div>`;
+  $("plClose").onclick=$("plNo").onclick=()=>d.close();wirePay();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}}
 // ---- Family blend (Plus) ----
 let FAM={on:false,m:[],happy:true};try{const x=JSON.parse(localStorage.getItem("fg-family")||"null");if(x&&Array.isArray(x.m))FAM={on:!!x.on,m:x.m,happy:x.happy!==false}}catch(e){}
 function saveFam(){try{localStorage.setItem("fg-family",JSON.stringify(FAM))}catch(e){}}
@@ -1773,7 +1773,7 @@ try{renderBought()}catch(e){}
 // Sign-in is an emailed link. Sync (Plus) keeps one copy of the fg- data in Supabase, merged against the last synced copy.
 var SB_URL="https://coafghwyhdhtefzmldbb.supabase.co",SB_KEY="sb_publishable_NJ0V1gJIO5j8AwfZ5h-wmA__NPxqQso",SB_REF="coafghwyhdhtefzmldbb";
 var SB_LIB={src:"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js",sri:"sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"};
-var SB=null,SBUSER=null,SYNCST="",SYNCBUSY=false,ACMSG="",DELARM=false;
+var SB=null,SBUSER=null,SYNCST="",SYNCERR="",SYNCBUSY=false,ACMSG="",DELARM=false;
 // kept per device: which screen is open, theme, who is being viewed
 var NOSYNC=new Set(["fg-view","fg-viewlist","fg-openlists","fg-fropen","fg-nutopen","fg-recopen","fg-pluspreview","fg-welcomed","fg-person","fg-theme","fg-flavp"]);
 const acctOn=()=>!window.claude;
@@ -1802,10 +1802,10 @@ async function getSB(){if(SB)return SB;if(!window.supabase)await new Promise((ok
   // implicit flow: the emailed link still works when a mail app opens it in another browser
   SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"implicit"}});
   SB.auth.onAuthStateChange((ev,s)=>{const was=SBUSER&&SBUSER.id;SBUSER=s?s.user:null;if((SBUSER&&SBUSER.id)!==was)setTimeout(()=>{redrawAcct();if(SBUSER)afterSignIn()},0)});return SB}
-async function afterSignIn(){lsSet("fg-welcomed","1");const o=$("onboard");if(o&&!o.hidden)obClose();await loadPlus();await syncNow();redrawAcct()}
+async function afterSignIn(){lsSet("fg-welcomed","1");const o=$("onboard");if(o&&!o.hidden)obClose();await loadPlus();const want=lsGet("fgx-want");lsSet("fgx-want",null);if(want&&!paidPlus()&&payOn()){$("settings").open&&$("settings").close();openPlus()}await syncNow();redrawAcct();if($("settings").open&&!busyTyping())renderSettings()}
 // cached so Plus still works offline; the payment server is the only one that can change the real record
-async function loadPlus(){if(!SBUSER)return;const {data,error}=await SB.from("plus").select("status,renews_at").eq("user_id",SBUSER.id).maybeSingle();if(error)return;
-  const before=isPlus();lsSet("fgx-plus",data&&data.status==="active"?JSON.stringify({u:SBUSER.id,until:data.renews_at}):null);if(isPlus()!==before){refreshAll();renderBought()}}
+async function loadPlus(){if(!SBUSER)return;const {data,error}=await SB.from("plus").select("status,renews_at,plan").eq("user_id",SBUSER.id).maybeSingle();if(error)return;
+  const before=isPlus();lsSet("fgx-plus",data&&(data.status==="active"||data.status==="canceling")?JSON.stringify({u:SBUSER.id,until:data.renews_at,plan:data.plan,end:data.status==="canceling"}):null);if(isPlus()!==before){refreshAll();renderBought()}}
 function paidPlus(){try{const p=JSON.parse(lsGet("fgx-plus")||"null");return !!p&&(!p.until||Date.parse(p.until)+3*864e5>Date.now())}catch(e){return false}}
 const busyTyping=()=>!!document.querySelector("dialog[open]:not(#settings)")||!$("onboard").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")||!!DRAG;
 async function syncNow(tries=0){if(!SBUSER||!isPlus()||SYNCBUSY&&!tries)return;SYNCBUSY=true;const uid=SBUSER.id;
@@ -1824,13 +1824,13 @@ async function syncNow(tries=0){if(!SBUSER||!isPlus()||SYNCBUSY&&!tries)return;S
     if(change&&!sameMap(local,syncLocal())){SYNCST="wait";return}
     lsSet("fgx-base",JSON.stringify(merged));lsSet("fgx-uid",uid);SYNCST="ok";
     if(change){[...new Set([...Object.keys(local),...Object.keys(merged)])].forEach(k=>lsSet(k,merged[k]));location.reload()}
-  }catch(e){SYNCST="err"}finally{if(!tries){SYNCBUSY=false;redrawAcct()}}}
+  }catch(e){SYNCST="err";SYNCERR=String(e&&(e.code||e.message)||"").slice(0,40)}finally{if(!tries){SYNCBUSY=false;redrawAcct()}}}
 function syncTick(){if(!SBUSER||!isPlus()||SYNCBUSY)return;let base={};try{base=JSON.parse(lsGet("fgx-base")||"{}")||{}}catch(e){}if(SYNCST!=="ok"||!sameMap(base,syncLocal()))syncNow()}
 async function forgetAccount(){if(SBUSER&&SB)try{await SB.auth.signOut({scope:"local"})}catch(e){}["fgx-base","fgx-uid","fgx-plus","sb-"+SB_REF+"-auth-token"].forEach(k=>lsSet(k,null));SBUSER=null;SYNCST=""}
 function acctHTML(){if(!acctOn())return "";const msg=`<p class="st-msg" id="acMsg" role="status">${ACMSG}</p>`;
   if(!SBUSER)return `<section class="st-sec" id="acSec"><h3>Account</h3><p class="hint" style="margin:0">Sign in with your email. We send you a link, so there's no password. You don't need an account for the free features.</p>
     <form class="ac-form" id="acForm"><input type="email" id="acMail" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" id="acSend">Email me a link</button></form>${msg}</section>`;
-  const st=!isPlus()?"Sync across your devices comes with Plus. Your data is saved on this device.":SYNCST==="ok"?"Synced. Your people, lists and purchases are on every device you sign in to.":SYNCST==="err"?"Couldn't sync just now. Your data is safe on this device, and it will try again.":"Syncing…";
+  const st=!isPlus()?"Sync across your devices comes with Plus. Your data is saved on this device.":SYNCST==="ok"?"Synced. Your people, lists and purchases are on every device you sign in to.":SYNCST==="err"?"Couldn't sync just now. Your data is safe on this device, and it will try again."+(SYNCERR?` (${esc(SYNCERR)})`:""):"Syncing…";
   return `<section class="st-sec" id="acSec"><h3>Account</h3><p style="margin:0"><b>${esc(SBUSER.email||"Signed in")}</b></p><p class="hint" style="margin:0" id="acSync">${st}</p>
     <div class="st-row"><button class="btn ghost" id="acOut">Sign out</button>${isPlus()?`<button class="btn ghost" id="acDel">${DELARM?"Tap again to delete the synced copy":"Delete synced copy"}</button>`:""}</div>${msg}</section>`}
 function redrawAcct(){const s=$("acSec");if(!s||!$("settings").open)return;if(s.contains(document.activeElement)&&document.activeElement.id==="acMail"&&!SBUSER)return;s.outerHTML=acctHTML();wireAcct()}
@@ -1846,6 +1846,34 @@ async function forgetAccountKeepBase(){const b=lsGet("fgx-base"),u=lsGet("fgx-ui
 if(acctOn()){if(lsGet("sb-"+SB_REF+"-auth-token")||/[#&](access_token|error_code)=/.test(location.hash))getSB().catch(()=>{});
   if(/[#&]error_code=/.test(location.hash)){toast("That sign-in link has expired. Ask for a new one in Settings.");history.replaceState(null,"",location.pathname+location.search)}
   setInterval(syncTick,5000);document.addEventListener("visibilitychange",()=>{document.hidden?syncTick():syncNow()})}
+// ---- Plus payments: Stripe's checkout page, opened by our server at /api ----
+var PAYMODE=lsGet("fgx-mode")||"off";
+function payOn(){return acctOn()&&(PAYMODE==="live"||PAYMODE==="test"&&lsGet("fgx-testpay")==="1")}
+function paidInfo(){try{return paidPlus()?JSON.parse(lsGet("fgx-plus")):null}catch(e){return null}}
+const payDate=x=>new Date(x).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
+function payBtns(){if(paidInfo())return `<button class="btn" id="plManage">Manage subscription</button>`;
+  return payOn()?`<button class="btn" data-plan="month">$5 a month</button><button class="btn" data-plan="year">$35 a year</button>`:`<button class="btn" disabled>Coming soon</button>`}
+function payNote(){if(paidInfo())return `<p class="hint" style="margin:0" id="plMsg" role="status">You have Plus. Thank you!</p>`;
+  return payOn()?`<p class="hint" style="margin:0">Paying yearly saves $25. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>`:""}
+function payStatus(){const p=paidInfo();if(!p)return "";const n=p.plan==="year"?"Yearly plan":p.plan==="month"?"Monthly plan":"Plus is on";
+  return `<p class="hint" style="margin:0">${n}${p.until?(p.end?", ends ":", renews ")+payDate(p.until):""}.</p><div class="st-row"><button class="btn ghost" id="stManage">Manage subscription</button></div>`}
+async function payCall(path,body){const sb=await getSB(),{data}=await sb.auth.getSession(),t=data.session&&data.session.access_token;if(!t)return {error:"signin"};
+  const r=await fetch("/api/"+path,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+t},body:JSON.stringify(body||{})});return r.json()}
+async function goPortal(b){b.disabled=true;let o;try{o=await payCall("portal")}catch(e){}if(o&&o.url){location.href=o.url;return}b.disabled=false;toast("Couldn't open that page. Try again in a moment.")}
+function wirePay(){const m=$("plManage");if(m)m.onclick=()=>goPortal(m);
+  const bs=[...document.querySelectorAll("#plBody [data-plan]")];bs.forEach(b=>b.onclick=async()=>{const plan=b.dataset.plan;
+    if(!SBUSER){lsSet("fgx-want",plan);$("plussheet").close();$("gearBtn").click();ACMSG="Sign in first, so Plus works on all your devices. Then pick your plan.";redrawAcct();ACMSG="";const a=$("acSec");if(a)a.scrollIntoView({block:"center"});return}
+    bs.forEach(x=>x.disabled=true);$("plMsg").textContent="Opening checkout…";let o;try{o=await payCall("checkout",{plan})}catch(e){}
+    if(o&&o.url){location.href=o.url;return}
+    if(o&&o.error==="already"){await loadPlus();openPlus();return}
+    bs.forEach(x=>x.disabled=false);$("plMsg").textContent=o&&o.error==="signin"?"Your sign-in expired. Sign in again in Settings.":"Couldn't open checkout. You haven't been charged. Try again in a moment."})}
+// back from checkout: Stripe tells our server, which can take a few seconds
+async function payReturn(){for(let i=0;i<20;i++){if(SBUSER){await loadPlus();if(paidPlus()){toast("Welcome to Plus! Everything is unlocked.");syncNow();return}}await new Promise(r=>setTimeout(r,2000))}
+  toast("Payment received. Plus can take a few minutes to turn on. Reload to check.")}
+if(acctOn()){const q=new URLSearchParams(location.search);["testpay","preview"].forEach(k=>{if(q.has(k))lsSet(k==="testpay"?"fgx-testpay":"fgx-prev",q.get(k)==="0"?null:"1")});
+  const back=q.get("plus");if(back||q.has("testpay")||q.has("preview"))history.replaceState(null,"",location.pathname+location.hash);
+  if(back==="done"){toast("Turning on Plus…");getSB().then(payReturn).catch(()=>{})}
+  fetch("/api/plus").then(r=>r.ok?r.json():null).then(o=>{const m=o&&["live","test","off"].includes(o.mode)?o.mode:"off",was=isPlus();PAYMODE=m;lsSet("fgx-mode",m);if(isPlus()!==was){refreshAll();renderBought()}}).catch(()=>{})}
 </script>
 
 </body>
