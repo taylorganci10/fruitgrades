@@ -1,5 +1,15 @@
 {
   "name": "fruitgrades",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "keep_vars": true,
+  "vars": {
+    "PRICE_MONTH": "price_1UpcGOQp9lOhTCbKRv687Or1",
+    "PRICE_YEAR": "price_1UpcHdQp9lOhTCbK8AQ3Jx8G"
+  },
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/worker.js", "/wrangler.jsonc"]
+  }
 }
