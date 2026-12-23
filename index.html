@@ -694,14 +694,14 @@ header.hdr h1{white-space:nowrap}
       <ul class="fine">
         <li><b>Health</b>: nutrients (up to 70), pesticides (up to 30) and a fiber weighting (set by the fiber slider under the Health list: favor fiber, penalize it, or leave it neutral; overall scores stay balanced either way), then moved 25% closer to 100.</li>
         <li><b>Nutrients per 100 calories</b>: weights start on the Typical American profile, which favors the nutrients most people fall short on: potassium, magnesium, calcium, vitamins A, C, E and K, and choline. Pick another diet profile or set your own. Change them with the sliders under the Health list.</li>
-        <li><b>Pesticides</b>: EWG 2026 Dirty Dozen and Clean Fifteen. Organic scores 28–30. Raspberries, figs and dates are estimates.</li>
+        <li><b>Pesticides</b>: based on how many different pesticides USDA labs find on each fruit, on average, after washing. Fewer means more points. The points count how many were found, not how harmful they are. Honeydew, pomegranate, figs and dates are estimates.</li>
         <li><b>Flavor</b>: your own rating of each fruit from 1 (dislike) to 10 (love).</li>
         <li><b>Buy Score</b>: mostly health with some flavor by default; change it with the slider at the top of the Buy Score tab. It unlocks once you save your own fruit ratings, and stays unlocked on that device. Flavor is centered so the average Buy Score equals the average Health score (organic and conventional each), so flavor reorders fruits without dragging scores down.</li>
         <li><b>Price</b>: cost per 100 calories of the part you eat, after peel, rind, core and pits. $1.00 is neutral (between typical Sam's Club and Kroger prices, Nov 2026) and leaves the Buy Score unchanged. Cheaper fruit gets a bonus and pricier fruit a penalty: each halving or doubling of the cost moves the score by 25 points times the slider setting (0% to 70%). At 0% price is ignored. At 70%, a fruit at $0.50 gains about 18 points and one at $4.00 loses 35.</li>
         <li><b>Blood sugar</b>: an optional glycemic slider. Fruit at the median glycemic load per 100 calories gets 0 points; the rest gain or lose up to 10 points as the slider moves toward low GI or quick energy. Neutral by default.</li>
         <li><b>Fullness</b>: an optional slider for weight goals. Fruit at the median fullness (food volume and fiber per 100 calories) gets 0 points; the rest gain or lose up to 10 points as the slider moves toward filling (losing weight) or calorie-dense (gaining weight).</li>
         <li><b>Grades</b>: A 90+, B 80+, C 70+, D 60+, F below 60.</li>
-        <li>Sources: <a href="https://non-gmoreport.com/?p=18996">EWG 2026 lists</a>; nutrient values are approximate USDA figures.</li>
+        <li>Sources: our scores from <a href="https://www.ams.usda.gov/datasets/pdp">USDA Pesticide Data Program</a> results; nutrient values are approximate USDA figures.</li>
       </ul>
     </details>
   </section>
@@ -723,7 +723,9 @@ const ND={"Cantaloupe": [0.1471, 7.353, 35.29, 785.3, 61.76, 0.1206, 107.9, 29.4
 const CAP=[1.915, 36.84, 37.21, 506.7, 60.0, 0.1264, 121.6, 491.2, 1.202, 53.95, 110.5, 0.1956, 0.06809, 1.653, 0.5135, 0.176, 1.062, 0.6462, 44.62, 17.88, 3401.0, 219.5];
 const FIB={"Cantaloupe": 2.647, "Papaya": 3.953, "Kiwi": 4.918, "Strawberries": 6.25, "Orange": 5.106, "Blackberries": 12.326, "Mango": 2.667, "Pineapple": 2.8, "Watermelon": 1.333, "Banana": 2.921, "Peach": 3.846, "Cherries": 3.333, "Blueberries": 4.211, "Grapes": 1.304, "Apple": 4.615, "Pear": 5.439, "Raspberries": 12.5, "Grapefruit": 3.81, "Pomegranate": 4.819, "Honeydew": 2.222, "Figs": 3.919, "Dates": 2.419, "Golden kiwi": 2.222};
 const FIBMAX=12.5;
-const PEST={"Cantaloupe": 20, "Papaya": 29, "Kiwi": 27, "Strawberries": 8, "Orange": 20, "Blackberries": 11, "Mango": 28, "Pineapple": 30, "Watermelon": 28, "Banana": 27, "Peach": 9, "Cherries": 10, "Blueberries": 12, "Grapes": 8, "Apple": 11, "Pear": 12, "Raspberries": 16, "Grapefruit": 20, "Pomegranate": 20, "Honeydew": 22, "Figs": 20, "Dates": 20, "Golden kiwi": 27};
+// USDA Pesticide Data Program: [conventional points, organic points, average pesticides per conventional sample, per organic sample, samples, first year, last year]
+const PESTD={"Apple":[14,25,4.3,0.7,1292,2023,2025],"Banana":[21,29,1.5,0.1,1456,2014,2020],"Blackberries":[14,25,4.1,0.7,1186,2023,2025],"Blueberries":[15,27,3.9,0.3,1202,2020,2022],"Cantaloupe":[21,27,1.5,0.2,1356,2019,2021],"Cherries":[13,26,5.2,null,483,2014,2016],"Grapefruit":[20,27,1.9,0.3,1360,2015,2017],"Grapes":[11,26,6.1,0.5,2047,2016,2023],"Golden kiwi":[29,29,0.1,null,91,2018,2020],"Kiwi":[26,29,0.5,0.0,1246,2018,2020],"Mango":[25,27,0.7,0.3,1035,2010,2018],"Orange":[19,28,2.3,0.1,2057,2016,2025],"Papaya":[28,28,0.2,null,747,2011,2012],"Peach":[13,24,4.8,1.0,1261,2015,2022],"Pear":[13,25,5.2,0.8,2018,2016,2022],"Pineapple":[29,29,0.1,0.1,1280,2024,2025],"Raspberries":[20,26,1.9,0.5,597,2013,2013],"Strawberries":[8,24,8.8,0.9,1805,2015,2025],"Watermelon":[25,28,0.8,0.0,1367,2021,2023],"Honeydew":[21,26,null,null,0,0,0],"Pomegranate":[20,26,null,null,0,0,0],"Figs":[20,26,null,null,0,0,0],"Dates":[20,26,null,null,0,0,0]};
+const PEST=Object.fromEntries(Object.entries(PESTD).map(([n,a])=>[n,a[0]])),PORG=Object.fromEntries(Object.entries(PESTD).map(([n,a])=>[n,a[1]]));
 const GLV={"Kiwi": 9.97, "Golden kiwi": 10.97, "Strawberries": 7.12, "Blackberries": 2.5, "Pineapple": 13.81, "Mango": 11.39, "Watermelon": 18.24, "Orange": 8.6, "Peach": 8.62, "Grapes": 13.21, "Cantaloupe": 13.96, "Blueberries": 11.25, "Honeydew": 14.29, "Raspberries": 3.32, "Papaya": 12.49, "Banana": 11.58, "Dates": 10.36, "Pomegranate": 6.2, "Apple": 7.89, "Cherries": 4.85, "Figs": 12.11, "Grapefruit": 5.42, "Pear": 8.07};
 const GLMED=10.36,GLD=7.88;
 const FULLV={"Kiwi": 0.609, "Golden kiwi": 0.544, "Strawberries": 0.853, "Blackberries": 0.875, "Pineapple": 0.634, "Mango": 0.569, "Watermelon": 0.777, "Orange": 0.701, "Peach": 0.738, "Grapes": 0.495, "Cantaloupe": 0.761, "Blueberries": 0.618, "Honeydew": 0.733, "Raspberries": 0.814, "Papaya": 0.708, "Banana": 0.442, "Dates": 0.048, "Pomegranate": 0.503, "Apple": 0.657, "Cherries": 0.566, "Figs": 0.524, "Grapefruit": 0.713, "Pear": 0.642};
@@ -752,7 +754,7 @@ function computeScores(){
   for(const n in ND){
     const v=ND[n];let s=0;
     if(S>0)NM.forEach((m,i)=>{if(W[i])s+=W[i]*Math.min(v[i]/CAP[i],1)});
-    const nut=S>0?70*s/S:0, bonus=fibBonus(n), pc=PEST[n], po=pc>=27?30:28;
+    const nut=S>0?70*s/S:0, bonus=fibBonus(n), pc=PEST[n], po=PORG[n];
     const cv=r=>{const q=Math.round(r);return Math.round(q+.25*(100-q))};
     const ga=Math.round(giPts(n)+satPts(n));H[n]={o:cv(nut+bonus+po)+ga,c:cv(nut+bonus+pc)+ga};
   }
@@ -796,7 +798,6 @@ const EX={
 "Grapefruit":[42,88.1,10.7,6.9,1.6,0.77,0.14,1.61,1.77,3.51,25,0,0],
 "Pear":[57,84.0,15.2,9.8,3.1,0.36,0.14,2.76,6.42,0.71,38,0,0]};
 // [kcal, water g, carbs g, sugars g, fiber g, protein g, fat g, glucose g, fructose g, sucrose g (all per 100 g), GI, GI estimated?, Holt satiety index or 0]
-const PEST_EST={Raspberries:1,Figs:1,Dates:1,"Golden kiwi":1};
 const lgG=Object.values(EX).map(e=>Math.log(10000/e[0])),LGMIN=Math.min(...lgG),LGMAX=Math.max(...lgG);
 const FBMAX=Math.max(...Object.values(EX).map(e=>e[4]/e[0]*100));
 function fullness(e){const a=(Math.log(10000/e[0])-LGMIN)/(LGMAX-LGMIN),b=(e[4]/e[0]*100)/FBMAX;return Math.max(1,Math.round((0.75*a+0.25*b)*9+1))}
@@ -820,7 +821,7 @@ function sheetHTML(n){
   const gi=e[10],band=gi<=55?["Low","g-A"]:gi<=69?["Medium","g-C"]:["High","g-D"];
   const avail=Math.max(0,e[2]-e[4]),gl=gi*avail/100,glc=gl/k*100;
   const fu=fullness(e),fuWord=fu>=8?"Very filling":fu>=6?"Filling":fu>=4?"Moderate":"Not very filling";
-  const pcv=PEST[n],por=pcv>=27?30:28,pword=pcv>=27?"Low residue":pcv>=18?"Moderate residue":"High residue, organic recommended";
+  const pd=PESTD[n],pcv=pd[0],por=pd[1],pword=pcv>=24?"Few found":pcv>=17?"Some found":"Many found";
   const S=W.reduce((a,b)=>a+b,0),v=ND[n];
   const idx=NM.map((m,i)=>i).sort((a,b)=>(W[b]-W[a])||(a-b));
   const nut=idx.map(i=>`<div class="nrow${W[i]>0?"":" off"}"><span class="nl">${NM[i][0]}<small>${W[i]>0?Math.round(W[i]/S*100)+"%":"not weighted"}</small></span>${barHTML(i,v[i])}<span class="nv">${dvTxt(i,v[i])}</span></div>`).join("");
@@ -848,7 +849,8 @@ function sheetHTML(n){
     <p class="hint">Estimated from how much food and fiber you get per calorie.</p></section>
   <section class="sh-sec"><h3>Vitamins and minerals <span class="hint">% daily value per 100 cal</span></h3>${nut}</section>
   <section class="sh-sec"><h3>Pesticides</h3>
-    <div class="sh-kv"><span>Conventional</span><span>${pcv}/30 · ${pword}${PEST_EST[n]?' <em>estimate</em>':""}</span><span>Organic</span><span>${por}/30</span></div></section>`;
+    <div class="sh-kv"><span>Conventional</span><span>${pcv}/30${pd[4]?` · ${pword}`:" <em>estimate</em>"}</span><span>Organic</span><span>${por}/30${pd[3]==null?" <em>estimate</em>":""}</span></div>
+    <p class="hint">${pd[4]?`USDA labs found an average of ${pd[2]} different pesticides on conventional samples${pd[3]==null?"":` and ${pd[3]} on organic ones`}, after washing. Latest tests: ${pd[5]===pd[6]?pd[5]:pd[5]+" to "+pd[6]}. More than 99% of the foods USDA tests are under the legal limits.${pcv<17?" We suggest organic for this one.":""}`:"USDA hasn't tested this fruit recently, so this is our estimate."}</p></section>`;
 }
 function nutriHTML(n){const v=ND[n],S=W.reduce((x,y)=>x+y,0);
   const idx=NM.map((m,i)=>i).filter(i=>W[i]>0).sort((x,y)=>W[y]-W[x]);
@@ -1370,7 +1372,7 @@ function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Setti
     <div class="st-row"><button class="btn ghost" id="stExport">Save backup</button><button class="btn ghost" id="stImport">Load backup</button><input type="file" id="stFile" accept=".json,application/json" hidden></div>`}<p class="st-msg" id="stMsg" role="status"></p></section>
   <section class="st-sec st-danger"><h3 style="color:var(--gF)">Reset</h3><p class="hint" style="margin:0">Erases your quiz profiles, flavor ratings, stores, saved prices, sliders and settings on this device${MYID&&DBP.some(p=>p.doc===MYID)?", and removes your shared flavor ratings":""}. The site starts over like your first visit.${SBUSER?" You'll be signed out. Anything already synced stays in your account.":""} This can't be undone.</p>
     <button class="btn danger" id="stReset">${RESETARM?"Tap again to erase everything":"Reset all data"}</button>${RESETARM?`<button class="btn ghost" id="stCancel">Cancel</button>`:""}</section>
-  <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient data from USDA, pesticide data from EWG 2026</p>${LEGAL}`}
+  <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient and pesticide data from USDA</p>${LEGAL}`}
 function renderSettings(){const b=$("stBody"),st=b.scrollTop;b.innerHTML=settingsHTML();b.scrollTop=st;const d=$("settings");try{wirePeople()}catch(e){}try{wireAcct()}catch(e){}
   $("stPlus").onclick=()=>{d.close();openPlus()};if($("stManage"))$("stManage").onclick=()=>goPortal($("stManage"));if($("stPrev"))$("stPrev").onchange=()=>{try{localStorage.setItem("fg-pluspreview",$("stPrev").checked?"1":"0")}catch(e){}if(!$("stPrev").checked&&ACTIVE==="fam"){ACTIVE="";}refreshAll();renderBought();SYNCST="";redrawAcct();syncNow()};
   $("stClose").onclick=()=>d.close();
