@@ -1865,9 +1865,9 @@ function payOn(){return acctOn()&&(PAYMODE==="live"||PAYMODE==="test"&&lsGet("fg
 function paidInfo(){try{return paidPlus()?JSON.parse(lsGet("fgx-plus")):null}catch(e){return null}}
 const payDate=x=>new Date(x).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
 function payBtns(){if(paidInfo())return `<button class="btn" id="plManage">Manage subscription</button>`;
-  return payOn()?`<button class="btn" data-plan="month">$5 a month</button><button class="btn" data-plan="year">$35 a year</button>`:`<button class="btn" disabled>Coming soon</button>`}
+  return payOn()?`<button class="btn" data-plan="month">$5.50 a month</button><button class="btn" data-plan="year">$36 a year</button>`:`<button class="btn" disabled>Coming soon</button>`}
 function payNote(){if(paidInfo())return `<p class="hint" style="margin:0" id="plMsg" role="status">You have Plus. Thank you!</p>`;
-  return payOn()?`<p class="hint" style="margin:0">Paying yearly saves $25. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added. By subscribing you agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>`:""}
+  return payOn()?`<p class="hint" style="margin:0">Paying yearly saves $30. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added. By subscribing you agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>`:""}
 function payStatus(){const p=paidInfo();if(!p)return "";const n=p.plan==="year"?"Yearly plan":p.plan==="month"?"Monthly plan":"Plus is on";
   return `<p class="hint" style="margin:0">${n}${p.until?(p.end?", ends ":", renews ")+payDate(p.until):""}.</p><div class="st-row"><button class="btn ghost" id="stManage">Manage subscription</button></div>`}
 async function payCall(path,body){const sb=await getSB(),{data}=await sb.auth.getSession(),t=data.session&&data.session.access_token;if(!t)return {error:"signin"};
