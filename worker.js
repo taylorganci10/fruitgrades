@@ -36,17 +36,19 @@ const e = new Error("stripe " + r.status + " " + ((body.error && body.error.mess
     
 e.param = body.error && body.error.param;
     
+e.code = body.error && body.error.code;
+    
 throw e;
   
 }
   
 return body;
 }
-async function db(env, method, query, body) {
+async function db(env, method, query, body, table = "plus") {
   
 const key = env.SUPABASE_SECRET;
   
-const r = await fetch((env.SUPABASE_URL || SB_URL) + "/rest/v1/plus" + query, {
+const r = await fetch((env.SUPABASE_URL || SB_URL) + "/rest/v1/" + table + query, {
     
 method,
     
@@ -163,6 +165,45 @@ const s = await stripe(env, "POST", "billing_portal/sessions", { customer: row.c
   
 return json(200, { url: s.url });
 }
+// Ends any subscription, then removes everything we hold about this person
+async function removeAccount(req, env) {
+  
+if (!env.SUPABASE_SECRET) return json(503, { error: "off" });
+  
+const user = await whoIs(req, env);
+  
+if (!user) return json(401, { error: "signin" });
+  
+const row = await getPlus(env, user.id);
+  
+if (row && row.customer_id) {
+    
+let subs = [];
+    
+try { subs = (await stripe(env, "GET", "subscriptions?status=all&limit=100&customer=" + encodeURIComponent(row.customer_id))).data; }
+    
+catch (e) { if (e.code !== "resource_missing") throw e; } // customer no longer exists in Stripe
+    
+for (const x of subs)
+      
+if (x.metadata && x.metadata.user_id === user.id && !["canceled", "incomplete_expired"].includes(x.status)) await stripe(env, "DELETE", "subscriptions/" + encodeURIComponent(x.id));
+  
+}
+  
+const mine = "?user_id=eq." + encodeURIComponent(user.id);
+  
+await db(env, "DELETE", mine, null, "user_data");
+  
+await db(env, "DELETE", mine);
+  
+const key = env.SUPABASE_SECRET;
+  
+const r = await fetch((env.SUPABASE_URL || SB_URL) + "/auth/v1/admin/users/" + encodeURIComponent(user.id), { method: "DELETE", headers: { apikey: key, authorization: "Bearer " + key } });
+  
+if (!r.ok && r.status !== 404) throw new Error("delete user " + r.status);
+  
+return json(200, { ok: true });
+}
 async function signedByStripe(raw, header, secret) {
   
 const parts = (header || "").split(",").map(x => x.split("="));
@@ -240,7 +281,9 @@ else {
       
 const row = await getPlus(env, uid);
       
-if (row && row.customer_id && row.customer_id !== sub.customer && hasPlus(row)) return json(200, { ok: true });
+if (!row) return json(200, { ok: true }); // nothing to turn off, or the account was deleted
+      
+if (row.customer_id && row.customer_id !== sub.customer && hasPlus(row)) return json(200, { ok: true });
     
 }
   
@@ -267,6 +310,8 @@ if (req.method === "POST") {
 if (path === "/api/stripe") return await webhook(req, env);
         
 if (path === "/api/checkout") return await checkout(req, env, url.origin);
+        
+if (path === "/api/delete") return await removeAccount(req, env);
         
 if (path === "/api/portal") return await portal(req, env, url.origin);
       
