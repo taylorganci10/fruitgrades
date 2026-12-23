@@ -150,7 +150,7 @@ header p{margin:4px 0 0;color:var(--muted);max-width:60ch;font-size:14px}
 details summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:18px}
 details[open] summary{margin-bottom:10px}
 .fine{font-size:13px;color:var(--muted)}
-.fine a{color:var(--accent)}
+.fine a,.hint a{color:var(--accent)}
 @media (max-width:520px){
   .row{grid-template-columns:18px minmax(0,1fr) auto;padding:11px 12px;gap:8px}
   .chip{min-width:50px;padding:5px 6px}
@@ -705,6 +705,7 @@ header.hdr h1{white-space:nowrap}
       </ul>
     </details>
   </section>
+  <p class="hint" id="legalfoot" style="text-align:center;margin:0 0 8px"><a href="/privacy">Privacy</a> · <a href="/terms">Terms and refunds</a> · <a href="/credits">Credits</a><br>A general guide, not medical advice.</p>
 </div>
 
 
@@ -1230,7 +1231,7 @@ const QUIZ=[
  {id:"active",q:"How active are you?",sub:"Answer with your daily steps or your exercise, whichever is easier.",type:"dual",modes:[["steps","Steps a day",[["0","Under 4,000"],["1","4,000 to 7,000"],["2","7,000 to 10,000"],["3","10,000 to 15,000"],["4","Over 15,000"]]],["exercise","Exercise",[["0","Little or none"],["1","Light exercise 1 to 3 times a week"],["2","Moderate exercise 3 to 5 times a week"],["3","Hard training 3 to 5 times a week"],["4","Hard training 6 or more times a week"]]]]},
  {id:"sweat",q:"How much do you sweat?",sub:"Count workouts, heat, sauna and outdoor work.",type:"one",opts:[["0","Rarely"],["1","Heavily 1 to 2 times a week"],["2","Heavily 3 to 5 times a week"],["3","Heavily every day"],["4","Every day, and a lot (long sessions, sauna or heat)"]]},
  {id:"goal",q:"What's your main goal?",type:"one",opts:[["health","General health"],["weight","Lose weight or control appetite"],["gain","Gain weight"],["endurance","Fuel endurance training"],["muscle","Build muscle"]]},
- {id:"sugar",q:"Are you managing your blood sugar?",sub:"This stays on your device. It only changes how fruit is graded.",type:"one",opts:[["diabetes","Yes, diabetes or prediabetes"],["ir","Yes, insulin resistance or PCOS"],["no","No"],["skip","Prefer not to say"]]},
+ {id:"sugar",q:"Are you managing your blood sugar?",sub:"It only changes how fruit is graded. It's saved on this device, and in your account if you use Plus sync.",type:"one",opts:[["diabetes","Yes, diabetes or prediabetes"],["ir","Yes, insulin resistance or PCOS"],["no","No"],["skip","Prefer not to say"]]},
  {id:"name",q:"What should we call this profile?",sub:"It shows up next to the diet profiles, so you can switch back to it anytime.",type:"text"}];
 // nutrient index: 0 E,1 K,2 Mg,3 Potassium,4 Folate,5 B1,6 C,7 Polyphenols,8 Mn,9 Ca,10 A,11 B6,12 B2,13 B3,14 B5,15 Cu,16 Fe,17 Zn,18 P,19 Choline,20 Lycopene,21 Lutein
 const QBASE=[8,8,10,12,8,5,8,6,3,8,6,4,3,3,2,3,4,3,2,5,2,3];
@@ -1369,7 +1370,7 @@ function settingsHTML(){return `<div class="sh-head"><div><h2 id="stTitle">Setti
     <div class="st-row"><button class="btn ghost" id="stExport">Save backup</button><button class="btn ghost" id="stImport">Load backup</button><input type="file" id="stFile" accept=".json,application/json" hidden></div>`}<p class="st-msg" id="stMsg" role="status"></p></section>
   <section class="st-sec st-danger"><h3 style="color:var(--gF)">Reset</h3><p class="hint" style="margin:0">Erases your quiz profiles, flavor ratings, stores, saved prices, sliders and settings on this device${MYID&&DBP.some(p=>p.doc===MYID)?", and removes your shared flavor ratings":""}. The site starts over like your first visit.${SBUSER?" You'll be signed out. Anything already synced stays in your account.":""} This can't be undone.</p>
     <button class="btn danger" id="stReset">${RESETARM?"Tap again to erase everything":"Reset all data"}</button>${RESETARM?`<button class="btn ghost" id="stCancel">Cancel</button>`:""}</section>
-  <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient data from USDA, pesticide data from EWG 2026</p>`}
+  <p class="hint" style="margin:0;text-align:center">Fruit Grades · nutrient data from USDA, pesticide data from EWG 2026</p>${LEGAL}`}
 function renderSettings(){const b=$("stBody"),st=b.scrollTop;b.innerHTML=settingsHTML();b.scrollTop=st;const d=$("settings");try{wirePeople()}catch(e){}try{wireAcct()}catch(e){}
   $("stPlus").onclick=()=>{d.close();openPlus()};if($("stManage"))$("stManage").onclick=()=>goPortal($("stManage"));if($("stPrev"))$("stPrev").onchange=()=>{try{localStorage.setItem("fg-pluspreview",$("stPrev").checked?"1":"0")}catch(e){}if(!$("stPrev").checked&&ACTIVE==="fam"){ACTIVE="";}refreshAll();renderBought();SYNCST="";redrawAcct();syncNow()};
   $("stClose").onclick=()=>d.close();
@@ -1388,7 +1389,7 @@ function renderSettings(){const b=$("stBody"),st=b.scrollTop;b.innerHTML=setting
     fgKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});try{sessionStorage.clear()}catch(e){}
     location.reload()};
   if($("stCancel"))$("stCancel").onclick=()=>{RESETARM=false;renderSettings()};}
-$("gearBtn").onclick=()=>{RESETARM=false;renderSettings();const d=$("settings");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}$("stBody").scrollTop=0};
+$("gearBtn").onclick=()=>{RESETARM=false;ACARM="";DELARM=false;renderSettings();const d=$("settings");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}$("stBody").scrollTop=0};
 $("settings").addEventListener("close",()=>{RESETARM=false});
 
 // ---- drag fruits between today's list and your lists ----
@@ -1481,6 +1482,7 @@ function renderEatSoon(){const e=$("eatsoon");if(!e)return;if(!isPlus()){e.hidde
 $("eatsoon").onclick=()=>{render("price");FROPEN=true;renderFresh();setTimeout(()=>{const f=$("freshbox");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 
 // ---- Fruit Grades Plus: flag, preview, upgrade card ----
+const LEGAL=window.claude?"":`<p class="hint" style="margin:0;text-align:center"><a href="/privacy">Privacy</a> · <a href="/terms">Terms and refunds</a> · <a href="/credits">Credits</a></p>`;
 function prevOK(){try{return localStorage.getItem("fgx-mode")!=="live"||localStorage.getItem("fgx-prev")==="1"}catch(e){return true}}// the free preview ends once real payments are on
 function isPlus(){try{return prevOK()&&localStorage.getItem("fg-pluspreview")==="1"||(typeof paidPlus==="function"&&paidPlus())}catch(e){return false}}
 const PLUSFEATS=[["👨‍👩‍👧","Family blend","One Buy Score for everyone you shop for, from all their tastes and nutrient needs."],["🥝","Fresh tracker","See how long everything you bought stays fresh, with a heads-up before it goes bad."],["🧪","Nutrient check","Spots nutrients you may be getting too little of, from what you buy and a quick weekly check-in."],["📷","Shelf tag scan","Point your camera at a shelf tag and Price check fills itself in."],["☁️","Sync","Your people, lists and purchases on every device."],["🗓️","Full history","Every purchase you've logged, not just the last 30 days."]];
@@ -1773,7 +1775,7 @@ try{renderBought()}catch(e){}
 // Sign-in is an emailed link. Sync (Plus) keeps one copy of the fg- data in Supabase, merged against the last synced copy.
 var SB_URL="https://coafghwyhdhtefzmldbb.supabase.co",SB_KEY="sb_publishable_NJ0V1gJIO5j8AwfZ5h-wmA__NPxqQso",SB_REF="coafghwyhdhtefzmldbb";
 var SB_LIB={src:"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js",sri:"sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"};
-var SB=null,SBUSER=null,SYNCST="",SYNCERR="",SYNCBUSY=false,ACMSG="",DELARM=false;
+var SB=null,SBUSER=null,SYNCST="",SYNCERR="",SYNCBUSY=false,ACMSG="",DELARM=false,ACARM="";
 // kept per device: which screen is open, theme, who is being viewed
 var NOSYNC=new Set(["fg-view","fg-viewlist","fg-openlists","fg-fropen","fg-nutopen","fg-recopen","fg-pluspreview","fg-welcomed","fg-person","fg-theme","fg-flavp"]);
 const acctOn=()=>!window.claude;
@@ -1829,16 +1831,25 @@ function syncTick(){if(!SBUSER||!isPlus()||SYNCBUSY)return;let base={};try{base=
 async function forgetAccount(){if(SBUSER&&SB)try{await SB.auth.signOut({scope:"local"})}catch(e){}["fgx-base","fgx-uid","fgx-plus","sb-"+SB_REF+"-auth-token"].forEach(k=>lsSet(k,null));SBUSER=null;SYNCST=""}
 function acctHTML(){if(!acctOn())return "";const msg=`<p class="st-msg" id="acMsg" role="status">${ACMSG}</p>`;
   if(!SBUSER)return `<section class="st-sec" id="acSec"><h3>Account</h3><p class="hint" style="margin:0">Sign in with your email. We send you a link, so there's no password. You don't need an account for the free features.</p>
-    <form class="ac-form" id="acForm"><input type="email" id="acMail" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" id="acSend">Email me a link</button></form>${msg}</section>`;
+    <form class="ac-form" id="acForm"><input type="email" id="acMail" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" id="acSend">Email me a link</button></form><p class="hint" style="margin:0">By signing in you agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>${msg}</section>`;
   const st=!isPlus()?"Sync across your devices comes with Plus. Your data is saved on this device.":SYNCST==="ok"?"Synced. Your people, lists and purchases are on every device you sign in to.":SYNCST==="err"?"Couldn't sync just now. Your data is safe on this device, and it will try again."+(SYNCERR?` (${esc(SYNCERR)})`:""):"Syncing…";
   return `<section class="st-sec" id="acSec"><h3>Account</h3><p style="margin:0"><b>${esc(SBUSER.email||"Signed in")}</b></p><p class="hint" style="margin:0" id="acSync">${st}</p>
-    <div class="st-row"><button class="btn ghost" id="acOut">Sign out</button>${isPlus()?`<button class="btn ghost" id="acDel">${DELARM?"Tap again to delete the synced copy":"Delete synced copy"}</button>`:""}</div>${msg}</section>`}
-function redrawAcct(){const s=$("acSec");if(!s||!$("settings").open)return;if(s.contains(document.activeElement)&&document.activeElement.id==="acMail"&&!SBUSER)return;s.outerHTML=acctHTML();wireAcct()}
+    <div class="st-row"><button class="btn ghost" id="acOut">Sign out</button><button class="btn ghost" id="acWipe">${ACARM==="wipe"?"Tap again to erase this device":"Sign out and remove my data"}</button></div>${msg}
+    <details id="acMore" ${ACARM==="gone"||DELARM?"open":""}><summary class="hint" style="cursor:pointer">Delete my account or synced data</summary><div class="st-row" style="margin-top:10px">${isPlus()?`<button class="btn ghost" id="acDel">${DELARM?"Tap again to delete the synced copy":"Delete synced copy"}</button>`:""}<button class="btn danger" id="acGone">${ACARM==="gone"?"Tap again to delete my account":"Delete my account"}</button></div><p class="hint" style="margin:8px 0 0">Deleting your account removes your email and synced data, and ends Plus right away. This can't be undone.</p></details></section>`}
+function redrawAcct(){const s=$("acSec");if(!s||!$("settings").open)return;if(s.contains(document.activeElement)&&document.activeElement.id==="acMail"&&!SBUSER)return;const mo=$("acMore"),op=mo&&mo.open;s.outerHTML=acctHTML();if(op&&$("acMore"))$("acMore").open=true;wireAcct()}
 function wireAcct(){const f=$("acForm");if(f)f.onsubmit=async e=>{e.preventDefault();const mail=$("acMail").value.trim();if(!mail)return;const b=$("acSend"),m=$("acMsg");b.disabled=true;m.textContent="Sending…";let t;
     try{const sb=await getSB(),{error}=await sb.auth.signInWithOtp({email:mail,options:{emailRedirectTo:location.origin+location.pathname}});
       t=!error?`Check ${mail} for a sign-in link. Open it on this device.`:error.status===429||/rate/i.test(error.code||"")?"Too many sign-in emails were sent. Wait a while, then try again.":/not.?authorized/i.test((error.code||"")+error.message)?"Sign-in isn't open to everyone yet.":"That didn't send. Check the address and try again."}
     catch(x){t="Couldn't reach the sign-in service. Check your connection and try again."}m.textContent=t;b.disabled=false};
   const o=$("acOut");if(o)o.onclick=async()=>{o.disabled=true;await syncNow();await forgetAccountKeepBase();ACMSG="Signed out. Your data is still on this device.";renderSettings();ACMSG=""};
+  const say=t=>{ACMSG=t;redrawAcct();ACMSG=""};
+  const wp=$("acWipe");if(wp)wp.onclick=async()=>{if(ACARM!=="wipe"){ACARM="wipe";DELARM=false;say(isPlus()?"This erases everything on this device. Your synced copy stays in your account.":"This erases everything on this device for good. Without Plus, there's no copy in your account.");return}
+    ACARM="";wp.disabled=true;if(isPlus()){await syncNow();if(SYNCST!=="ok"){say("Your latest changes haven't reached your account yet, so nothing was erased. Check your connection and try again.");return}}
+    await forgetAccount();fgKeys().forEach(k=>lsSet(k,null));lsSet("fgx-want",null);location.reload()};
+  const gn=$("acGone");if(gn)gn.onclick=async()=>{if(ACARM!=="gone"){ACARM="gone";DELARM=false;say("");return}
+    ACARM="";gn.disabled=true;let o;try{o=await payCall("delete")}catch(e){}
+    if(!o||!o.ok){say("Couldn't delete your account. Nothing was removed. Try again in a moment, or email support@fruitgrades.com.");return}
+    await forgetAccount();ACMSG="Your account is deleted. Your data is still on this device.";renderSettings();refreshAll();renderBought();ACMSG=""};
   const d=$("acDel");if(d)d.onclick=async()=>{if(!DELARM){DELARM=true;redrawAcct();return}DELARM=false;d.disabled=true;const {error}=await SB.from("user_data").delete().eq("user_id",SBUSER.id);
     if(error){ACMSG="Couldn't delete it. Try again.";redrawAcct();ACMSG="";return}await forgetAccount();ACMSG="Synced copy deleted and signed out. Your data is still on this device.";renderSettings();ACMSG=""}}
 // after a normal sign-out, remember which account this device's data belongs to
@@ -1854,7 +1865,7 @@ const payDate=x=>new Date(x).toLocaleDateString(undefined,{month:"long",day:"num
 function payBtns(){if(paidInfo())return `<button class="btn" id="plManage">Manage subscription</button>`;
   return payOn()?`<button class="btn" data-plan="month">$5 a month</button><button class="btn" data-plan="year">$35 a year</button>`:`<button class="btn" disabled>Coming soon</button>`}
 function payNote(){if(paidInfo())return `<p class="hint" style="margin:0" id="plMsg" role="status">You have Plus. Thank you!</p>`;
-  return payOn()?`<p class="hint" style="margin:0">Paying yearly saves $25. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>`:""}
+  return payOn()?`<p class="hint" style="margin:0">Paying yearly saves $25. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added. By subscribing you agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>`:""}
 function payStatus(){const p=paidInfo();if(!p)return "";const n=p.plan==="year"?"Yearly plan":p.plan==="month"?"Monthly plan":"Plus is on";
   return `<p class="hint" style="margin:0">${n}${p.until?(p.end?", ends ":", renews ")+payDate(p.until):""}.</p><div class="st-row"><button class="btn ghost" id="stManage">Manage subscription</button></div>`}
 async function payCall(path,body){const sb=await getSB(),{data}=await sb.auth.getSession(),t=data.session&&data.session.access_token;if(!t)return {error:"signin"};
