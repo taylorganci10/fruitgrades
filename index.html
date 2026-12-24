@@ -1847,7 +1847,7 @@ function wireAcct(){const f=$("acForm");if(f)f.onsubmit=async e=>{e.preventDefau
   const say=t=>{ACMSG=t;redrawAcct();ACMSG=""};
   const wp=$("acWipe");if(wp)wp.onclick=async()=>{if(ACARM!=="wipe"){ACARM="wipe";DELARM=false;say(isPlus()?"This erases everything on this device. Your synced copy stays in your account.":"This erases everything on this device for good. Without Plus, there's no copy in your account.");return}
     ACARM="";wp.disabled=true;if(isPlus()){await syncNow();if(SYNCST!=="ok"){say("Your latest changes haven't reached your account yet, so nothing was erased. Check your connection and try again.");return}}
-    await forgetAccount();fgKeys().forEach(k=>lsSet(k,null));lsSet("fgx-want",null);location.reload()};
+    await forgetAccount();fgKeys().forEach(k=>lsSet(k,null));lsSet("fgx-want",null);lsSet("fgx-code",null);location.reload()};
   const gn=$("acGone");if(gn)gn.onclick=async()=>{if(ACARM!=="gone"){ACARM="gone";DELARM=false;say("");return}
     ACARM="";gn.disabled=true;let o;try{o=await payCall("delete")}catch(e){}
     if(!o||!o.ok){say("Couldn't delete your account. Nothing was removed. Try again in a moment, or email support@fruitgrades.com.");return}
@@ -1860,33 +1860,44 @@ if(acctOn()){if(lsGet("sb-"+SB_REF+"-auth-token")||/[#&](access_token|error_code
   if(/[#&]error_code=/.test(location.hash)){toast("That sign-in link has expired. Ask for a new one in Settings.");history.replaceState(null,"",location.pathname+location.search)}
   setInterval(syncTick,5000);document.addEventListener("visibilitychange",()=>{document.hidden?syncTick():syncNow()})}
 // ---- Plus payments: Stripe's checkout page, opened by our server at /api ----
-var PAYMODE=lsGet("fgx-mode")||"off";
+var PAYMODE=lsGet("fgx-mode")||"off",CODES=lsGet("fgx-codes")==="1";
 function payOn(){return acctOn()&&(PAYMODE==="live"||PAYMODE==="test"&&lsGet("fgx-testpay")==="1")}
 function paidInfo(){try{return paidPlus()?JSON.parse(lsGet("fgx-plus")):null}catch(e){return null}}
 const payDate=x=>new Date(x).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
-function payBtns(){if(paidInfo())return `<button class="btn" id="plManage">Manage subscription</button>`;
+const freeInfo=()=>{const p=paidInfo();return p&&p.plan==="free"?p:null};
+function payBtns(){if(paidInfo()&&!freeInfo())return `<button class="btn" id="plManage">Manage subscription</button>`;
   return payOn()?`<button class="btn" data-plan="month">$5.50 a month</button><button class="btn" data-plan="year">$36 a year</button>`:`<button class="btn" disabled>Coming soon</button>`}
-function payNote(){if(paidInfo())return `<p class="hint" style="margin:0" id="plMsg" role="status">You have Plus. Thank you!</p>`;
-  return payOn()?`<p class="hint" style="margin:0">Paying yearly saves $30. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added. By subscribing you agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>`:""}
-function payStatus(){const p=paidInfo();if(!p)return "";const n=p.plan==="year"?"Yearly plan":p.plan==="month"?"Monthly plan":"Plus is on";
+function payNote(){if(freeInfo()&&!payOn())return `<p class="hint" style="margin:0" id="plMsg" role="status">You have Plus free until ${payDate(freeInfo().until)}.</p>`;
+  if(paidInfo()&&!freeInfo())return `<p class="hint" style="margin:0" id="plMsg" role="status">You have Plus. Thank you!</p>`;
+  return payOn()?`${freeInfo()?`<p class="hint" style="margin:0"><b>You have Plus free until ${payDate(freeInfo().until)}.</b> It turns off by itself. If you subscribe sooner, the paid plan starts right away.</p>`:""}<p class="hint" style="margin:0">Paying yearly saves $30. Renews automatically until you cancel, which you can do anytime in Settings. Sales tax may be added. By subscribing you agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.${PAYMODE==="test"?" <b>Test mode: no real charge.</b>":""}</p><p class="hint" style="margin:0" id="plMsg" role="status"></p>${codeHTML()}`:""}
+function codeHTML(){if(!CODES||paidInfo())return "";const c=lsGet("fgx-code")||"";
+  return `<details id="plCode" ${c?"open":""}><summary class="hint" style="cursor:pointer">Have a code?</summary><form class="ac-form" id="plCodeForm" style="margin-top:10px"><input type="text" id="plCodeIn" value="${esc(c)}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Your code" aria-label="Code for free Plus" required><button class="btn ghost" id="plCodeGo">Use code</button></form><p class="hint" style="margin:8px 0 0" id="plCodeMsg" role="status">No card needed.</p></details>`}
+function payStatus(){const p=paidInfo();if(!p)return "";if(p.plan==="free")return `<p class="hint" style="margin:0">Free Plus, ends ${payDate(p.until)}. No card on file, so nothing will be charged.</p>`;
+  const n=p.plan==="year"?"Yearly plan":p.plan==="month"?"Monthly plan":"Plus is on";
   return `<p class="hint" style="margin:0">${n}${p.until?(p.end?", ends ":", renews ")+payDate(p.until):""}.</p><div class="st-row"><button class="btn ghost" id="stManage">Manage subscription</button></div>`}
 async function payCall(path,body){const sb=await getSB(),{data}=await sb.auth.getSession(),t=data.session&&data.session.access_token;if(!t)return {error:"signin"};
   const r=await fetch("/api/"+path,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+t},body:JSON.stringify(body||{})});return r.json()}
 async function goPortal(b){b.disabled=true;let o;try{o=await payCall("portal")}catch(e){}if(o&&o.url){location.href=o.url;return}b.disabled=false;toast("Couldn't open that page. Try again in a moment.")}
-function wirePay(){const m=$("plManage");if(m)m.onclick=()=>goPortal(m);
+function needSignIn(want,msg){lsSet("fgx-want",want);$("plussheet").close();$("gearBtn").click();ACMSG=msg;redrawAcct();ACMSG="";const a=$("acSec");if(a)a.scrollIntoView({block:"center"})}
+function wireCode(){const f=$("plCodeForm");if(!f)return;f.onsubmit=async e=>{e.preventDefault();const code=$("plCodeIn").value.trim(),b=$("plCodeGo"),m=$("plCodeMsg");if(!code)return;
+    if(!SBUSER){lsSet("fgx-code",code);needSignIn("code","Sign in first, so your free Plus works on all your devices. Then tap Use code.");return}
+    b.disabled=true;m.textContent="Checking…";let o;try{o=await payCall("redeem",{code})}catch(x){}
+    if(o&&(o.ok||o.error==="already")){lsSet("fgx-code",null);await loadPlus();$("plussheet").close();toast(o.ok?`Plus is on, free until ${payDate(o.until)}.`:"You already have Plus.");syncNow();return}
+    b.disabled=false;m.textContent=!o?"Couldn't check that code. Try again in a moment.":o.error==="code"?"That code didn't work. Check the spelling.":o.error==="used"?"You've already used a free code on this account.":o.error==="full"?"This code has been used by as many people as it allows.":o.error==="signin"?"Your sign-in expired. Sign in again in Settings.":"Couldn't check that code. Try again in a moment."}}
+function wirePay(){wireCode();const m=$("plManage");if(m)m.onclick=()=>goPortal(m);
   const bs=[...document.querySelectorAll("#plBody [data-plan]")];bs.forEach(b=>b.onclick=async()=>{const plan=b.dataset.plan;
-    if(!SBUSER){lsSet("fgx-want",plan);$("plussheet").close();$("gearBtn").click();ACMSG="Sign in first, so Plus works on all your devices. Then pick your plan.";redrawAcct();ACMSG="";const a=$("acSec");if(a)a.scrollIntoView({block:"center"});return}
+    if(!SBUSER){needSignIn(plan,"Sign in first, so Plus works on all your devices. Then pick your plan.");return}
     bs.forEach(x=>x.disabled=true);$("plMsg").textContent="Opening checkout…";let o;try{o=await payCall("checkout",{plan})}catch(e){}
     if(o&&o.url){location.href=o.url;return}
     if(o&&o.error==="already"){await loadPlus();openPlus();return}
     bs.forEach(x=>x.disabled=false);$("plMsg").textContent=o&&o.error==="signin"?"Your sign-in expired. Sign in again in Settings.":"Couldn't open checkout. You haven't been charged. Try again in a moment."})}
 // back from checkout: Stripe tells our server, which can take a few seconds
-async function payReturn(){for(let i=0;i<20;i++){if(SBUSER){await loadPlus();if(paidPlus()){toast("Welcome to Plus! Everything is unlocked.");syncNow();return}}await new Promise(r=>setTimeout(r,2000))}
+async function payReturn(){for(let i=0;i<20;i++){if(SBUSER){await loadPlus();if(paidPlus()&&!freeInfo()){toast("Welcome to Plus! Everything is unlocked.");syncNow();return}}await new Promise(r=>setTimeout(r,2000))}
   toast("Payment received. Plus can take a few minutes to turn on. Reload to check.")}
 if(acctOn()){const q=new URLSearchParams(location.search);["testpay","preview"].forEach(k=>{if(q.has(k))lsSet(k==="testpay"?"fgx-testpay":"fgx-prev",q.get(k)==="0"?null:"1")});
   const back=q.get("plus");if(back||q.has("testpay")||q.has("preview"))history.replaceState(null,"",location.pathname+location.hash);
   if(back==="done"){toast("Turning on Plus…");getSB().then(payReturn).catch(()=>{})}
-  fetch("/api/plus").then(r=>r.ok?r.json():null).then(o=>{const m=o&&["live","test","off"].includes(o.mode)?o.mode:"off",was=isPlus();PAYMODE=m;lsSet("fgx-mode",m);if(isPlus()!==was){refreshAll();renderBought()}}).catch(()=>{})}
+  fetch("/api/plus").then(r=>r.ok?r.json():null).then(o=>{const m=o&&["live","test","off"].includes(o.mode)?o.mode:"off",was=isPlus();PAYMODE=m;lsSet("fgx-mode",m);CODES=!!(o&&o.codes);lsSet("fgx-codes",CODES?"1":null);if(isPlus()!==was){refreshAll();renderBought()}}).catch(()=>{})}
 </script>
 
 </body>
