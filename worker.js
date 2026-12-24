@@ -1,9 +1,11 @@
 // Fruit Grades server: Plus checkout, subscription management and Stripe webhooks.
 // Secrets live in Cloudflare, never here: STRIPE_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_SECRET.
 // Plain settings: PRICE_MONTH and PRICE_YEAR (live price IDs).
+// Free Plus code, also set in Cloudflare: FREE_CODE (8 or more letters and numbers; remove it to stop new uses).
+// Optional: FREE_DAYS (how long it lasts, 90 if not set) and FREE_MAX (how many people can use it, 25 if not set).
 const SB_URL = "https://coafghwyhdhtefzmldbb.supabase.co";
 const SB_PUBLIC = "sb_publishable_NJ0V1gJIO5j8AwfZ5h-wmA__NPxqQso";
-const PLANS = { month: { cents: 500, env: "PRICE_MONTH" }, year: { cents: 3500, env: "PRICE_YEAR" } };
+const PLANS = { month: { cents: 550, env: "PRICE_MONTH" }, year: { cents: 3600, env: "PRICE_YEAR" } };
 const TAX_CODE = "txcd_10103000"; // software as a service, personal use
 const DAY = 86400;
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -93,7 +95,7 @@ if (!Object.hasOwn(PLANS, plan)) return json(400, { error: "plan" });
   
 const row = await getPlus(env, user.id);
   
-if (hasPlus(row)) return json(409, { error: "already" });
+if (hasPlus(row) && row.provider !== "code") return json(409, { error: "already" }); // free code users can still subscribe
   
 const P = PLANS[plan];
   
@@ -148,6 +150,34 @@ catch (e) { if (e.param !== "customer") throw e; } // customer was deleted, or c
 if (!s) s = await stripe(env, "POST", "checkout/sessions", { ...p, ...fresh });
   
 return json(200, { url: s.url });
+}
+const tidy = x => String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const freeCode = env => { const c = tidy(env.FREE_CODE); return env.SUPABASE_SECRET && c.length >= 8 ? c : null; };
+const setting = (x, fallback) => { const n = Math.floor(Number(x)); return n > 0 ? n : fallback; };
+// Turns on Plus for free, for a set time, once per account. No Stripe involved, so nothing can be charged.
+async function redeem(req, env) {
+  
+const user = await whoIs(req, env);
+  
+if (!user) return json(401, { error: "signin" });
+  
+const code = freeCode(env), typed = tidy(((await req.json().catch(() => null)) || {}).code);
+  
+if (!code || typed !== code) return json(400, { error: "code" });
+  
+const row = await getPlus(env, user.id);
+  
+if (hasPlus(row)) return json(409, { error: "already" });
+  
+if (row && row.provider === "code") return json(409, { error: "used" });
+  
+if ((await db(env, "GET", "?select=user_id&provider=eq.code")).length >= setting(env.FREE_MAX, 25)) return json(409, { error: "full" });
+  
+const until = new Date(Date.now() + setting(env.FREE_DAYS, 90) * DAY * 1000).toISOString();
+  
+await db(env, "POST", "?on_conflict=user_id", { user_id: user.id, status: "canceling", plan: "free", renews_at: until, provider: "code", updated_at: new Date().toISOString() });
+  
+return json(200, { ok: true, until });
 }
 async function portal(req, env, origin) {
   
@@ -283,6 +313,8 @@ const row = await getPlus(env, uid);
       
 if (!row) return json(200, { ok: true }); // nothing to turn off, or the account was deleted
       
+if (row.provider === "code" && hasPlus(row)) return json(200, { ok: true }); // an old subscription ending doesn't end a free code
+      
 if (row.customer_id && row.customer_id !== sub.customer && hasPlus(row)) return json(200, { ok: true });
     
 }
@@ -303,13 +335,15 @@ if (!path.startsWith("/api/")) return new Response("Not found", { status: 404 })
     
 try {
       
-if (path === "/api/plus" && req.method === "GET") return json(200, { mode: mode(env) });
+if (path === "/api/plus" && req.method === "GET") return json(200, { mode: mode(env), codes: !!freeCode(env) });
       
 if (req.method === "POST") {
         
 if (path === "/api/stripe") return await webhook(req, env);
         
 if (path === "/api/checkout") return await checkout(req, env, url.origin);
+        
+if (path === "/api/redeem") return await redeem(req, env);
         
 if (path === "/api/delete") return await removeAccount(req, env);
         
